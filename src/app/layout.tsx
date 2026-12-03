@@ -72,10 +72,27 @@ export default async function RootLayout({
     "--onr-secondary-text": c.secondary_text,
   } as React.CSSProperties;
 
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://oneninerezo.com";
+  const cd = settings.contact_details;
+  const orgLd = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: settings.company_name,
+    url: baseUrl,
+    logo: settings.logo_light_url ? new URL(settings.logo_light_url, baseUrl).toString() : undefined,
+    slogan: settings.brand_motto,
+    telephone: cd.phone,
+    email: cd.email,
+    address: cd.office_address ? { "@type": "PostalAddress", streetAddress: cd.office_address, addressCountry: "IN" } : undefined,
+    founder: { "@type": "Person", name: settings.founder_name },
+    sameAs: Object.values(settings.social_links || {}).filter(Boolean),
+  };
+
   return (
     <html lang="en" className={`${inter.variable} ${display.variable} ${signature.variable}`} style={cssVars}>
       <body className="min-h-screen bg-[var(--onr-white)] text-[var(--onr-dark-text)] antialiased">
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:shadow-lg">Skip to content</a>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgLd) }} />
         {children}
       </body>
     </html>

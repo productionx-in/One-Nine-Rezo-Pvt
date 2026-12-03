@@ -20,7 +20,7 @@ interface BrandLogoProps {
 export function BrandLogo({ src, alt = "One Nine Rezo", tone = "ink", className = "" }: BrandLogoProps) {
   if (src) {
     // eslint-disable-next-line @next/next/no-img-element
-    return <img src={src} alt={alt} className={`h-9 w-auto object-contain ${className}`} />;
+    return <img src={src} alt={alt} className={`h-9 w-auto object-contain sm:h-10 ${className}`} />;
   }
 
   const color = tone === "ink" ? "var(--onr-deep-blue)" : "var(--onr-white)";
