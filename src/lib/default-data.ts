@@ -395,7 +395,7 @@ export const DEFAULT_HOMEPAGE_SECTIONS: HomepageSection[] = [
     id: "sec-founder",
     section_key: "founder",
     section_type: "founder_message",
-    title: "Confidence, delivered.",
+    title: "A Vision for What Comes Next.",
     subtitle:
       "Every development we put our name to begins the same way: clear title, honest planning, and a plain account of what we are, and are not, responsible for.",
     content: {
