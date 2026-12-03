@@ -415,7 +415,7 @@ CREATE POLICY "Staff upload public-media" ON storage.objects FOR INSERT
   WITH CHECK (bucket_id = 'public-media' AND auth.uid() IS NOT NULL);
 
 CREATE POLICY "Staff upload private-documents" ON storage.objects FOR INSERT
-  WITH CHECK (bucket_id = 'private-documents');
+  WITH CHECK (bucket_id = 'private-documents' AND auth.uid() IS NOT NULL);
 
 CREATE POLICY "Staff read private-documents" ON storage.objects FOR SELECT
   USING (bucket_id = 'private-documents' AND public.has_any_role(ARRAY['super_admin','administrator','lead_manager','project_manager']::user_role[]));

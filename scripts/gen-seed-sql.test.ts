@@ -5,7 +5,7 @@
  */
 import { it } from "vitest";
 import { writeFileSync } from "node:fs";
-import { RELATIONSHIP_META, DEFAULT_GLOBAL_SETTINGS, DEFAULT_HOMEPAGE_SECTIONS, DEFAULT_PROJECTS } from "@/lib/default-data";
+import { RELATIONSHIP_META, DEFAULT_GLOBAL_SETTINGS, DEFAULT_HOMEPAGE_SECTIONS, DEFAULT_PROJECTS, DEFAULT_PAGES } from "@/lib/default-data";
 
 const q = (v: unknown) => (v == null ? "''" : `'${String(v).replace(/'/g, "''")}'`);
 const j = (v: unknown) => `'${JSON.stringify(v ?? null).replace(/'/g, "''")}'::jsonb`;
@@ -40,6 +40,10 @@ ON CONFLICT (site_key) DO UPDATE SET
   header_ctas = EXCLUDED.header_ctas, footer_config = EXCLUDED.footer_config, contact_details = EXCLUDED.contact_details,
   social_links = EXCLUDED.social_links, seo_defaults = EXCLUDED.seo_defaults, updated_at = now();
 `);
+  for (const pg of DEFAULT_PAGES as any[]) {
+    out.push(`INSERT INTO public.pages (slug, title, page_type, hero_config, sections, is_published, is_system_page) VALUES (${q(pg.slug)}, ${q(pg.title)}, ${q(pg.page_type)}, ${obj(pg.hero_config)}, ${arr(pg.sections)}, ${b(pg.is_published)}, ${b(pg.is_system_page)})
+ON CONFLICT (slug) DO UPDATE SET title = EXCLUDED.title, page_type = EXCLUDED.page_type, hero_config = EXCLUDED.hero_config, sections = EXCLUDED.sections, is_published = EXCLUDED.is_published, is_system_page = EXCLUDED.is_system_page, updated_at = now();`);
+  }
   out.push(`DELETE FROM public.homepage_sections;`);
   for (const s of DEFAULT_HOMEPAGE_SECTIONS as any[]) {
     out.push(`INSERT INTO public.homepage_sections (section_key, section_type, title, subtitle, content, media_url, mobile_media_url, video_url, overlay_opacity, cta_primary_label, cta_primary_href, cta_secondary_label, cta_secondary_href, sort_order, is_visible, is_published) VALUES (${q(s.section_key)}, ${q(s.section_type)}, ${q(s.title)}, ${q(s.subtitle)}, ${obj(s.content)}, ${q(s.media_url)}, ${q(s.mobile_media_url)}, ${q(s.video_url)}, ${Number(s.overlay_opacity ?? 0)}, ${q(s.cta_primary_label)}, ${q(s.cta_primary_href)}, ${q(s.cta_secondary_label)}, ${q(s.cta_secondary_href)}, ${Number(s.sort_order ?? 0)}, ${b(s.is_visible)}, ${b(s.is_published)});`);
