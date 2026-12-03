@@ -642,7 +642,7 @@ export const DEFAULT_PROJECTS: Project[] = [
     category: "Weekend Homes",
     status_label: "Flagship",
     relationship_type: "onr_promoted",
-    relationship_disclosure: NANDANA.approvalsDisclosure,
+    relationship_disclosure: `${NANDANA.operationsNote} ${NANDANA.approvalsDisclosure}`,
     developer_name: "One Nine Rezo Private Limited",
     developer_details: {
       approvals_disclosure: NANDANA.approvalsDisclosure,

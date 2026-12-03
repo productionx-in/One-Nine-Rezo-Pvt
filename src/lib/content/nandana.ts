@@ -41,6 +41,7 @@ export const NANDANA = {
   locationShort: "Eadulapally · 7 km from Shadnagar, off NH-44",
   independenceNote:
     "Nandana is an independent project. It is not affiliated with Heartfulness or Kanha Shanti Vanam; they are listed only as neighbouring landmarks.",
+  operationsNote: "End-to-end operations, execution and marketing by One Nine Rezo.",
   approvalsDisclosure:
     "Promoter details, title documents, and approvals available for review at the site office and on request.",
 

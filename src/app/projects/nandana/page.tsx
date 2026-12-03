@@ -266,7 +266,7 @@ export default async function NandanaPage() {
               </div>
               <div className="mt-10 border-t border-[var(--onr-hairline)] pt-6">
                 <RelationshipBadge relationshipType={project?.relationship_type ?? "onr_promoted"} developerName={project?.developer_name} />
-                <p className="mt-3 text-sm leading-relaxed text-[var(--onr-secondary-text)]">{approvals}</p>
+                <p className="mt-3 text-sm leading-relaxed text-[var(--onr-secondary-text)]">{NANDANA.operationsNote} {approvals}</p>
                 {rera && <p className="mt-2 text-sm text-[var(--onr-dark-text)]">TG-RERA: {rera}</p>}
               </div>
             </Reveal>
