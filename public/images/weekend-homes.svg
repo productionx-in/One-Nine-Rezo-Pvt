@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" fill="none">
+  <rect width="1200" height="750" fill="#EAF5FC"/>
+  <path d="M0 470 Q300 420 600 460 T1200 440 L1200 750 L0 750 Z" fill="#D5E5CE"/>
+  <path d="M260 490 L460 320 L660 490 Z" fill="#FFFFFF" stroke="#24547A" stroke-width="2"/>
+  <rect x="330" y="420" width="260" height="130" fill="#FFFFFF" stroke="#24547A" stroke-width="2"/>
+  <rect x="370" y="450" width="80" height="100" fill="#78B5E8" fill-opacity="0.5"/>
+  <rect x="480" y="450" width="80" height="70" fill="#EAF5FC"/>
+  <circle cx="840" cy="420" r="100" fill="#78966B" fill-opacity="0.85"/>
+  <rect x="832" y="470" width="16" height="130" fill="#4E6146"/>
+  <text x="600" y="690" text-anchor="middle" font-family="Inter, sans-serif" font-size="16" fill="#263746" letter-spacing="0.12em">WEEKEND HOMES CONCEPT PLACEHOLDER — EDITABLE IN CMS</text>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 750" fill="none">
+  <rect width="1400" height="750" fill="#EEF4EA"/>
+  <path d="M0 440 Q350 380 700 430 T1400 400 L1400 750 L0 750 Z" fill="#C9DBC0"/>
+  <path d="M0 540 Q420 500 840 545 T1400 520 L1400 750 L0 750 Z" fill="#78966B" fill-opacity="0.55"/>
+  <circle cx="280" cy="400" r="85" fill="#78966B"/>
+  <circle cx="1120" cy="390" r="95" fill="#66835A"/>
+  <rect x="520" y="340" width="360" height="170" fill="#FFFFFF" stroke="#24547A" stroke-width="2"/>
+  <rect x="550" y="370" width="130" height="110" fill="#EAF5FC"/>
+  <rect x="710" y="370" width="140" height="110" fill="#EAF5FC"/>
+  <text x="700" y="690" text-anchor="middle" font-family="Inter, sans-serif" font-size="16" fill="#263746" letter-spacing="0.12em">GREEN LANDSCAPE PLACEHOLDER — EDITABLE IN CMS</text>
+</svg>

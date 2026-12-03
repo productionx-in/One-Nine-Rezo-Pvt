@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" fill="none">
+  <rect width="1200" height="800" fill="#F7FAFC"/>
+  <rect x="120" y="140" width="960" height="520" rx="6" fill="#FFFFFF" stroke="#D8E6F2" stroke-width="2"/>
+  <rect x="180" y="200" width="380" height="400" fill="#EAF5FC"/>
+  <path d="M180 500 L340 360 L480 460 L560 400 L560 600 L180 600 Z" fill="#78B5E8" fill-opacity="0.45"/>
+  <rect x="620" y="200" width="400" height="400" fill="#EEF4EA"/>
+  <circle cx="820" cy="370" r="90" fill="#78966B" fill-opacity="0.7"/>
+  <rect x="812" y="420" width="16" height="180" fill="#4E6146"/>
+  <text x="600" y="730" text-anchor="middle" font-family="Inter, sans-serif" font-size="16" fill="#6B7782" letter-spacing="0.12em">COURTYARD ARCHITECTURE PLACEHOLDER — EDITABLE IN CMS</text>
+</svg>

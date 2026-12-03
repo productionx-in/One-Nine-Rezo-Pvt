@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#EAF5FC"/>
+      <stop offset="65%" stop-color="#F7FAFC"/>
+      <stop offset="100%" stop-color="#EEF4EA"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <!-- Architectural Horizon & Greenery -->
+  <path d="M0 640 Q400 590 800 620 T1600 600 L1600 900 L0 900 Z" fill="#DCE8D5"/>
+  <path d="M0 700 Q500 660 1000 695 T1600 675 L1600 900 L0 900 Z" fill="#C4D8BA"/>
+  <!-- Contemporary Minimalist Residence -->
+  <rect x="420" y="340" width="760" height="310" fill="#FFFFFF" stroke="#24547A" stroke-width="2"/>
+  <rect x="380" y="320" width="840" height="24" fill="#24547A"/>
+  <rect x="470" y="390" width="220" height="210" fill="#EAF5FC" stroke="#78B5E8" stroke-width="2"/>
+  <rect x="740" y="390" width="180" height="260" fill="#263746"/>
+  <rect x="760" y="410" width="140" height="240" fill="#78B5E8" fill-opacity="0.35"/>
+  <rect x="960" y="390" width="170" height="210" fill="#EAF5FC" stroke="#78B5E8" stroke-width="2"/>
+  <!-- Upper Cantilever -->
+  <rect x="520" y="210" width="560" height="110" fill="#F7FAFC" stroke="#24547A" stroke-width="2"/>
+  <rect x="560" y="235" width="210" height="65" fill="#78B5E8" fill-opacity="0.4"/>
+  <rect x="810" y="235" width="210" height="65" fill="#78B5E8" fill-opacity="0.4"/>
+  <!-- Mature Trees -->
+  <circle cx="240" cy="540" r="95" fill="#78966B" fill-opacity="0.85"/>
+  <rect x="233" y="590" width="14" height="110" fill="#4E6146"/>
+  <circle cx="1360" cy="520" r="110" fill="#78966B" fill-opacity="0.8"/>
+  <rect x="1352" y="580" width="16" height="120" fill="#4E6146"/>
+  <text x="800" y="835" text-anchor="middle" font-family="Inter, sans-serif" font-size="18" fill="#6B7782" letter-spacing="0.14em">ARCHITECTURAL PLACEHOLDER — REPLACE VIA CMS MEDIA LIBRARY</text>
+</svg>

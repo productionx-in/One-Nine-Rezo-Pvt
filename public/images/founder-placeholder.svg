@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" fill="none">
+  <rect width="600" height="720" fill="#EAF5FC"/>
+  <circle cx="300" cy="260" r="95" fill="#C6DFF2"/>
+  <path d="M140 620 C140 480 210 420 300 420 C390 420 460 480 460 620 Z" fill="#C6DFF2"/>
+  <text x="300" y="675" text-anchor="middle" font-family="Inter, sans-serif" font-size="14" fill="#24547A" letter-spacing="0.1em">FOUNDER PHOTO PLACEHOLDER — UPLOAD IN CMS</text>
+</svg>
