@@ -5,32 +5,20 @@
  * Variable names (--onr-*) are kept for CMS compatibility; the values are
  * overridden at runtime from Global Settings → brand_colors (see layout.tsx).
  */
+/* Sky & deep-blue palette (restored from the original site). */
 :root {
-  --onr-primary-blue: #8a7550; /* accent: bronze */
-  --onr-deep-blue: #232a22; /* ink / primary action */
-  --onr-light-blue: #efebe1; /* stone tint */
-  --onr-white: #fcfbf7; /* paper */
-  --onr-soft-bg: #f5f1e8; /* warm daylight */
-  --onr-nature-green: #5a6b4b; /* sage */
-  --onr-light-green: #e8ecdd; /* pale sage */
-  --onr-dark-text: #1e231d;
-  --onr-secondary-text: #5b5f56;
-  --onr-hairline: #d9d3c4;
+  --onr-primary-blue: #78b5e8; /* sky */
+  --onr-deep-blue: #24547a; /* primary action */
+  --onr-light-blue: #eaf5fc;
+  --onr-white: #ffffff;
+  --onr-soft-bg: #f7fafc;
+  --onr-nature-green: #78966b;
+  --onr-light-green: #eef4ea;
+  --onr-dark-text: #263746;
+  --onr-secondary-text: #6b7782;
+  --onr-hairline: #dce6ee;
 }
 
-/* Warm every neutral used across the site and admin. */
-@theme {
-  --color-slate-50: #faf8f2;
-  --color-slate-100: #f2eee4;
-  --color-slate-200: #e2dccd;
-  --color-slate-300: #cfc8b6;
-  --color-slate-400: #a29d8e;
-  --color-slate-500: #7a7669;
-  --color-slate-600: #5c5a50;
-  --color-slate-700: #45443b;
-  --color-slate-800: #2d2d26;
-  --color-slate-900: #1e1f19;
-}
 
 html {
   scroll-behavior: smooth;
@@ -49,9 +37,9 @@ h2,
 h3,
 h4,
 .font-heading {
-  font-family: var(--font-display), Georgia, "Times New Roman", serif;
-  letter-spacing: -0.012em;
-  font-weight: 500;
+  font-family: var(--font-display), system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.025em;
+  font-weight: 700;
 }
 
 ::selection {
@@ -66,6 +54,7 @@ h4,
   letter-spacing: 0.24em;
   text-transform: uppercase;
   color: var(--onr-primary-blue);
+  font-weight: 600;
 }
 
 .hairline-t {
@@ -76,12 +65,12 @@ h4,
 }
 
 .display-xl {
-  font-size: clamp(2.75rem, 7.2vw, 6.25rem);
+  font-size: clamp(2.5rem, 5.2vw, 4.5rem);
   line-height: 1.02;
   letter-spacing: -0.022em;
 }
 .display-lg {
-  font-size: clamp(2.25rem, 4.6vw, 4rem);
+  font-size: clamp(2rem, 3.6vw, 3rem);
   line-height: 1.06;
   letter-spacing: -0.018em;
 }
@@ -91,6 +80,7 @@ h4,
 }
 
 .btn {
+  border-radius: 0.5rem;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -98,7 +88,7 @@ h4,
   padding: 0.95rem 1.6rem;
   font-size: 0.8125rem;
   font-weight: 500;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.01em;
   border: 1px solid var(--onr-deep-blue);
   transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
   cursor: pointer;
@@ -191,3 +181,6 @@ dialog::backdrop {
   background: rgba(30, 35, 29, 0.55);
   backdrop-filter: blur(2px);
 }
+
+/* Soft, rounded surfaces (original site feel) */
+.soft-card { border-radius: 1rem; overflow: hidden; }

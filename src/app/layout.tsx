@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Inter, Mrs_Saint_Delafield } from "next/font/google";
+import { Plus_Jakarta_Sans, Inter, Mrs_Saint_Delafield } from "next/font/google";
 import { getGlobalSettings } from "@/lib/data/cms-queries";
 import "./globals.css";
 
@@ -9,10 +9,9 @@ const inter = Inter({
   display: "swap",
 });
 
-const display = Cormorant_Garamond({
+const display = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  style: ["normal", "italic"],
+  weight: ["500", "600", "700", "800"],
   variable: "--font-display",
   display: "swap",
 });
@@ -24,7 +23,7 @@ const signature = Mrs_Saint_Delafield({
   display: "swap",
 });
 
-export const viewport: Viewport = { themeColor: "#FCFBF7" };
+export const viewport: Viewport = { themeColor: "#FFFFFF" };
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getGlobalSettings();

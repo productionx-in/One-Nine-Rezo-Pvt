@@ -43,7 +43,7 @@ export function DevelopmentIndex({ projects }: { projects: Project[] }) {
                 </div>
               </div>
               <div className="md:col-span-5">
-                <div className="relative aspect-[16/9] overflow-hidden border border-[var(--onr-hairline)] bg-[var(--onr-light-blue)]">
+                <div className="relative aspect-[16/9] overflow-hidden rounded-2xl border border-[var(--onr-hairline)] bg-[var(--onr-light-blue)]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={image}

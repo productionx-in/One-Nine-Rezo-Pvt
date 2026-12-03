@@ -47,19 +47,18 @@ export const DEFAULT_GLOBAL_SETTINGS: GlobalSettings = {
   secondary_logo_url: "",
   favicon_url: "/favicon.svg",
   brand_colors: {
-    // Legacy key names kept for CMS compatibility; values are the daylight palette.
-    primary_blue: "#8A7550", // bronze accent
-    deep_blue: "#232A22", // ink / primary action
-    light_blue: "#EFEBE1", // stone tint
-    pure_white: "#FCFBF7", // paper
-    soft_bg: "#F5F1E8", // warm daylight
-    nature_green: "#5A6B4B", // sage
-    light_green: "#E8ECDD", // pale sage
-    dark_text: "#1E231D",
-    secondary_text: "#5B5F56",
+    primary_blue: "#78B5E8", // sky
+    deep_blue: "#24547A", // primary action
+    light_blue: "#EAF5FC",
+    pure_white: "#FFFFFF",
+    soft_bg: "#F7FAFC",
+    nature_green: "#78966B",
+    light_green: "#EEF4EA",
+    dark_text: "#263746",
+    secondary_text: "#6B7782",
   },
   typography: {
-    heading_font: "Cormorant Garamond",
+    heading_font: "Plus Jakarta Sans",
     body_font: "Inter",
   },
   navigation: [

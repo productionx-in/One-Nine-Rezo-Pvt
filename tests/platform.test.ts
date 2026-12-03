@@ -49,10 +49,10 @@ describe("Security & Rate Limiting", () => {
 });
 
 describe("Brand & CMS Seed Data", () => {
-  it("keeps the official motto and the daylight palette", () => {
+  it("keeps the official motto and the blue palette", () => {
     expect(DEFAULT_GLOBAL_SETTINGS.brand_motto).toBe("Building Confidence. Delivering Homes.");
-    expect(DEFAULT_GLOBAL_SETTINGS.brand_colors.pure_white).toBe("#FCFBF7");
-    expect(DEFAULT_GLOBAL_SETTINGS.brand_colors.deep_blue).toBe("#232A22");
+    expect(DEFAULT_GLOBAL_SETTINGS.brand_colors.pure_white).toBe("#FFFFFF");
+    expect(DEFAULT_GLOBAL_SETTINGS.brand_colors.deep_blue).toBe("#24547A");
   });
 
   it("leaves the logo slot empty so <BrandLogo /> renders its placeholder", () => {

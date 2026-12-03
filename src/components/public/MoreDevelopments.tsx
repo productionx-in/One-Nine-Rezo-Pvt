@@ -30,7 +30,7 @@ export function MoreDevelopments({ others, defaultOpen = false }: MoreDevelopmen
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
         aria-controls={id}
-        className="group inline-flex items-center gap-3 border border-[var(--onr-hairline)] px-4 py-2 text-[10.5px] font-medium uppercase tracking-[0.2em] text-[var(--onr-secondary-text)] transition-colors hover:border-[var(--onr-deep-blue)] hover:text-[var(--onr-deep-blue)]"
+        className="group inline-flex items-center gap-3 rounded-full border border-[var(--onr-hairline)] px-4 py-2 text-[10.5px] font-medium uppercase tracking-[0.2em] text-[var(--onr-secondary-text)] transition-colors hover:border-[var(--onr-deep-blue)] hover:text-[var(--onr-deep-blue)]"
       >
         More developments &amp; delivered work
         <span className="text-[var(--onr-primary-blue)]">{total}</span>
@@ -96,7 +96,7 @@ export function MoreDevelopments({ others, defaultOpen = false }: MoreDevelopmen
               <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-5">
                 {DELIVERED_PROJECTS.map((p) => (
                   <li key={p.slug} className="group">
-                    <div className="relative aspect-[3/4] overflow-hidden border border-[var(--onr-hairline)] bg-[var(--onr-light-blue)]">
+                    <div className="relative aspect-[3/4] overflow-hidden rounded-xl border border-[var(--onr-hairline)] bg-[var(--onr-light-blue)]">
                       {/* eslint-disable-next-line @next/next/no-img-element */}
                       <img
                         src={p.image}
@@ -104,7 +104,7 @@ export function MoreDevelopments({ others, defaultOpen = false }: MoreDevelopmen
                         loading="lazy"
                         className="h-full w-full object-cover grayscale-[55%] transition duration-700 group-hover:scale-[1.03] group-hover:grayscale-0"
                       />
-                      <span className="absolute left-0 top-0 bg-[var(--onr-white)] px-2 py-1 text-[9.5px] font-medium uppercase tracking-[0.18em] text-[var(--onr-secondary-text)]">
+                      <span className="absolute left-2 top-2 rounded-full bg-[var(--onr-white)] px-2 py-1 text-[9.5px] font-medium uppercase tracking-[0.18em] text-[var(--onr-secondary-text)]">
                         Sold out
                       </span>
                     </div>

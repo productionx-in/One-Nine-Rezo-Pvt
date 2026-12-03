@@ -20,7 +20,7 @@ export function EnquiryForm({
   projectName,
   sourcePage = "/",
   domain,
-  accentColor = "#232A22",
+  accentColor = "#24547A",
   showDocumentUpload = false,
   disclaimerText,
   submitLabel = "Submit Enquiry",

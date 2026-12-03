@@ -57,7 +57,7 @@ export function ContactDock({ phone, whatsapp, enquireHref = "/#partnerships", e
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Chat on WhatsApp"
-          className={`fixed bottom-6 right-6 z-40 hidden items-center gap-2.5 border border-[var(--onr-deep-blue)] bg-[var(--onr-white)] px-4 py-2.5 text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--onr-deep-blue)] shadow-sm transition duration-500 hover:bg-[var(--onr-deep-blue)] hover:text-[var(--onr-white)] lg:inline-flex ${show ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0"}`}
+          className={`fixed bottom-6 right-6 z-40 hidden items-center gap-2.5 rounded-full border border-[var(--onr-deep-blue)] bg-[var(--onr-white)] px-4 py-2.5 text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--onr-deep-blue)] shadow-sm transition duration-500 hover:bg-[var(--onr-deep-blue)] hover:text-[var(--onr-white)] lg:inline-flex ${show ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-3 opacity-0"}`}
         >
           <MessageCircle className="h-4 w-4" strokeWidth={1.5} /> WhatsApp
         </a>
