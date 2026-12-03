@@ -87,6 +87,7 @@ export const DEFAULT_GLOBAL_SETTINGS: GlobalSettings = {
     office_label: "Kondapur HQ",
     office_address: OFFICE,
     phone: "+91 95819 19198",
+    whatsapp: "919581919198",
     email: "info@oneninerezo.com",
     investor_email: "info@oneninerezo.com",
     landowner_email: "info@oneninerezo.com",
@@ -115,7 +116,7 @@ export const DEFAULT_HOMEPAGE_SECTIONS: HomepageSection[] = [
     content: {
       eyebrow: "One Nine Rezo Private Limited · Hyderabad",
       showcase: {
-        eyebrow: "Now presenting",
+        eyebrow: "Flagship · Developed by One Nine Rezo",
         name: "Nandana",
         descriptor: "A Farm-Villa Estate",
         line: "Eadulapally, near Shadnagar · Every home, a garden.",
@@ -191,7 +192,7 @@ export const DEFAULT_HOMEPAGE_SECTIONS: HomepageSection[] = [
     subtitle:
       "Nandana is a 60-acre gated farm-villa estate near Shadnagar, planned around one idea: 200 sq. yd for the house and 800 sq. yd for everything else.",
     content: {
-      eyebrow: "Flagship Development",
+      eyebrow: "Flagship Development · Developed by One Nine Rezo",
       name: "Nandana",
       descriptor: "A Farm-Villa Estate",
       tagline: "Stay Rooted in Nature. Relive the G(olden) Days.",
@@ -641,12 +642,13 @@ export const DEFAULT_PROJECTS: Project[] = [
     name: "Nandana — A Farm-Villa Estate",
     category: "Weekend Homes",
     status_label: "Flagship",
-    relationship_type: "onr_promoted",
-    relationship_disclosure: `${NANDANA.operationsNote} ${NANDANA.approvalsDisclosure}`,
+    relationship_type: "onr_developed",
+    relationship_disclosure: `Developed by One Nine Rezo Private Limited. ${NANDANA.approvalsDisclosure}`,
     developer_name: "One Nine Rezo Private Limited",
     developer_details: {
       approvals_disclosure: NANDANA.approvalsDisclosure,
       rera_number: "",
+      price_line: "Plots from ₹12,499 / sq. yd",
     },
     location: "Eadulapally, Nandigama Mandal, Ranga Reddy · 7 km from Shadnagar",
     short_description:
@@ -705,7 +707,7 @@ export const DEFAULT_PROJECTS: Project[] = [
       background_color: "#FCFBF7",
       text_color: "#1E231D",
       show_onr_attribution: true,
-      attribution_text: "Promoted by One Nine Rezo",
+      attribution_text: "Developed by One Nine Rezo",
     },
   },
   {
@@ -713,7 +715,7 @@ export const DEFAULT_PROJECTS: Project[] = [
     slug: "bollinenis-mycasa",
     name: "Bollineni's MyCasa",
     category: "Residential Developments",
-    status_label: "Signature Presentation",
+    status_label: "Available",
     relationship_type: "third_party_marketed",
     relationship_disclosure:
       "Signature Presentation · Presented by One Nine Rezo. Promoter: Shangrila Infracon India Pvt. Ltd. TG-RERA: P01100009381. One Nine Rezo is not the promoter, developer or builder of this project.",
@@ -722,6 +724,8 @@ export const DEFAULT_PROJECTS: Project[] = [
       promoter: "Shangrila Infracon India Pvt. Ltd.",
       rera_number: "P01100009381",
       completion: "Jan 8, 2028",
+      price_line: "Villas from ₹2.30 Cr",
+      availability: "Available",
     },
     location: "Isnapur, NH-65 · 8–10 mins from ORR Exit 3",
     short_description:
@@ -862,7 +866,7 @@ export const DEFAULT_PROJECTS: Project[] = [
     slug: "vasavi-enclave",
     name: "Vasavi Enclave",
     category: "Residential Developments",
-    status_label: "Exclusive Residences",
+    status_label: "4 Homes Available",
     relationship_type: "onr_promoted",
     relationship_disclosure:
       "Promoter details, title documents, and approvals available for review on request.",
@@ -870,15 +874,17 @@ export const DEFAULT_PROJECTS: Project[] = [
     developer_details: {
       approvals_disclosure:
         "Promoter details, title documents, and approvals available for review on request.",
+      price_line: "2 BHK from ₹80 Lakhs",
+      availability: "4 homes available",
     },
     location: "Pragathi Nagar, Kukatpally, Hyderabad",
     short_description:
-      "Ten exclusive 1,250 sft 2 BHK homes in Pragathi Nagar, Kukatpally. ₹80 Lakhs onwards.",
+      "Exclusive 1,250 sft 2 BHK homes in Pragathi Nagar, Kukatpally. The final 4 homes are available, from ₹80 Lakhs.",
     full_description:
-      "Vasavi Enclave offers ten exclusive 2 BHK homes of 1,250 sft each in Pragathi Nagar, Kukatpally, from ₹80 Lakhs.",
+      "Vasavi Enclave is a boutique development of exclusive 2 BHK homes of 1,250 sft each in Pragathi Nagar, Kukatpally. The final 4 homes are available, from ₹80 Lakhs.",
     hero_config: {
       headline: "Vasavi Enclave",
-      subheadline: "Ten exclusive 2 BHK homes in Pragathi Nagar.",
+      subheadline: "The final 4 exclusive 2 BHK homes in Pragathi Nagar.",
       image: "/images/residences-elevation.svg",
     },
     sections: [
@@ -890,10 +896,10 @@ export const DEFAULT_PROJECTS: Project[] = [
         enquiryCategory: "project",
       },
     ],
-    highlights: ["10 exclusive homes", "1,250 sft 2 BHK", "₹80 Lakhs onwards"],
+    highlights: ["Final 4 homes available", "1,250 sft 2 BHK", "₹80 Lakhs onwards"],
     amenities: [],
     specifications: [
-      { label: "Homes", value: "10 × 2 BHK" },
+      { label: "Available", value: "4 homes · 2 BHK" },
       { label: "Size", value: "1,250 sft" },
       { label: "From", value: "₹80 Lakhs" },
     ],

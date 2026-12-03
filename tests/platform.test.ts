@@ -1,3 +1,4 @@
+import { DELIVERED_PROJECTS } from "@/lib/content/archive";
 import { describe, expect, it } from "vitest";
 import { hasPermission } from "@/lib/auth/permissions";
 import { checkRateLimit, hashIp } from "@/lib/security/rate-limit";
@@ -106,6 +107,15 @@ describe("Portfolio & positioning rules", () => {
     expect(NANDANA.plans.map((p) => p.total)).toEqual(["2,186.9 sq. ft", "2,194.5 sq. ft", "~3,000 sq. ft"]);
     expect(NANDANA.ratio.house + NANDANA.ratio.garden).toBe(1000);
     expect(NANDANA.independenceNote).toContain("not affiliated with Heartfulness or Kanha Shanti Vanam");
+  });
+
+  it("positions Nandana as developed, MyCasa as presented, Vasavi at 4 homes", () => {
+    const by = (slug: string) => DEFAULT_PROJECTS.find((p) => p.slug === slug)!;
+    expect(by("nandana").relationship_type).toBe("onr_developed");
+    expect(by("bollinenis-mycasa").relationship_type).toBe("third_party_marketed");
+    expect(by("vasavi-enclave").status_label).toBe("4 Homes Available");
+    expect(DELIVERED_PROJECTS).toHaveLength(10);
+    expect(new Set(DELIVERED_PROJECTS.map((d) => d.slug)).size).toBe(10);
   });
 
   it("never uses prohibited positioning words in default content", () => {

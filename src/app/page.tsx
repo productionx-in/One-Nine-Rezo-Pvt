@@ -5,7 +5,9 @@ import { getGlobalSettings, getHomepageSections, getProjects } from "@/lib/data/
 import { DEFAULT_HOMEPAGE_SECTIONS } from "@/lib/default-data";
 import { Navbar } from "@/components/public/Navbar";
 import { Footer } from "@/components/public/Footer";
-import { PortfolioGrid } from "@/components/public/PortfolioGrid";
+import { DevelopmentIndex } from "@/components/public/DevelopmentIndex";
+import { MoreDevelopments } from "@/components/public/MoreDevelopments";
+import { ContactDock } from "@/components/public/ContactDock";
 import { ScrollVideo } from "@/components/public/ScrollVideo";
 import { Reveal } from "@/components/public/Reveal";
 import { PartnershipModal } from "@/components/public/PartnershipModal";
@@ -298,7 +300,8 @@ export default async function HomePage() {
               )}
             </Reveal>
 
-            <PortfolioGrid projects={projects} showFilters={false} />
+            <DevelopmentIndex projects={projects.filter((p) => ["nandana", "bollinenis-mycasa"].includes(p.slug))} />
+            <MoreDevelopments others={projects.filter((p) => !["nandana", "bollinenis-mycasa"].includes(p.slug))} />
 
             {up.title && (
               <Reveal className="mt-16 grid grid-cols-1 gap-6 border-t border-[var(--onr-hairline)] pt-8 md:grid-cols-12 md:items-center">
@@ -424,6 +427,8 @@ export default async function HomePage() {
         </section>
         )}
       </main>
+      <ContactDock phone={settings.contact_details.phone} whatsapp={settings.contact_details.whatsapp} enquireHref="/#partnerships" />
+
 
       <Footer settings={settings} />
     </div>

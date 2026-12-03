@@ -132,6 +132,7 @@ export interface GlobalSettings {
   contact_details: {
     office_address: string;
     office_label?: string;
+    whatsapp?: string;
     phone: string;
     email: string;
     investor_email?: string;

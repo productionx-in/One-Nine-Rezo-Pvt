@@ -1,3 +1,4 @@
+import { ContactDock } from "@/components/public/ContactDock";
 import React from "react";
 import Link from "next/link";
 import type { Metadata } from "next";
@@ -289,6 +290,8 @@ export default async function NandanaPage() {
           </p>
         </section>
       </main>
+      <ContactDock phone={settings.contact_details.phone} whatsapp={settings.contact_details.whatsapp} enquireHref="#enquire" />
+
       <Footer settings={settings} />
     </div>
   );
