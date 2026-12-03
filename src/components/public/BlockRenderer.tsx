@@ -47,7 +47,7 @@ export function BlockRenderer({
                         <Link
                           href={block.ctaHref}
                           style={{ backgroundColor: accentColor }}
-                          className="mt-6 inline-block rounded-sm px-6 py-3 text-sm font-medium text-white"
+                          className="mt-6 inline-block rounded-xl px-6 py-3 text-sm font-medium text-white"
                         >
                           {block.ctaLabel}
                         </Link>
@@ -59,7 +59,7 @@ export function BlockRenderer({
                         <img
                           src={block.image}
                           alt={block.title || "Architectural view"}
-                          className="w-full rounded-sm border border-slate-200 object-cover"
+                          className="w-full rounded-xl border border-slate-200 object-cover"
                         />
                       </div>
                     )}
@@ -90,7 +90,7 @@ export function BlockRenderer({
                           src={block.image}
                           alt={block.title || "Section illustration"}
                           loading="lazy"
-                          className="w-full rounded-sm border border-slate-200 object-cover"
+                          className="w-full rounded-xl border border-slate-200 object-cover"
                         />
                       </div>
                     )}
@@ -108,7 +108,7 @@ export function BlockRenderer({
                         src={block.image}
                         alt={block.title || "Architectural landscape"}
                         loading="lazy"
-                        className="max-h-[540px] w-full rounded-sm border border-slate-200 object-cover"
+                        className="max-h-[540px] w-full rounded-xl border border-slate-200 object-cover"
                       />
                     )}
                     {block.title && (
@@ -129,7 +129,7 @@ export function BlockRenderer({
                     )}
                     <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
                       {(block.images || []).map((img, idx) => (
-                        <figure key={idx} className="overflow-hidden rounded-sm border border-slate-200 bg-white">
+                        <figure key={idx} className="overflow-hidden rounded-xl border border-slate-200 bg-white">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
                             src={img.url}
@@ -159,7 +159,7 @@ export function BlockRenderer({
                       </h2>
                     )}
                     {block.videoUrl && (
-                      <div className="aspect-video overflow-hidden rounded-sm border border-slate-200 bg-slate-100">
+                      <div className="aspect-video overflow-hidden rounded-xl border border-slate-200 bg-slate-100">
                         {block.videoUrl.includes("youtube.com") || block.videoUrl.includes("vimeo.com") ? (
                           <iframe
                             src={block.videoUrl}
@@ -204,7 +204,7 @@ export function BlockRenderer({
                       {(block.items || []).map((item, idx) => (
                         <div
                           key={idx}
-                          className="flex items-start gap-3 rounded-sm border border-slate-200 bg-[var(--onr-soft-bg)] p-4"
+                          className="flex items-start gap-3 rounded-xl border border-slate-200 bg-[var(--onr-soft-bg)] p-4"
                         >
                           <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[var(--onr-nature-green)]" />
                           <span className="text-sm text-[var(--onr-dark-text)]">{item}</span>
@@ -224,7 +224,7 @@ export function BlockRenderer({
                         {block.title}
                       </h2>
                     )}
-                    <div className="divide-y divide-slate-200 rounded-sm border border-slate-200 bg-white">
+                    <div className="divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white">
                       {(block.specs || []).map((spec, idx) => (
                         <div key={idx} className="grid grid-cols-1 gap-2 px-5 py-4 sm:grid-cols-3">
                           <dt className="text-xs font-semibold uppercase tracking-wider text-[var(--onr-secondary-text)]">
@@ -253,11 +253,11 @@ export function BlockRenderer({
                       <iframe
                         src={block.mapEmbedUrl}
                         title={block.title || "Location Map"}
-                        className="h-96 w-full rounded-sm border border-slate-200"
+                        className="h-96 w-full rounded-xl border border-slate-200"
                         loading="lazy"
                       />
                     ) : (
-                      <div className="rounded-sm border border-slate-200 bg-[var(--onr-soft-bg)] p-8 text-sm text-[var(--onr-secondary-text)]">
+                      <div className="rounded-xl border border-slate-200 bg-[var(--onr-soft-bg)] p-8 text-sm text-[var(--onr-secondary-text)]">
                         {block.body || "Location map embed URL can be configured in the CMS Page Builder."}
                       </div>
                     )}
@@ -276,7 +276,7 @@ export function BlockRenderer({
                     )}
                     <div className="grid grid-cols-2 gap-6 lg:grid-cols-4">
                       {(block.stats || []).map((st, idx) => (
-                        <div key={idx} className="rounded-sm border border-slate-200 bg-white p-6">
+                        <div key={idx} className="rounded-xl border border-slate-200 bg-white p-6">
                           <div className="font-heading text-3xl font-semibold text-[var(--onr-deep-blue)]">
                             {st.value}
                           </div>
@@ -303,7 +303,7 @@ export function BlockRenderer({
                       {(block.testimonials || []).map((t, idx) => (
                         <blockquote
                           key={idx}
-                          className="rounded-sm border border-slate-200 bg-[var(--onr-soft-bg)] p-6"
+                          className="rounded-xl border border-slate-200 bg-[var(--onr-soft-bg)] p-6"
                         >
                           <p className="text-sm italic leading-relaxed text-[var(--onr-dark-text)]">
                             &ldquo;{t.quote}&rdquo;
@@ -334,7 +334,7 @@ export function BlockRenderer({
                           href={doc.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex items-center justify-between rounded-sm border border-slate-200 bg-white p-4 transition-colors hover:border-[var(--onr-primary-blue)]"
+                          className="flex items-center justify-between rounded-xl border border-slate-200 bg-white p-4 transition-colors hover:border-[var(--onr-primary-blue)]"
                         >
                           <div className="flex items-center gap-3">
                             <FileText className="h-5 w-5 text-[var(--onr-deep-blue)]" />
@@ -370,7 +370,7 @@ export function BlockRenderer({
                       <Link
                         href={block.ctaHref}
                         style={{ backgroundColor: accentColor }}
-                        className="mt-6 inline-block rounded-sm px-6 py-3 text-sm font-medium text-white"
+                        className="mt-6 inline-block rounded-xl px-6 py-3 text-sm font-medium text-white"
                       >
                         {block.ctaLabel}
                       </Link>
@@ -383,7 +383,7 @@ export function BlockRenderer({
               return (
                 <section key={block.id} id="enquire" className="bg-[var(--onr-soft-bg)] py-16">
                   <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-                    <div className="rounded-sm border border-slate-200 bg-white p-8">
+                    <div className="rounded-xl border border-slate-200 bg-white p-8">
                       {block.title && (
                         <h2 className="font-heading text-2xl font-semibold text-[var(--onr-dark-text)]">
                           {block.title}
@@ -416,7 +416,7 @@ export function BlockRenderer({
                         <img
                           src={block.image}
                           alt={block.subtitle || "Founder"}
-                          className="w-full rounded-sm border border-slate-200 object-cover"
+                          className="w-full rounded-xl border border-slate-200 object-cover"
                         />
                       </div>
                     )}

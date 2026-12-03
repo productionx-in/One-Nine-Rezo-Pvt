@@ -343,7 +343,7 @@ export default function AdminProjectsPage() {
                       <option value="">-- Select Relationship --</option>
                       <option value="onr_developed">ONR Developed</option>
                       <option value="onr_promoted">ONR Promoted / Development Partner</option>
-                      <option value="third_party_marketed">Third-Party Project Marketed by ONR</option>
+                      <option value="third_party_marketed">Signature Presentation (Presented by ONR)</option>
                     </select>
                   </div>
                   <div>
@@ -371,6 +371,40 @@ export default function AdminProjectsPage() {
                     }
                     className="w-full rounded-sm border border-slate-300 bg-white px-3 py-2 text-sm"
                   />
+                </div>
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <div>
+                    <label className="mb-1 block text-xs font-medium text-slate-700">
+                      Approvals / Title Disclosure (public)
+                    </label>
+                    <textarea
+                      rows={2}
+                      value={String(selected.developer_details?.approvals_disclosure ?? "")}
+                      onChange={(e) =>
+                        setSelected({
+                          ...selected,
+                          developer_details: { ...(selected.developer_details || {}), approvals_disclosure: e.target.value },
+                        })
+                      }
+                      className="w-full rounded-sm border border-slate-300 bg-white px-3 py-2 text-sm"
+                    />
+                  </div>
+                  <div>
+                    <label className="mb-1 block text-xs font-medium text-slate-700">
+                      TG-RERA Number (add once issued)
+                    </label>
+                    <input
+                      type="text"
+                      value={String(selected.developer_details?.rera_number ?? "")}
+                      onChange={(e) =>
+                        setSelected({
+                          ...selected,
+                          developer_details: { ...(selected.developer_details || {}), rera_number: e.target.value },
+                        })
+                      }
+                      className="w-full rounded-sm border border-slate-300 bg-white px-3 py-2 text-sm"
+                    />
+                  </div>
                 </div>
               </div>
 

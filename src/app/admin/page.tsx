@@ -98,7 +98,7 @@ export default async function AdminDashboardPage() {
         <div className="flex flex-wrap gap-3">
           <Link
             href="/admin/projects"
-            className="inline-flex items-center gap-2 rounded-sm bg-[var(--onr-deep-blue)] px-4 py-2.5 text-sm font-medium text-white hover:bg-[#1c4362]"
+            className="inline-flex items-center gap-2 rounded-sm bg-[var(--onr-deep-blue)] px-4 py-2.5 text-sm font-medium text-white hover:opacity-90"
           >
             <Plus className="h-4 w-4" />
             Add Project

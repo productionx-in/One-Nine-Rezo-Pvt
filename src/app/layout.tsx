@@ -1,5 +1,5 @@
-import type { Metadata } from "next";
-import { Inter, Plus_Jakarta_Sans } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { Plus_Jakarta_Sans, Inter, Mrs_Saint_Delafield } from "next/font/google";
 import { getGlobalSettings } from "@/lib/data/cms-queries";
 import "./globals.css";
 
@@ -9,11 +9,21 @@ const inter = Inter({
   display: "swap",
 });
 
-const jakarta = Plus_Jakarta_Sans({
+const display = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  variable: "--font-jakarta",
+  weight: ["500", "600", "700", "800"],
+  variable: "--font-display",
   display: "swap",
 });
+
+const signature = Mrs_Saint_Delafield({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-signature",
+  display: "swap",
+});
+
+export const viewport: Viewport = { themeColor: "#FFFFFF" };
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getGlobalSettings();
@@ -21,6 +31,12 @@ export async function generateMetadata(): Promise<Metadata> {
 
   return {
     metadataBase: new URL(baseUrl),
+    // Favicon slot: replace /public/favicon.svg and add the full pack
+    // (favicon.ico, apple-touch-icon.png, site.webmanifest) when the final logo is ready.
+    icons: {
+      icon: [{ url: settings.favicon_url || "/favicon.svg", type: "image/svg+xml" }],
+      // apple: [{ url: "/apple-touch-icon.png", sizes: "180x180" }],  // enable once added
+    },
     title: {
       default: `${settings.company_name} — ${settings.brand_motto}`,
       template: `%s${settings.seo_defaults?.title_suffix || " | One Nine Rezo"}`,
@@ -57,8 +73,9 @@ export default async function RootLayout({
   } as React.CSSProperties;
 
   return (
-    <html lang="en" className={`${inter.variable} ${jakarta.variable}`} style={cssVars}>
+    <html lang="en" className={`${inter.variable} ${display.variable} ${signature.variable}`} style={cssVars}>
       <body className="min-h-screen bg-[var(--onr-white)] text-[var(--onr-dark-text)] antialiased">
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:shadow-lg">Skip to content</a>
         {children}
       </body>
     </html>

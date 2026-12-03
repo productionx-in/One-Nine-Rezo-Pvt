@@ -1,30 +1,27 @@
 @import "tailwindcss";
 
+/*
+ * Daylight monograph palette.
+ * Variable names (--onr-*) are kept for CMS compatibility; the values are
+ * overridden at runtime from Global Settings → brand_colors (see layout.tsx).
+ */
+/* Sky & deep-blue palette (restored from the original site). */
 :root {
-  --onr-primary-blue: #78B5E8;
-  --onr-deep-blue: #24547A;
-  --onr-light-blue: #EAF5FC;
-  --onr-white: #FFFFFF;
-  --onr-soft-bg: #F7FAFC;
-  --onr-nature-green: #78966B;
-  --onr-light-green: #EEF4EA;
+  --onr-primary-blue: #78b5e8; /* sky */
+  --onr-deep-blue: #24547a; /* primary action */
+  --onr-light-blue: #eaf5fc;
+  --onr-white: #ffffff;
+  --onr-soft-bg: #f7fafc;
+  --onr-nature-green: #78966b;
+  --onr-light-green: #eef4ea;
   --onr-dark-text: #263746;
-  --onr-secondary-text: #6B7782;
+  --onr-secondary-text: #6b7782;
+  --onr-hairline: #dce6ee;
 }
+
 
 html {
   scroll-behavior: smooth;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
 }
 
 body {
@@ -32,9 +29,165 @@ body {
   color: var(--onr-dark-text);
   font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
   -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
 }
 
-h1, h2, h3, h4, .font-heading {
-  font-family: var(--font-jakarta), system-ui, -apple-system, sans-serif;
-  letter-spacing: -0.02em;
+h1,
+h2,
+h3,
+h4,
+.font-heading {
+  font-family: var(--font-display), system-ui, -apple-system, sans-serif;
+  letter-spacing: -0.025em;
+  font-weight: 700;
 }
+
+::selection {
+  background: var(--onr-light-green);
+  color: var(--onr-deep-blue);
+}
+
+/* ---------- editorial primitives ---------- */
+.eyebrow {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--onr-primary-blue);
+  font-weight: 600;
+}
+
+.hairline-t {
+  border-top: 1px solid var(--onr-hairline);
+}
+.hairline-b {
+  border-bottom: 1px solid var(--onr-hairline);
+}
+
+.display-xl {
+  font-size: clamp(2.5rem, 5.2vw, 4.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.022em;
+}
+.display-lg {
+  font-size: clamp(2rem, 3.6vw, 3rem);
+  line-height: 1.06;
+  letter-spacing: -0.018em;
+}
+.display-md {
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  line-height: 1.12;
+}
+
+.btn {
+  border-radius: 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.95rem 1.6rem;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  border: 1px solid var(--onr-deep-blue);
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn-solid {
+  background: var(--onr-deep-blue);
+  color: var(--onr-white);
+}
+.btn-solid:hover {
+  background: #1c4562;
+  border-color: #1c4562;
+}
+.btn:focus-visible, a:focus-visible, button:focus-visible { outline: 2px solid var(--onr-primary-blue); outline-offset: 3px; }
+.btn-green {
+  background: var(--onr-nature-green);
+  color: #fff;
+  border-color: var(--onr-nature-green);
+}
+.btn-green:hover { filter: brightness(0.92); }
+.btn-line {
+  background: transparent;
+  color: var(--onr-deep-blue);
+}
+.btn-line:hover {
+  background: var(--onr-deep-blue);
+  color: var(--onr-white);
+}
+
+/* ---------- motion ---------- */
+.reveal {
+  transition: opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal[data-state="hidden"] {
+  opacity: 0;
+  transform: translateY(18px);
+}
+.reveal[data-state="shown"] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Architectural "curtain" reveal for plates */
+.curtain {
+  transition: clip-path 1.4s cubic-bezier(0.65, 0, 0.2, 1);
+}
+.curtain[data-state="hidden"] {
+  clip-path: inset(0 0 0 100%);
+}
+.curtain[data-state="shown"] {
+  clip-path: inset(0 0 0 0);
+}
+
+/* Handwritten signature */
+.signature-ink {
+  font-family: var(--font-signature), "Segoe Script", cursive;
+  clip-path: inset(-20% 100% -20% 0);
+  transition: clip-path 2.6s cubic-bezier(0.45, 0.05, 0.25, 1) 0.2s;
+}
+.signature-ink[data-state="shown"] {
+  clip-path: inset(-20% 0 -20% 0);
+}
+.signature-rule {
+  stroke-dasharray: 600;
+  stroke-dashoffset: 600;
+  transition: stroke-dashoffset 1.8s ease 2.2s;
+}
+.signature-rule[data-state="shown"] {
+  stroke-dashoffset: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+  .reveal[data-state="hidden"],
+  .curtain[data-state="hidden"],
+  .signature-ink {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+  }
+  .signature-rule {
+    stroke-dashoffset: 0;
+  }
+}
+
+dialog::backdrop {
+  background: rgba(30, 35, 29, 0.55);
+  backdrop-filter: blur(2px);
+}
+
+/* Soft, rounded surfaces (original site feel) */
+.soft-card { border-radius: 1rem; overflow: hidden; }

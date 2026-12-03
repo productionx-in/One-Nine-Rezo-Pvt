@@ -31,7 +31,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json(
       {
         error:
-          "You must select a project relationship (ONR Developed, ONR Promoted, or Third-Party Marketed) before publishing.",
+          "You must select a project relationship (Developed, Promoted, or Signature Presentation) before publishing.",
       },
       { status: 400 }
     );

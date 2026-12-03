@@ -17,7 +17,7 @@ export async function PATCH(
     return NextResponse.json(
       {
         error:
-          "A project relationship (ONR Developed, ONR Promoted, or Third-Party Marketed) must be assigned before publishing.",
+          "A project relationship (Developed, Promoted, or Signature Presentation) must be assigned before publishing.",
       },
       { status: 400 }
     );

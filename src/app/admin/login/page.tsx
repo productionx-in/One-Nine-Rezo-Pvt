@@ -105,7 +105,7 @@ export default function AdminLoginPage() {
           <button
             type="submit"
             disabled={loading || !configured}
-            className="w-full rounded-sm bg-[var(--onr-deep-blue)] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-[#1c4362] disabled:opacity-50"
+            className="w-full rounded-sm bg-[var(--onr-deep-blue)] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:opacity-90 disabled:opacity-50"
           >
             {loading ? "Signing in..." : "Sign In to CMS"}
           </button>

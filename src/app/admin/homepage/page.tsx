@@ -110,7 +110,7 @@ export default function AdminHomepageEditor() {
             type="button"
             onClick={handleSave}
             disabled={saving}
-            className="inline-flex items-center gap-2 rounded-sm bg-[var(--onr-deep-blue)] px-5 py-2 text-sm font-medium text-white hover:bg-[#1c4362] disabled:opacity-60"
+            className="inline-flex items-center gap-2 rounded-sm bg-[var(--onr-deep-blue)] px-5 py-2 text-sm font-medium text-white hover:opacity-90 disabled:opacity-60"
           >
             <Save className="h-4 w-4" />
             {saving ? "Publishing..." : "Save & Publish"}

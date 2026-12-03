@@ -56,69 +56,53 @@ export default async function ProjectLandingPage({
     <div className="flex min-h-screen flex-col">
       <Navbar settings={settings} />
 
-      <main className="flex-1">
+      <main id="main" className="flex-1">
         {/* Project Header / Hero */}
-        <section className="border-b border-slate-200 bg-[var(--onr-soft-bg)] py-16">
-          <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-            <div className="lg:col-span-6">
-              <div className="mb-4 flex flex-wrap items-center gap-3">
-                <span className="rounded-sm bg-white px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[var(--onr-deep-blue)] border border-slate-200">
-                  {project.category}
-                </span>
-                <span className="rounded-sm bg-[var(--onr-light-blue)] px-3 py-1 text-xs font-medium text-[var(--onr-deep-blue)]">
-                  {project.status_label}
-                </span>
-              </div>
-
-              <h1 className="font-heading text-3xl font-semibold text-[var(--onr-dark-text)] sm:text-5xl">
-                {project.name}
-              </h1>
-
-              {project.location && (
-                <p className="mt-3 flex items-center gap-2 text-sm text-[var(--onr-secondary-text)]">
-                  <MapPin className="h-4 w-4 text-[var(--onr-primary-blue)]" />
-                  {project.location}
-                </p>
-              )}
-
-              <p className="mt-5 text-base leading-relaxed text-[var(--onr-secondary-text)]">
-                {project.full_description || project.short_description}
-              </p>
-
-              {/* Mandatory Relationship Disclosure */}
-              <div className="mt-6 rounded-sm border border-slate-200 bg-white p-4">
-                <RelationshipBadge
-                  relationshipType={project.relationship_type}
-                  developerName={project.developer_name}
-                />
-                {project.relationship_disclosure && (
-                  <p className="mt-2.5 text-xs leading-relaxed text-[var(--onr-secondary-text)]">
-                    {project.relationship_disclosure}
+        <section className="bg-gradient-to-b from-[var(--onr-light-blue)] to-white">
+          <div className="mx-auto max-w-[84rem] px-5 pb-12 pt-14 sm:px-8 sm:pt-20 lg:px-12">
+            <nav aria-label="Breadcrumb" className="text-[11px] uppercase tracking-[0.18em] text-[var(--onr-secondary-text)]">
+              <Link href="/projects" className="hover:text-[var(--onr-deep-blue)]">Developments</Link>
+              <span className="mx-3">/</span>
+              <span className="text-[var(--onr-deep-blue)]">{project.name}</span>
+            </nav>
+            <div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
+              <div className="lg:col-span-7">
+                <p className="eyebrow">{project.category} · {project.status_label}</p>
+                <h1 className="display-lg mt-5">{project.name}</h1>
+                {project.location && (
+                  <p className="mt-4 flex items-center gap-2 text-sm text-[var(--onr-secondary-text)]">
+                    <MapPin className="h-4 w-4 text-[var(--onr-nature-green)]" strokeWidth={1.4} />
+                    {project.location}
                   </p>
                 )}
+                <p className="mt-6 max-w-2xl text-[17px] leading-relaxed text-[var(--onr-dark-text)]/85">
+                  {project.full_description || project.short_description}
+                </p>
               </div>
-
-              {project.is_microsite_enabled && (
-                <div className="mt-5">
+              <div className="lg:col-span-5">
+                <div className="border-l border-[var(--onr-primary-blue)] pl-5">
+                  <RelationshipBadge relationshipType={project.relationship_type} developerName={project.developer_name} />
+                  {project.relationship_disclosure && (
+                    <p className="mt-3 text-sm leading-relaxed text-[var(--onr-secondary-text)]">{project.relationship_disclosure}</p>
+                  )}
+                </div>
+                {project.is_microsite_enabled && (
                   <Link
                     href={`/microsite/${project.slug}.oneninerezo.com`}
-                    className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[var(--onr-deep-blue)] hover:underline"
+                    className="mt-5 inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--onr-deep-blue)] hover:underline"
                   >
-                    Preview Standalone Project Microsite
-                    <ExternalLink className="h-3.5 w-3.5" />
+                    Standalone project microsite
+                    <ExternalLink className="h-3.5 w-3.5" strokeWidth={1.4} />
                   </Link>
-                </div>
-              )}
+                )}
+              </div>
             </div>
-
-            <div className="lg:col-span-6">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={project.hero_config?.image || "/images/hero-architecture.svg"}
-                alt={project.name}
-                className="w-full rounded-sm border border-slate-200 object-cover"
-              />
-            </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={project.hero_config?.image || "/images/hero-landscape.svg"}
+              alt={project.name}
+              className="mt-12 aspect-[16/9] w-full rounded-3xl border border-[var(--onr-hairline)] object-cover shadow-lg lg:aspect-[21/9]"
+            />
           </div>
         </section>
 
@@ -133,7 +117,7 @@ export default async function ProjectLandingPage({
         ) : (
           <section className="py-16">
             <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-              <div className="rounded-sm border border-slate-200 bg-[var(--onr-soft-bg)] p-8">
+              <div className="rounded-xl border border-slate-200 bg-[var(--onr-soft-bg)] p-8">
                 <h2 className="font-heading mb-4 text-2xl font-semibold text-[var(--onr-dark-text)]">
                   Enquire About {project.name}
                 </h2>

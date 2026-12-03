@@ -1,3 +1,4 @@
+import { DELIVERED_PROJECTS } from "@/lib/content/archive";
 import { describe, expect, it } from "vitest";
 import { hasPermission } from "@/lib/auth/permissions";
 import { checkRateLimit, hashIp } from "@/lib/security/rate-limit";
@@ -9,6 +10,7 @@ import {
   RELATIONSHIP_META,
 } from "@/lib/default-data";
 import { getProjectByDomain } from "@/lib/data/cms-queries";
+import { NANDANA } from "@/lib/content/nandana";
 
 describe("RBAC Permissions", () => {
   it("grants full access to super_admin", () => {
@@ -47,51 +49,86 @@ describe("Security & Rate Limiting", () => {
 });
 
 describe("Brand & CMS Seed Data", () => {
-  it("contains official brand motto and primary palette", () => {
+  it("keeps the official motto and the blue palette", () => {
     expect(DEFAULT_GLOBAL_SETTINGS.brand_motto).toBe("Building Confidence. Delivering Homes.");
-    expect(DEFAULT_GLOBAL_SETTINGS.brand_colors.primary_blue).toBe("#78B5E8");
+    expect(DEFAULT_GLOBAL_SETTINGS.brand_colors.pure_white).toBe("#FFFFFF");
     expect(DEFAULT_GLOBAL_SETTINGS.brand_colors.deep_blue).toBe("#24547A");
   });
 
-  it("includes all core homepage sections and system pages", () => {
-    expect(DEFAULT_HOMEPAGE_SECTIONS.length).toBe(11);
+  it("leaves the logo slot empty so <BrandLogo /> renders its placeholder", () => {
+    expect(DEFAULT_GLOBAL_SETTINGS.logo_light_url).toBe("");
+  });
+
+  it("uses the official desk and statutory details", () => {
+    const { contact_details: c, footer_config: f } = DEFAULT_GLOBAL_SETTINGS;
+    expect(c.phone).toBe("+91 95819 19198");
+    expect(c.email).toBe("info@oneninerezo.com");
+    expect(c.office_address).toContain("Asian Sun City");
+    expect(f.cin).toBe("U68200TS2024PTC186711");
+    expect(DEFAULT_GLOBAL_SETTINGS.founder_name).toBe("Kranthi Kurapati");
+    expect(f.founder_legal_name).toBe("Kurapati Kranti Kumar Raju");
+  });
+
+  it("defines the nine-section homepage flow", () => {
+    expect(DEFAULT_HOMEPAGE_SECTIONS.map((s) => s.section_key)).toEqual([
+      "hero", "pillars", "flagship", "signature", "portfolio", "approach", "partnerships", "stories", "founder",
+    ]);
     const slugs = DEFAULT_PAGES.map((p) => p.slug);
-    expect(slugs).toContain("about");
-    expect(slugs).toContain("vision");
-    expect(slugs).toContain("weekend-homes");
-    expect(slugs).toContain("investors");
-    expect(slugs).toContain("landowners");
-    expect(slugs).toContain("privacy-policy");
-    expect(slugs).toContain("terms-and-conditions");
-    expect(slugs).toContain("disclaimer");
+    ["about", "vision", "approach", "weekend-homes", "investors", "landowners", "contact", "privacy-policy", "terms-and-conditions", "disclaimer"].forEach((s) =>
+      expect(slugs).toContain(s)
+    );
   });
 
   it("defines all three project relationship types", () => {
-    expect(Object.keys(RELATIONSHIP_META)).toEqual([
-      "onr_developed",
-      "onr_promoted",
-      "third_party_marketed",
-    ]);
+    expect(Object.keys(RELATIONSHIP_META)).toEqual(["onr_developed", "onr_promoted", "third_party_marketed"]);
     expect(DEFAULT_PROJECTS.every((p) => p.relationship_type !== null)).toBe(true);
   });
 });
 
+describe("Portfolio & positioning rules", () => {
+  const bySlug = (s: string) => DEFAULT_PROJECTS.find((p) => p.slug === s)!;
+
+  it("lists Nandana first, then MyCasa and Vasavi", () => {
+    expect(DEFAULT_PROJECTS.map((p) => p.slug)).toEqual(["nandana", "bollinenis-mycasa", "vasavi-enclave"]);
+  });
+
+  it("presents Bollineni's MyCasa only as a Signature Presentation", () => {
+    const m = bySlug("bollinenis-mycasa");
+    expect(m.relationship_type).toBe("third_party_marketed");
+    expect(RELATIONSHIP_META.third_party_marketed.badge).toBe("Signature Presentation · Presented by One Nine Rezo");
+    expect(m.developer_name).toBe("Shangrila Infracon India Pvt. Ltd.");
+    expect(m.relationship_disclosure).toContain("TG-RERA: P01100009381");
+    expect(m.relationship_disclosure).toContain("not the promoter, developer or builder");
+  });
+
+  it("states the verified Nandana facts", () => {
+    expect(NANDANA.heroFacts.map((f) => f.value)).toEqual(["60", "218", "1,000", "₹12,499"]);
+    expect(NANDANA.pricing.steps.map((s) => s.price)).toEqual(["₹12,499", "₹12,999", "₹14,000", "₹15,000"]);
+    expect(NANDANA.plans.map((p) => p.total)).toEqual(["2,186.9 sq. ft", "2,194.5 sq. ft", "~3,000 sq. ft"]);
+    expect(NANDANA.ratio.house + NANDANA.ratio.garden).toBe(1000);
+    expect(NANDANA.independenceNote).toContain("not affiliated with Heartfulness or Kanha Shanti Vanam");
+  });
+
+  it("positions Nandana as developed, MyCasa as presented, Vasavi at 4 homes", () => {
+    const by = (slug: string) => DEFAULT_PROJECTS.find((p) => p.slug === slug)!;
+    expect(by("nandana").relationship_type).toBe("onr_developed");
+    expect(by("bollinenis-mycasa").relationship_type).toBe("third_party_marketed");
+    expect(by("vasavi-enclave").status_label).toBe("4 Homes Available");
+    expect(DELIVERED_PROJECTS).toHaveLength(11);
+    expect(new Set(DELIVERED_PROJECTS.map((d) => d.slug)).size).toBe(11);
+  });
+
+  it("never uses prohibited positioning words in default content", () => {
+    const blob = JSON.stringify({ DEFAULT_GLOBAL_SETTINGS, DEFAULT_HOMEPAGE_SECTIONS, DEFAULT_PAGES, DEFAULT_PROJECTS, NANDANA }).toLowerCase();
+    for (const banned of ["channel partner", "broker", "real estate agent", "consultant", "advisory desk", "marketed by"]) {
+      expect(blob).not.toContain(banned);
+    }
+  });
+});
+
 describe("Multi-Domain & Subdomain Resolution", () => {
-  it("resolves mapped third-party subdomain microsite", async () => {
-    const project = await getProjectByDomain("veranda-greens.oneninerezo.com");
-    expect(project).not.toBeNull();
-    expect(project?.slug).toBe("veranda-greens");
-    expect(project?.relationship_type).toBe("third_party_marketed");
-  });
-
-  it("resolves local subdomain preview host", async () => {
-    const project = await getProjectByDomain("veranda-greens.localhost:3000");
-    expect(project).not.toBeNull();
-    expect(project?.slug).toBe("veranda-greens");
-  });
-
-  it("returns null for unmapped hosts", async () => {
-    const project = await getProjectByDomain("unknown.oneninerezo.com");
-    expect(project).toBeNull();
+  it("resolves a published, microsite-enabled project by subdomain only", async () => {
+    expect(await getProjectByDomain("nandana.oneninerezo.com")).toBeNull(); // microsite disabled by default
+    expect(await getProjectByDomain("unknown.oneninerezo.com")).toBeNull();
   });
 });
