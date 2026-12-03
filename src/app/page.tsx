@@ -406,24 +406,48 @@ export default async function HomePage() {
         {!hidden.has("founder") && (
         <section className="py-24 lg:py-28">
           <div className="mx-auto max-w-[80rem] px-5 sm:px-8 lg:px-10">
-            <Reveal className="grid grid-cols-1 gap-10 rounded-3xl border border-[var(--onr-hairline)] bg-white p-8 shadow-sm sm:p-12 lg:grid-cols-12 lg:gap-14">
-              <div className="lg:col-span-6">
-                <p className="eyebrow">Founder&apos;s Vision</p>
-                <h2 className="display-lg mt-4">{fo.title}</h2>
+            <Reveal className="grid grid-cols-1 items-center gap-10 overflow-hidden rounded-3xl border border-[var(--onr-hairline)] bg-gradient-to-br from-white via-white to-[var(--onr-light-blue)] p-6 shadow-sm sm:p-10 lg:grid-cols-12 lg:gap-14 lg:p-12">
+              <div className="mx-auto w-full max-w-sm lg:col-span-4 lg:max-w-none">
+                <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-[var(--onr-light-blue)]">
+                  {foc.photo_url ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={String(foc.photo_url)} alt={String(foc.founder_name || settings.founder_name)} className="h-full w-full object-cover" />
+                  ) : (
+                    <svg viewBox="0 0 200 250" className="h-full w-full" role="img" aria-label="Founder portrait placeholder">
+                      <rect width="200" height="250" fill="#EAF5FC" />
+                      <circle cx="100" cy="95" r="38" fill="#C6DFF3" />
+                      <path d="M34 250c0-56 29-92 66-92s66 36 66 92z" fill="#C6DFF3" />
+                    </svg>
+                  )}
+                  <div className="absolute inset-x-3 bottom-3 rounded-xl bg-white/90 px-4 py-3 backdrop-blur">
+                    <p className="font-heading text-[15px] leading-tight">{String(foc.founder_name || settings.founder_name)}</p>
+                    <p className="mt-0.5 text-[11px] uppercase tracking-[0.12em] text-[var(--onr-secondary-text)]">
+                      {settings.footer_config?.founder_title || "Founder & Director"}
+                    </p>
+                  </div>
+                </div>
               </div>
-              <div className="lg:col-span-6">
-                <p className="text-[17px] leading-relaxed text-[var(--onr-dark-text)]/85">{fo.subtitle}</p>
-                {fo.cta_primary_label && (
-                  <Link href={fo.cta_primary_href || "/about"} className="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-[var(--onr-deep-blue)] hover:text-[var(--onr-nature-green)]">
-                    {fo.cta_primary_label}
-                    <ArrowRight className="h-4 w-4" strokeWidth={1.8} />
-                  </Link>
-                )}
-                <div className="mt-10 overflow-visible">
+
+              <div className="lg:col-span-8">
+                <p className="eyebrow">Founder&apos;s Message</p>
+                <h2 className="display-lg mt-3">{fo.title}</h2>
+                <blockquote className="mt-6 border-l-[3px] border-[var(--onr-primary-blue)] pl-5 text-[19px] italic leading-relaxed text-[var(--onr-dark-text)]/90">
+                  {String(foc.quote || "Real estate should inspire confidence long before construction begins — through honesty, thoughtful land stewardship, and spaces built for real human life.")}
+                </blockquote>
+                <p className="mt-5 max-w-2xl text-[16px] leading-relaxed text-[var(--onr-secondary-text)]">{fo.subtitle}</p>
+                <div className="mt-6 flex flex-wrap items-end justify-between gap-6">
+                  <div className="max-w-full [&_.signature-ink]:!text-[3.1rem] sm:[&_.signature-ink]:!text-[5rem]">
                   <Signature
                     name={String(foc.founder_name || settings.founder_name)}
                     role={String(foc.founder_role || `${settings.footer_config?.founder_title || "Founder & Director"}, ${settings.company_name}`)}
                   />
+                  </div>
+                  {fo.cta_primary_label && (
+                    <Link href={fo.cta_primary_href || "/about"} className="btn btn-line">
+                      {fo.cta_primary_label}
+                      <ArrowRight className="h-4 w-4" strokeWidth={1.8} />
+                    </Link>
+                  )}
                 </div>
               </div>
             </Reveal>
