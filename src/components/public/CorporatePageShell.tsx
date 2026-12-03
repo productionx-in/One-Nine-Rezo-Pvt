@@ -33,18 +33,14 @@ export async function CorporatePageShell({
     <div className="flex min-h-screen flex-col">
       <Navbar settings={settings} />
       <main className="flex-1">
-        <section className={`border-b border-slate-200/70 py-20 ${heroBgClass}`}>
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            {pageData.hero_config?.eyebrow && (
-              <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--onr-deep-blue)]">
-                {pageData.hero_config.eyebrow}
-              </p>
-            )}
-            <h1 className="font-heading mt-3 max-w-3xl text-4xl font-semibold text-[var(--onr-dark-text)] sm:text-5xl">
+        <section className={`border-b border-[var(--onr-hairline)] py-20 lg:py-28 ${heroBgClass}`}>
+          <div className="mx-auto max-w-[84rem] px-5 sm:px-8 lg:px-12">
+            {pageData.hero_config?.eyebrow && <p className="eyebrow">{pageData.hero_config.eyebrow}</p>}
+            <h1 className="display-lg mt-5 max-w-4xl">
               {pageData.hero_config?.headline || pageData.title}
             </h1>
             {pageData.hero_config?.description && (
-              <p className="mt-5 max-w-2xl text-base leading-relaxed text-[var(--onr-secondary-text)] sm:text-lg">
+              <p className="mt-6 max-w-2xl text-[17px] leading-relaxed text-[var(--onr-secondary-text)]">
                 {pageData.hero_config.description}
               </p>
             )}

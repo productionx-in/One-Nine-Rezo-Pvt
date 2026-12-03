@@ -120,9 +120,18 @@ export interface GlobalSettings {
   footer_config: {
     description: string;
     copyright: string;
+    /** Corporate Identity Number shown in the statutory footer. */
+    cin?: string;
+    /** Founder's title as displayed publicly (e.g. "Founder & Director"). */
+    founder_title?: string;
+    /** Founder's legal name, shown only in statutory disclosures. */
+    founder_legal_name?: string;
+    /** Short statutory / project-information disclaimer. */
+    disclaimer?: string;
   };
   contact_details: {
     office_address: string;
+    office_label?: string;
     phone: string;
     email: string;
     investor_email?: string;
@@ -202,6 +211,13 @@ export interface Project {
   relationship_type: ProjectRelationshipType | null;
   relationship_disclosure: string;
   developer_name: string;
+  /**
+   * Free-form promoter data. Recognised keys:
+   *  - approvals_disclosure: public approvals / title note (editable in /admin)
+   *  - rera_number: TG-RERA registration number, once issued
+   *  - completion: committed completion date
+   *  - promoter: legal name of the promoter entity
+   */
   developer_details?: Record<string, unknown>;
   location: string;
   short_description: string;

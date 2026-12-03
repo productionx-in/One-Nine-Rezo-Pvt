@@ -1,556 +1,430 @@
 import React from "react";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Compass, Eye, Layers, ShieldCheck } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { getGlobalSettings, getHomepageSections, getProjects } from "@/lib/data/cms-queries";
+import { DEFAULT_HOMEPAGE_SECTIONS } from "@/lib/default-data";
 import { Navbar } from "@/components/public/Navbar";
 import { Footer } from "@/components/public/Footer";
 import { PortfolioGrid } from "@/components/public/PortfolioGrid";
-import { EnquiryForm } from "@/components/public/EnquiryForm";
-import type { HomepageSection } from "@/types/cms";
+import { ScrollVideo } from "@/components/public/ScrollVideo";
+import { Reveal } from "@/components/public/Reveal";
+import { PartnershipModal } from "@/components/public/PartnershipModal";
+import { ClientFilms, type ClientFilm } from "@/components/public/ClientFilms";
+import { Signature } from "@/components/public/Signature";
+import { PlotDiagram } from "@/components/public/PlotDiagram";
+import type { HomepageSection, Project } from "@/types/cms";
 
 export const dynamic = "force-dynamic";
 
+type C = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
+
+/** Flagship order on the homepage grid; anything else follows by recency. */
+const PROJECT_ORDER = ["nandana", "bollinenis-mycasa", "vajra-residences", "vasavi-enclave"];
+function orderProjects(projects: Project[]): Project[] {
+  const rank = (p: Project) => {
+    const i = PROJECT_ORDER.indexOf(p.slug);
+    return i === -1 ? PROJECT_ORDER.length : i;
+  };
+  return [...projects].sort((a, b) => rank(a) - rank(b));
+}
+
 export default async function HomePage() {
-  const [settings, sections, projects] = await Promise.all([
+  const [settings, allSections, allProjects] = await Promise.all([
     getGlobalSettings(),
-    getHomepageSections(false),
+    getHomepageSections(true),
     getProjects(true),
   ]);
+  const projects = orderProjects(allProjects);
 
-  function renderSection(section: HomepageSection) {
-    const content = (section.content || {}) as Record<string, unknown>;
+  // CMS rows win; any missing key falls back to the shipped default so the page never breaks.
+  // Rows switched off in /admin (hidden or unpublished) hide their section.
+  const byKey = new Map<string, HomepageSection>();
+  DEFAULT_HOMEPAGE_SECTIONS.forEach((s) => byKey.set(s.section_key, s));
+  allSections.forEach((s) => byKey.set(s.section_key, { ...s, content: s.content ?? {} }));
+  const hidden = new Set(
+    allSections.filter((s) => !s.is_visible || !s.is_published).map((s) => s.section_key)
+  );
+  const get = (k: string) => byKey.get(k) as HomepageSection;
+  const c = (k: string) => (get(k).content || {}) as C;
 
-    switch (section.section_key) {
-      case "hero":
-        return (
-          <section
-            key={section.id}
-            className="relative flex min-h-[78vh] items-center overflow-hidden bg-[var(--onr-soft-bg)]"
-          >
-            {/* Background Video or Image */}
-            {section.video_url ? (
-              <video
-                autoPlay
-                muted
-                loop
-                playsInline
-                className="absolute inset-0 h-full w-full object-cover"
-                src={section.video_url}
-              />
-            ) : (
-              <>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={section.media_url || "/images/hero-architecture.svg"}
-                  alt={section.title}
-                  className="hidden h-full w-full object-cover md:block md:absolute md:inset-0"
-                />
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={section.mobile_media_url || section.media_url || "/images/hero-architecture.svg"}
-                  alt={section.title}
-                  className="absolute inset-0 h-full w-full object-cover md:hidden"
-                />
-              </>
-            )}
-            <div
-              className="absolute inset-0 bg-gradient-to-r from-white/95 via-white/85 to-white/40"
-              style={{ opacity: Math.max(0.65, Number(section.overlay_opacity ?? 0.35) + 0.5) }}
-            />
+  /* ------------------------------ HERO ------------------------------ */
+  const hero = get("hero");
+  const hc = c("hero");
+  const show = (hc.showcase || {}) as C;
 
-            <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-24 sm:px-6 lg:px-8">
-              <div className="max-w-2xl">
-                {Boolean(content.eyebrow) && (
-                  <p className="mb-4 text-xs font-semibold uppercase tracking-[0.18em] text-[var(--onr-deep-blue)]">
-                    {String(content.eyebrow)}
-                  </p>
-                )}
-                <h1 className="font-heading text-4xl font-semibold leading-[1.12] text-[var(--onr-dark-text)] sm:text-5xl lg:text-6xl">
-                  {section.title}
-                </h1>
-                <p className="mt-6 text-base leading-relaxed text-[var(--onr-secondary-text)] sm:text-lg">
-                  {section.subtitle}
-                </p>
-                <div className="mt-9 flex flex-wrap items-center gap-4">
-                  {section.cta_primary_label && (
-                    <Link
-                      href={section.cta_primary_href || "/projects"}
-                      className="inline-flex items-center gap-2 rounded-sm bg-[var(--onr-deep-blue)] px-6 py-3.5 text-sm font-medium text-white transition-colors hover:bg-[#1c4362]"
-                    >
-                      {section.cta_primary_label}
-                      <ArrowRight className="h-4 w-4" />
-                    </Link>
-                  )}
-                  {section.cta_secondary_label && (
-                    <Link
-                      href={section.cta_secondary_href || "/landowners"}
-                      className="inline-flex items-center gap-2 rounded-sm border border-[var(--onr-deep-blue)]/30 bg-white/90 px-6 py-3.5 text-sm font-medium text-[var(--onr-deep-blue)] transition-colors hover:bg-[var(--onr-light-blue)]"
-                    >
-                      {section.cta_secondary_label}
-                    </Link>
-                  )}
-                </div>
-              </div>
-            </div>
-          </section>
-        );
+  /* ---------------------------- FLAGSHIP ---------------------------- */
+  const fl = get("flagship");
+  const fc = c("flagship");
 
-      case "intro": {
-        const principles = (content.principles as Array<{ title: string; description: string }>) || [];
-        return (
-          <section key={section.id} className="bg-white py-24">
-            <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-14 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-              <div className="lg:col-span-6">
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--onr-primary-blue)]">
-                  One Nine Rezo
-                </p>
-                <h2 className="font-heading mt-3 text-3xl font-semibold text-[var(--onr-dark-text)] sm:text-4xl">
-                  {section.title}
-                </h2>
-                <p className="mt-5 text-base leading-relaxed text-[var(--onr-secondary-text)]">
-                  {section.subtitle}
-                </p>
-                {Boolean(content.body_secondary) && (
-                  <p className="mt-4 text-base leading-relaxed text-[var(--onr-secondary-text)]">
-                    {String(content.body_secondary)}
-                  </p>
-                )}
+  /* --------------------------- SIGNATURE ---------------------------- */
+  const sg = get("signature");
+  const sc = c("signature");
 
-                <div className="mt-8 space-y-4">
-                  {principles.map((p, idx) => (
-                    <div key={idx} className="flex items-start gap-3.5 border-l-2 border-[var(--onr-primary-blue)] pl-4">
-                      <div>
-                        <h3 className="font-heading text-sm font-semibold text-[var(--onr-dark-text)]">
-                          {p.title}
-                        </h3>
-                        <p className="mt-0.5 text-sm text-[var(--onr-secondary-text)]">
-                          {p.description}
-                        </p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
+  const pt = get("portfolio");
+  const ptc = c("portfolio");
+  const up = (ptc.upcoming || {}) as C;
 
-                {section.cta_primary_label && (
-                  <Link
-                    href={section.cta_primary_href || "/about"}
-                    className="mt-8 inline-flex items-center gap-2 text-sm font-semibold text-[var(--onr-deep-blue)] hover:text-[var(--onr-primary-blue)]"
-                  >
-                    {section.cta_primary_label}
-                    <ArrowRight className="h-4 w-4" />
-                  </Link>
-                )}
-              </div>
+  const ap = get("approach");
+  const stages = (c("approach").stages || []) as Array<{ step: string; title: string; description: string }>;
 
-              <div className="lg:col-span-6">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={section.media_url || "/images/intro-courtyard.svg"}
-                  alt={section.title}
-                  loading="lazy"
-                  className="w-full rounded-sm border border-slate-200 object-cover"
-                />
-              </div>
-            </div>
-          </section>
-        );
-      }
+  const pa = get("partnerships");
+  const pc = c("partnerships");
 
-      case "portfolio":
-        return (
-          <section key={section.id} className="border-y border-slate-100 bg-[var(--onr-soft-bg)] py-24">
-            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-              <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-                <div className="max-w-2xl">
-                  <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--onr-deep-blue)]">
-                    Development Portfolio
-                  </p>
-                  <h2 className="font-heading mt-2 text-3xl font-semibold text-[var(--onr-dark-text)] sm:text-4xl">
-                    {section.title}
-                  </h2>
-                  <p className="mt-3 text-base text-[var(--onr-secondary-text)]">
-                    {section.subtitle}
-                  </p>
-                </div>
-                {section.cta_primary_label && (
-                  <Link
-                    href={section.cta_primary_href || "/projects"}
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--onr-deep-blue)] hover:text-[var(--onr-primary-blue)]"
-                  >
-                    {section.cta_primary_label}
-                    <ArrowRight className="h-4 w-4" />
-                  </Link>
-                )}
-              </div>
+  const st = get("stories");
+  const stc = c("stories");
+  const films = ((stc.videos || []) as ClientFilm[]).filter((v) => v?.video_url);
 
-              <PortfolioGrid
-                projects={projects}
-                categories={(content.categories as string[]) || undefined}
-              />
-            </div>
-          </section>
-        );
-
-      case "vision":
-        return (
-          <section key={section.id} className="bg-[var(--onr-light-green)] py-24">
-            <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-              <div className="lg:col-span-6">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={section.media_url || "/images/vision-landscape.svg"}
-                  alt={section.title}
-                  loading="lazy"
-                  className="w-full rounded-sm border border-[#78966B]/25 object-cover"
-                />
-              </div>
-              <div className="lg:col-span-6">
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--onr-nature-green)]">
-                  Our Vision
-                </p>
-                <h2 className="font-heading mt-3 text-3xl font-semibold text-[var(--onr-dark-text)] sm:text-4xl">
-                  {section.title}
-                </h2>
-                <p className="mt-5 text-base leading-relaxed text-[var(--onr-dark-text)]/80">
-                  {section.subtitle}
-                </p>
-                {Boolean(content.body_secondary) && (
-                  <p className="mt-4 text-base leading-relaxed text-[var(--onr-secondary-text)]">
-                    {String(content.body_secondary)}
-                  </p>
-                )}
-                {section.cta_primary_label && (
-                  <Link
-                    href={section.cta_primary_href || "/vision"}
-                    className="mt-8 inline-flex items-center gap-2 rounded-sm bg-[var(--onr-nature-green)] px-6 py-3 text-sm font-medium text-white transition-opacity hover:opacity-90"
-                  >
-                    {section.cta_primary_label}
-                    <ArrowRight className="h-4 w-4" />
-                  </Link>
-                )}
-              </div>
-            </div>
-          </section>
-        );
-
-      case "weekend_homes":
-        return (
-          <section key={section.id} className="bg-white py-24">
-            <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-              <div className="lg:col-span-6">
-                {Boolean(content.badge) && (
-                  <span className="inline-block rounded-sm bg-[var(--onr-light-green)] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[var(--onr-nature-green)]">
-                    {String(content.badge)}
-                  </span>
-                )}
-                <h2 className="font-heading mt-4 text-3xl font-semibold text-[var(--onr-dark-text)] sm:text-4xl">
-                  {section.title}
-                </h2>
-                <p className="mt-5 text-base leading-relaxed text-[var(--onr-secondary-text)]">
-                  {section.subtitle}
-                </p>
-                {Boolean(content.note) && (
-                  <p className="mt-4 rounded-sm border border-slate-200 bg-[var(--onr-soft-bg)] p-3.5 text-xs text-[var(--onr-secondary-text)]">
-                    {String(content.note)}
-                  </p>
-                )}
-                <div className="mt-8 flex flex-wrap gap-3">
-                  {section.cta_primary_label && (
-                    <Link
-                      href={section.cta_primary_href || "/weekend-homes"}
-                      className="inline-flex items-center gap-2 rounded-sm bg-[var(--onr-deep-blue)] px-6 py-3 text-sm font-medium text-white hover:bg-[#1c4362]"
-                    >
-                      {section.cta_primary_label}
-                      <ArrowRight className="h-4 w-4" />
-                    </Link>
-                  )}
-                  {section.cta_secondary_label && (
-                    <Link
-                      href={section.cta_secondary_href || "/weekend-homes#register-interest"}
-                      className="inline-flex items-center gap-2 rounded-sm border border-[var(--onr-nature-green)] px-6 py-3 text-sm font-medium text-[var(--onr-nature-green)] hover:bg-[var(--onr-light-green)]"
-                    >
-                      {section.cta_secondary_label}
-                    </Link>
-                  )}
-                </div>
-              </div>
-
-              <div className="lg:col-span-6">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={section.media_url || "/images/weekend-homes.svg"}
-                  alt={section.title}
-                  loading="lazy"
-                  className="w-full rounded-sm border border-slate-200 object-cover"
-                />
-              </div>
-            </div>
-          </section>
-        );
-
-      case "approach": {
-        const stages =
-          (content.stages as Array<{ step: string; title: string; description: string }>) || [];
-        return (
-          <section key={section.id} className="border-y border-slate-100 bg-[var(--onr-soft-bg)] py-24">
-            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-              <div className="max-w-2xl">
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--onr-deep-blue)]">
-                  Our Approach
-                </p>
-                <h2 className="font-heading mt-2 text-3xl font-semibold text-[var(--onr-dark-text)] sm:text-4xl">
-                  {section.title}
-                </h2>
-                <p className="mt-3 text-base text-[var(--onr-secondary-text)]">{section.subtitle}</p>
-              </div>
-
-              <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-4">
-                {stages.map((st, idx) => (
-                  <div key={idx} className="rounded-sm border border-slate-200 bg-white p-7">
-                    <span className="font-heading text-xs font-semibold tracking-widest text-[var(--onr-primary-blue)]">
-                      STAGE {st.step}
-                    </span>
-                    <h3 className="font-heading mt-3 text-xl font-semibold text-[var(--onr-dark-text)]">
-                      {st.title}
-                    </h3>
-                    <p className="mt-2.5 text-sm leading-relaxed text-[var(--onr-secondary-text)]">
-                      {st.description}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </section>
-        );
-      }
-
-      case "investors": {
-        const points = (content.points as Array<{ title: string; description: string }>) || [];
-        return (
-          <section key={section.id} className="bg-white py-24">
-            <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-              <div className="lg:col-span-5">
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--onr-deep-blue)]">
-                  Investors &amp; Capital Partners
-                </p>
-                <h2 className="font-heading mt-2 text-3xl font-semibold text-[var(--onr-dark-text)] sm:text-4xl">
-                  {section.title}
-                </h2>
-                <p className="mt-4 text-base leading-relaxed text-[var(--onr-secondary-text)]">
-                  {section.subtitle}
-                </p>
-                <div className="mt-8 space-y-4">
-                  {points.map((pt, idx) => (
-                    <div key={idx} className="flex items-start gap-3">
-                      <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[var(--onr-deep-blue)]" />
-                      <div>
-                        <h3 className="text-sm font-semibold text-[var(--onr-dark-text)]">
-                          {pt.title}
-                        </h3>
-                        <p className="text-sm text-[var(--onr-secondary-text)]">{pt.description}</p>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              <div className="lg:col-span-7">
-                <div className="rounded-sm border border-slate-200 bg-[var(--onr-soft-bg)] p-7 sm:p-9">
-                  <h3 className="font-heading mb-5 text-xl font-semibold text-[var(--onr-dark-text)]">
-                    {section.cta_primary_label || "Discuss Investment Opportunities"}
-                  </h3>
-                  <EnquiryForm
-                    category="investor"
-                    sourcePage="/"
-                    submitLabel={section.cta_primary_label || "Discuss Investment Opportunities"}
-                    disclaimerText={String(content.disclaimer || "")}
-                  />
-                </div>
-              </div>
-            </div>
-          </section>
-        );
-      }
-
-      case "landowners":
-        return (
-          <section key={section.id} className="border-y border-slate-100 bg-[var(--onr-light-blue)]/50 py-24">
-            <div className="mx-auto grid max-w-7xl grid-cols-1 gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-              <div className="lg:col-span-5">
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--onr-deep-blue)]">
-                  Landowners &amp; Development Partners
-                </p>
-                <h2 className="font-heading mt-2 text-3xl font-semibold text-[var(--onr-dark-text)] sm:text-4xl">
-                  {section.title}
-                </h2>
-                <p className="mt-4 text-base leading-relaxed text-[var(--onr-secondary-text)]">
-                  {section.subtitle}
-                </p>
-                <div className="mt-8 rounded-sm border border-[var(--onr-primary-blue)]/30 bg-white p-5 text-sm text-[var(--onr-secondary-text)]">
-                  We evaluate urban residential plots, joint-development parcels, and weekend-home or
-                  farmland opportunities across Hyderabad and surrounding growth corridors.
-                </div>
-              </div>
-
-              <div className="lg:col-span-7">
-                <div className="rounded-sm border border-slate-200 bg-white p-7 sm:p-9">
-                  <h3 className="font-heading mb-5 text-xl font-semibold text-[var(--onr-dark-text)]">
-                    {section.cta_primary_label || "Discuss a Development Partnership"}
-                  </h3>
-                  <EnquiryForm
-                    category="landowner"
-                    sourcePage="/"
-                    showDocumentUpload
-                    submitLabel={section.cta_primary_label || "Discuss a Development Partnership"}
-                    disclaimerText={String(content.disclaimer || "")}
-                  />
-                </div>
-              </div>
-            </div>
-          </section>
-        );
-
-      case "why_onr": {
-        const pillars = (content.pillars as Array<{ title: string; description: string }>) || [];
-        const icons = [Compass, Eye, Layers, ShieldCheck];
-        return (
-          <section key={section.id} className="bg-white py-24">
-            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-              <div className="max-w-2xl">
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--onr-deep-blue)]">
-                  Credibility &amp; Governance
-                </p>
-                <h2 className="font-heading mt-2 text-3xl font-semibold text-[var(--onr-dark-text)] sm:text-4xl">
-                  {section.title}
-                </h2>
-                <p className="mt-3 text-base text-[var(--onr-secondary-text)]">{section.subtitle}</p>
-              </div>
-              <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-                {pillars.map((pillar, idx) => {
-                  const Icon = icons[idx % icons.length];
-                  return (
-                    <div key={idx} className="rounded-sm border border-slate-200 bg-[var(--onr-soft-bg)] p-6">
-                      <Icon className="h-6 w-6 text-[var(--onr-deep-blue)]" />
-                      <h3 className="font-heading mt-4 text-lg font-semibold text-[var(--onr-dark-text)]">
-                        {pillar.title}
-                      </h3>
-                      <p className="mt-2 text-sm leading-relaxed text-[var(--onr-secondary-text)]">
-                        {pillar.description}
-                      </p>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          </section>
-        );
-      }
-
-      case "founder":
-        return (
-          <section key={section.id} className="border-t border-slate-100 bg-[var(--onr-soft-bg)] py-24">
-            <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-              <div className="lg:col-span-4">
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={section.media_url || "/images/founder-placeholder.svg"}
-                  alt={String(content.founder_name || settings.founder_name)}
-                  loading="lazy"
-                  className="w-full rounded-sm border border-slate-200 object-cover"
-                />
-              </div>
-              <div className="lg:col-span-8">
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[var(--onr-deep-blue)]">
-                  Founder&apos;s Message
-                </p>
-                <h2 className="font-heading mt-2 text-3xl font-semibold text-[var(--onr-dark-text)] sm:text-4xl">
-                  {section.title}
-                </h2>
-                <blockquote className="mt-5 border-l-2 border-[var(--onr-primary-blue)] pl-5 text-lg italic leading-relaxed text-[var(--onr-dark-text)]">
-                  &ldquo;{section.subtitle}&rdquo;
-                </blockquote>
-                <p className="mt-5 text-sm leading-relaxed text-[var(--onr-secondary-text)]">
-                  {String(content.message || "")}
-                </p>
-                <p className="mt-3 text-xs text-[var(--onr-secondary-text)]">
-                  {String(content.bio || "")}
-                </p>
-                <div className="mt-6">
-                  <div className="font-heading text-base font-semibold text-[var(--onr-dark-text)]">
-                    {String(content.founder_name || settings.founder_name)}
-                  </div>
-                  <div className="text-xs uppercase tracking-wider text-[var(--onr-secondary-text)]">
-                    {String(content.founder_role || "Founder & Managing Director")}
-                  </div>
-                </div>
-                {section.cta_primary_label && (
-                  <Link
-                    href={section.cta_primary_href || "/about"}
-                    className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-[var(--onr-deep-blue)] hover:text-[var(--onr-primary-blue)]"
-                  >
-                    {section.cta_primary_label}
-                    <ArrowRight className="h-4 w-4" />
-                  </Link>
-                )}
-              </div>
-            </div>
-          </section>
-        );
-
-      case "final_cta":
-        return (
-          <section key={section.id} className="relative overflow-hidden bg-[var(--onr-deep-blue)] py-24 text-white">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={section.media_url || "/images/cta-greenery.svg"}
-              alt=""
-              className="absolute inset-0 h-full w-full object-cover opacity-35"
-            />
-            <div className="relative z-10 mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
-              <h2 className="font-heading text-3xl font-semibold sm:text-4xl">{section.title}</h2>
-              <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-white/85">
-                {section.subtitle}
-              </p>
-              <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
-                {section.cta_primary_label && (
-                  <Link
-                    href={section.cta_primary_href || "/landowners"}
-                    className="rounded-sm bg-white px-6 py-3.5 text-sm font-medium text-[var(--onr-deep-blue)] transition-colors hover:bg-[var(--onr-light-blue)]"
-                  >
-                    {section.cta_primary_label}
-                  </Link>
-                )}
-                {section.cta_secondary_label && (
-                  <Link
-                    href={section.cta_secondary_href || "/contact"}
-                    className="rounded-sm border border-white/50 px-6 py-3.5 text-sm font-medium text-white transition-colors hover:bg-white/10"
-                  >
-                    {section.cta_secondary_label}
-                  </Link>
-                )}
-              </div>
-            </div>
-          </section>
-        );
-
-      default:
-        return (
-          <section key={section.id} className="py-16">
-            <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
-              <h2 className="font-heading text-2xl font-semibold text-[var(--onr-dark-text)]">
-                {section.title}
-              </h2>
-              <p className="mt-3 text-base text-[var(--onr-secondary-text)]">{section.subtitle}</p>
-            </div>
-          </section>
-        );
-    }
-  }
+  const fo = get("founder");
+  const foc = c("founder");
+  const pillars = (c("pillars").pillars || []) as Array<{ title: string; description: string }>;
 
   return (
     <div className="flex min-h-screen flex-col">
       <Navbar settings={settings} />
-      <main className="flex-1">{sections.map(renderSection)}</main>
+
+      <main className="flex-1">
+        {/* 2 ─ DAYLIGHT HERO */}
+        {!hidden.has("hero") && (
+          <section className="relative border-b border-[var(--onr-hairline)]">
+            <div className="mx-auto max-w-[84rem] px-5 pb-10 pt-14 sm:px-8 sm:pt-20 lg:px-12 lg:pt-24">
+              <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-end">
+                <div className="lg:col-span-8">
+                  {hc.eyebrow && <p className="eyebrow">{String(hc.eyebrow)}</p>}
+                  <h1 className="display-xl mt-6">{hero.title}</h1>
+                </div>
+                <div className="lg:col-span-4 lg:pb-3">
+                  <p className="text-[17px] leading-relaxed text-[var(--onr-secondary-text)]">{hero.subtitle}</p>
+                  <div className="mt-8 flex flex-wrap gap-3">
+                    {hero.cta_primary_label && (
+                      <Link href={hero.cta_primary_href || "/projects"} className="btn btn-solid">
+                        {hero.cta_primary_label}
+                        <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+                      </Link>
+                    )}
+                    {hero.cta_secondary_label && (
+                      <Link href={hero.cta_secondary_href || "/#partnerships"} className="btn btn-line">
+                        {hero.cta_secondary_label}
+                      </Link>
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              {/* hero visual / scroll-video stage */}
+              <div className="relative mt-12 lg:mt-16">
+                <ScrollVideo
+                  src={hero.video_url || undefined}
+                  poster={hero.media_url || "/images/hero-landscape.svg"}
+                  alt="Daylight view of a farm-villa estate set among mature trees"
+                  className="aspect-[4/3] w-full border border-[var(--onr-hairline)] sm:aspect-[16/9] lg:aspect-[21/9]"
+                />
+                {show.name && (
+                  <Link
+                    href={String(show.href || "/projects/nandana")}
+                    className="group relative -mt-px block border border-[var(--onr-hairline)] bg-[var(--onr-white)] p-6 sm:p-7 lg:absolute lg:bottom-0 lg:right-0 lg:mt-0 lg:w-[34rem] lg:border-b-0 lg:border-r-0"
+                  >
+                    <p className="eyebrow">{String(show.eyebrow || "Now presenting")}</p>
+                    <div className="mt-3 flex items-baseline justify-between gap-4">
+                      <h2 className="font-heading text-4xl">
+                        {String(show.name)}
+                        <span className="ml-3 text-xl italic text-[var(--onr-secondary-text)]">{String(show.descriptor || "")}</span>
+                      </h2>
+                      <ArrowRight className="h-5 w-5 shrink-0 text-[var(--onr-nature-green)] transition-transform group-hover:translate-x-1" strokeWidth={1.4} />
+                    </div>
+                    <p className="mt-2 text-sm text-[var(--onr-secondary-text)]">{String(show.line || "")}</p>
+                    {Array.isArray(show.facts) && (
+                      <dl className="mt-5 grid grid-cols-4 gap-3 border-t border-[var(--onr-hairline)] pt-4">
+                        {(show.facts as Array<{ value: string; label: string }>).map((f) => (
+                          <div key={f.label}>
+                            <dt className="sr-only">{f.label}</dt>
+                            <dd className="font-heading text-2xl leading-none">{f.value}</dd>
+                            <dd className="mt-1.5 text-[10px] uppercase tracking-[0.14em] text-[var(--onr-secondary-text)]">{f.label}</dd>
+                          </div>
+                        ))}
+                      </dl>
+                    )}
+                  </Link>
+                )}
+              </div>
+            </div>
+          </section>
+        )}
+
+        {/* 3 ─ FOUR-PILLAR GOVERNANCE STRIP */}
+        {!hidden.has("pillars") && pillars.length > 0 && (
+          <section aria-label="Governance" className="border-b border-[var(--onr-hairline)] bg-[var(--onr-soft-bg)]">
+            <div className="mx-auto grid max-w-[84rem] grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">
+              {pillars.map((p, i) => (
+                <Reveal key={p.title} delay={i * 80} className="border-[var(--onr-hairline)] px-5 py-9 sm:px-8 lg:border-l lg:first:border-l-0 [&:not(:last-child)]:border-b lg:[&:not(:last-child)]:border-b-0 sm:[&:nth-child(odd)]:border-r lg:[&:nth-child(odd)]:border-r-0">
+                  <p className="text-[11px] tracking-[0.2em] text-[var(--onr-primary-blue)]">{String(i + 1).padStart(2, "0")}</p>
+                  <h3 className="font-heading mt-3 text-[1.65rem] leading-tight">{p.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-[var(--onr-secondary-text)]">{p.description}</p>
+                </Reveal>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {/* 4 ─ FLAGSHIP · NANDANA */}
+        {!hidden.has("flagship") && (
+        <section id="nandana" className="border-b border-[var(--onr-hairline)] py-24 lg:py-32">
+          <div className="mx-auto max-w-[84rem] px-5 sm:px-8 lg:px-12">
+            <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-16">
+              <div className="lg:col-span-6">
+                <Reveal>
+                  <p className="eyebrow">{String(fc.eyebrow || "Flagship Development")}</p>
+                  <h2 className="display-lg mt-5">{fl.title}</h2>
+                  <p className="mt-3 font-heading text-2xl italic text-[var(--onr-secondary-text)]">
+                    {String(fc.name || "Nandana")} — {String(fc.descriptor || "A Farm-Villa Estate")}
+                  </p>
+                  <p className="mt-7 max-w-xl text-[17px] leading-relaxed text-[var(--onr-dark-text)]/85">{fl.subtitle}</p>
+                </Reveal>
+                <Reveal delay={120}>
+                  <dl className="mt-10 divide-y divide-[var(--onr-hairline)] border-y border-[var(--onr-hairline)]">
+                    {((fc.facts || []) as Array<{ label: string; value: string }>).map((f) => (
+                      <div key={f.label} className="grid grid-cols-[7.5rem_1fr] gap-4 py-3.5 text-[15px]">
+                        <dt className="text-[11px] uppercase tracking-[0.18em] text-[var(--onr-secondary-text)] pt-1">{f.label}</dt>
+                        <dd>{f.value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <div className="mt-9 flex flex-wrap gap-3">
+                    <Link href={fl.cta_primary_href || "/projects/nandana"} className="btn btn-solid">
+                      {fl.cta_primary_label || "Explore Nandana"}
+                      <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+                    </Link>
+                    {fl.cta_secondary_label && (
+                      <Link href={fl.cta_secondary_href || "/projects/nandana#enquire"} className="btn btn-line">
+                        {fl.cta_secondary_label}
+                      </Link>
+                    )}
+                  </div>
+                  {fc.tagline && <p className="mt-8 text-sm italic text-[var(--onr-secondary-text)]">{String(fc.tagline)}</p>}
+                </Reveal>
+              </div>
+
+              <div className="space-y-6 lg:col-span-6">
+                <Reveal variant="curtain">
+                  <ScrollVideo
+                    src={fl.video_url || undefined}
+                    poster={fl.media_url || "/images/nandana-plan.svg"}
+                    alt="Nandana layout plan: 218 plots, central boulevard, pond and clubhouse"
+                    className="aspect-[3/2] border border-[var(--onr-hairline)]"
+                    parallax={false}
+                  />
+                </Reveal>
+                <Reveal delay={150}>
+                  <div className="mx-auto max-w-md border border-[var(--onr-hairline)] bg-[var(--onr-soft-bg)] p-6">
+                    <PlotDiagram house={Number(fc.house) || 200} garden={Number(fc.garden) || 800} />
+                    <p className="mt-3 text-center text-[11px] uppercase tracking-[0.18em] text-[var(--onr-secondary-text)]">
+                      One 1,000 sq. yd plot, drawn to scale
+                    </p>
+                  </div>
+                </Reveal>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        )}
+
+        {/* 5 ─ SIGNATURE PRESENTATION · MYCASA */}
+        {!hidden.has("signature") && (
+        <section className="border-b border-[var(--onr-hairline)] bg-[var(--onr-soft-bg)] py-24 lg:py-32">
+          <div className="mx-auto max-w-[84rem] px-5 sm:px-8 lg:px-12">
+            <Reveal className="max-w-3xl">
+              <p className="eyebrow">{String(sc.eyebrow || "Signature Presentation · Presented by One Nine Rezo")}</p>
+              <h2 className="display-lg mt-5">{sg.title}</h2>
+              <p className="mt-6 max-w-2xl text-[17px] leading-relaxed text-[var(--onr-dark-text)]/85">{sg.subtitle}</p>
+            </Reveal>
+
+            <div className="mt-14 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+              <Reveal variant="curtain" className="lg:col-span-7">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={sg.media_url || "/images/mycasa-elevation.svg"}
+                  alt="Elevation of triplex villas at Bollineni's MyCasa"
+                  className="aspect-[16/10] w-full border border-[var(--onr-hairline)] object-cover"
+                />
+              </Reveal>
+              <Reveal className="lg:col-span-5" delay={100}>
+                <dl className="divide-y divide-[var(--onr-hairline)] border-y border-[var(--onr-hairline)]">
+                  {((sc.specs || []) as Array<{ label: string; value: string }>).map((s) => (
+                    <div key={s.label} className="grid grid-cols-[6.5rem_1fr] gap-4 py-3 text-[14.5px]">
+                      <dt className="pt-0.5 text-[11px] uppercase tracking-[0.18em] text-[var(--onr-secondary-text)]">{s.label}</dt>
+                      <dd>{s.value}</dd>
+                    </div>
+                  ))}
+                  {sc.rera && (
+                    <div className="grid grid-cols-[6.5rem_1fr] gap-4 py-3 text-[14.5px]">
+                      <dt className="pt-0.5 text-[11px] uppercase tracking-[0.18em] text-[var(--onr-secondary-text)]">RERA</dt>
+                      <dd>{String(sc.rera)}</dd>
+                    </div>
+                  )}
+                  {sc.promoter && (
+                    <div className="grid grid-cols-[6.5rem_1fr] gap-4 py-3 text-[14.5px]">
+                      <dt className="pt-0.5 text-[11px] uppercase tracking-[0.18em] text-[var(--onr-secondary-text)]">Promoter</dt>
+                      <dd>{String(sc.promoter)}</dd>
+                    </div>
+                  )}
+                </dl>
+                {sc.disclosure && <p className="mt-5 text-xs leading-relaxed text-[var(--onr-secondary-text)]">{String(sc.disclosure)}</p>}
+                <Link href={sg.cta_primary_href || "/projects/bollinenis-mycasa"} className="btn btn-line mt-8">
+                  {sg.cta_primary_label || "View the Presentation"}
+                  <ArrowRight className="h-4 w-4" strokeWidth={1.5} />
+                </Link>
+              </Reveal>
+            </div>
+          </div>
+        </section>
+
+        )}
+
+        {/* 6 ─ SELECTED DEVELOPMENTS */}
+        {!hidden.has("portfolio") && (
+        <section className="border-b border-[var(--onr-hairline)] py-24 lg:py-32">
+          <div className="mx-auto max-w-[84rem] px-5 sm:px-8 lg:px-12">
+            <Reveal className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+              <div className="max-w-2xl">
+                <p className="eyebrow">Developments</p>
+                <h2 className="display-lg mt-5">{pt.title}</h2>
+                <p className="mt-5 text-[17px] text-[var(--onr-secondary-text)]">{pt.subtitle}</p>
+              </div>
+              {pt.cta_primary_label && (
+                <Link href={pt.cta_primary_href || "/projects"} className="inline-flex items-center gap-2 text-[12px] font-medium uppercase tracking-[0.16em] text-[var(--onr-deep-blue)] hover:text-[var(--onr-nature-green)]">
+                  {pt.cta_primary_label}
+                  <ArrowRight className="h-4 w-4" strokeWidth={1.4} />
+                </Link>
+              )}
+            </Reveal>
+
+            <PortfolioGrid projects={projects} showFilters={false} />
+
+            {up.title && (
+              <Reveal className="mt-16 grid grid-cols-1 gap-6 border-t border-[var(--onr-hairline)] pt-8 md:grid-cols-12 md:items-center">
+                <p className="eyebrow md:col-span-3">{String(up.title)}</p>
+                <p className="text-[15px] leading-relaxed text-[var(--onr-secondary-text)] md:col-span-6">{String(up.body || "")}</p>
+                <div className="md:col-span-3 md:text-right">
+                  <Link href={String(up.href || "/#partnerships")} className="text-[12px] font-medium uppercase tracking-[0.16em] text-[var(--onr-deep-blue)] underline decoration-[var(--onr-hairline)] underline-offset-8 hover:text-[var(--onr-nature-green)]">
+                    {String(up.cta || "Discuss a Development")}
+                  </Link>
+                </div>
+              </Reveal>
+            )}
+          </div>
+        </section>
+
+        )}
+
+        {/* 7 ─ OUR APPROACH */}
+        {!hidden.has("approach") && (
+        <section className="border-b border-[var(--onr-hairline)] bg-[var(--onr-soft-bg)] py-24 lg:py-28">
+          <div className="mx-auto max-w-[84rem] px-5 sm:px-8 lg:px-12">
+            <Reveal className="max-w-2xl">
+              <p className="eyebrow">Our Approach</p>
+              <h2 className="display-lg mt-5">{ap.title}</h2>
+              <p className="mt-5 text-[17px] text-[var(--onr-secondary-text)]">{ap.subtitle}</p>
+            </Reveal>
+            <ol className="mt-14 grid grid-cols-1 border-t border-[var(--onr-deep-blue)] md:grid-cols-4">
+              {stages.map((s, i) => (
+                <Reveal as="li" key={s.step} delay={i * 90} className="py-8 md:border-l md:border-[var(--onr-hairline)] md:px-7 md:first:border-l-0 md:first:pl-0">
+                  <span className="font-heading text-5xl text-[var(--onr-primary-blue)]">{s.step}</span>
+                  <h3 className="font-heading mt-6 text-3xl">{s.title}</h3>
+                  <p className="mt-3 text-sm leading-relaxed text-[var(--onr-secondary-text)]">{s.description}</p>
+                </Reveal>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        )}
+
+        {/* 8 ─ CAPITAL & LAND PARTNERSHIPS */}
+        {!hidden.has("partnerships") && (
+        <section id="partnerships" className="scroll-mt-20 border-b border-[var(--onr-hairline)] py-24 lg:py-32">
+          <div className="mx-auto max-w-[84rem] px-5 sm:px-8 lg:px-12">
+            <Reveal className="max-w-3xl">
+              <p className="eyebrow">Partnerships</p>
+              <h2 className="display-lg mt-5">{pa.title}</h2>
+              <p className="mt-6 text-[17px] leading-relaxed text-[var(--onr-secondary-text)]">{pa.subtitle}</p>
+            </Reveal>
+
+            <div className="mt-14 grid grid-cols-1 border border-[var(--onr-hairline)] md:grid-cols-2">
+              {(["investors", "landowners"] as const).map((k, idx) => {
+                const col = (pc[k] || {}) as C;
+                return (
+                  <Reveal key={k} delay={idx * 100} className={`p-8 sm:p-12 ${idx === 0 ? "border-b border-[var(--onr-hairline)] md:border-b-0 md:border-r" : ""}`}>
+                    <p className="eyebrow">{String(col.eyebrow || "")}</p>
+                    <h3 className="font-heading mt-4 text-4xl">{String(col.title || "")}</h3>
+                    <p className="mt-5 text-[15.5px] leading-relaxed text-[var(--onr-secondary-text)]">{String(col.body || "")}</p>
+                    <ul className="mt-7 divide-y divide-[var(--onr-hairline)] border-y border-[var(--onr-hairline)] text-[14.5px]">
+                      {((col.points || []) as string[]).map((p) => (
+                        <li key={p} className="py-3">{p}</li>
+                      ))}
+                    </ul>
+                    <div className="mt-8">
+                      <PartnershipModal
+                        initialTrack={k === "investors" ? "investor" : "landowner"}
+                        triggerLabel={String(col.cta || "Request Investor / JV Brief")}
+                        triggerClassName={idx === 0 ? "btn btn-solid" : "btn btn-line"}
+                        disclaimer={String(pc.disclaimer || "")}
+                      />
+                    </div>
+                  </Reveal>
+                );
+              })}
+            </div>
+            {pc.disclaimer && <p className="mt-6 max-w-3xl text-xs leading-relaxed text-[var(--onr-secondary-text)]">{String(pc.disclaimer)}</p>}
+          </div>
+        </section>
+
+        )}
+
+        {/* 9 ─ CLIENT STORIES */}
+        {!hidden.has("stories") && (
+        <section className="border-b border-[var(--onr-hairline)] bg-[var(--onr-soft-bg)] py-24 lg:py-28">
+          <div className="mx-auto max-w-[84rem] px-5 sm:px-8 lg:px-12">
+            <Reveal className="mb-12 max-w-2xl">
+              <p className="eyebrow">Client Stories</p>
+              <h2 className="display-lg mt-5">{st.title}</h2>
+              <p className="mt-5 text-[17px] text-[var(--onr-secondary-text)]">{st.subtitle}</p>
+            </Reveal>
+            <ClientFilms films={films} emptyNote={String(stc.empty_note || "")} />
+          </div>
+        </section>
+
+        )}
+
+        {/* 10 ─ FOUNDER'S VISION */}
+        {!hidden.has("founder") && (
+        <section className="py-24 lg:py-32">
+          <div className="mx-auto grid max-w-[84rem] grid-cols-1 gap-14 px-5 sm:px-8 lg:grid-cols-12 lg:px-12">
+            <Reveal className="lg:col-span-6">
+              <p className="eyebrow">Founder&apos;s Vision</p>
+              <h2 className="display-xl mt-6">{fo.title}</h2>
+            </Reveal>
+            <div className="lg:col-span-5 lg:col-start-8 lg:pt-6">
+              <Reveal>
+                <p className="text-[17px] leading-relaxed text-[var(--onr-dark-text)]/85">{fo.subtitle}</p>
+                {fo.cta_primary_label && (
+                  <Link href={fo.cta_primary_href || "/about"} className="mt-6 inline-flex items-center gap-2 text-[12px] font-medium uppercase tracking-[0.16em] text-[var(--onr-deep-blue)] hover:text-[var(--onr-nature-green)]">
+                    {fo.cta_primary_label}
+                    <ArrowRight className="h-4 w-4" strokeWidth={1.4} />
+                  </Link>
+                )}
+              </Reveal>
+              <div className="mt-14 overflow-visible">
+                <Signature
+                  name={String(foc.founder_name || settings.founder_name)}
+                  role={String(foc.founder_role || `${settings.footer_config?.founder_title || "Founder & Director"}, ${settings.company_name}`)}
+                />
+              </div>
+            </div>
+          </div>
+        </section>
+        )}
+      </main>
+
       <Footer settings={settings} />
     </div>
   );

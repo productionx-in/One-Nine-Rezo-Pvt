@@ -20,7 +20,7 @@ export function EnquiryForm({
   projectName,
   sourcePage = "/",
   domain,
-  accentColor = "#24547A",
+  accentColor = "#232A22",
   showDocumentUpload = false,
   disclaimerText,
   submitLabel = "Submit Enquiry",
@@ -290,7 +290,7 @@ export function EnquiryForm({
             type="file"
             accept=".pdf,.png,.jpg,.jpeg"
             onChange={(e) => setDocumentFile(e.target.files?.[0] || null)}
-            className="block w-full text-sm text-[var(--onr-secondary-text)] file:mr-4 file:rounded-sm file:border-0 file:bg-[var(--onr-light-blue)] file:px-4 file:py-2 file:text-xs file:font-medium file:text-[var(--onr-deep-blue)] hover:file:bg-[#d5eaf8]"
+            className="block w-full text-sm text-[var(--onr-secondary-text)] file:mr-4 file:rounded-sm file:border-0 file:bg-[var(--onr-light-blue)] file:px-4 file:py-2 file:text-xs file:font-medium file:text-[var(--onr-deep-blue)] hover:file:bg-[#e3ddcc]"
           />
         </div>
       )}
@@ -303,7 +303,7 @@ export function EnquiryForm({
         <div
           className={`rounded-sm border px-4 py-3 text-sm ${
             statusMessage.type === "success"
-              ? "border-[#78966B]/40 bg-[#EEF4EA] text-[#2f4527]"
+              ? "border-[#5A6B4B]/40 bg-[#E8ECDD] text-[#2f3a26]"
               : "border-red-300 bg-red-50 text-red-800"
           }`}
         >

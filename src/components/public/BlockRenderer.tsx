@@ -20,7 +20,7 @@ export function BlockRenderer({
   projectId,
   projectName,
   sourcePage = "/",
-  accentColor = "#24547A",
+  accentColor = "#232A22",
 }: BlockRendererProps) {
   return (
     <div className="divide-y divide-slate-100">

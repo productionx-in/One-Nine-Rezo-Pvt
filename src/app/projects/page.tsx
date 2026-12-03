@@ -7,7 +7,7 @@ import { PortfolioGrid } from "@/components/public/PortfolioGrid";
 export const metadata = {
   title: "Developments & Projects",
   description:
-    "Explore residential developments, weekend-home concepts, farmland communities, and partner projects associated with One Nine Rezo.",
+    "Nandana farm-villa estate, Bollineni's MyCasa (Signature Presentation), Vajra Residences, Vasavi Enclave and upcoming developments by One Nine Rezo.",
 };
 
 export const dynamic = "force-dynamic";
@@ -19,23 +19,18 @@ export default async function ProjectsListingPage() {
     <div className="flex min-h-screen flex-col">
       <Navbar settings={settings} />
       <main className="flex-1">
-        <section className="border-b border-slate-200/70 bg-[var(--onr-soft-bg)] py-20">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[var(--onr-deep-blue)]">
-              Portfolio
-            </p>
-            <h1 className="font-heading mt-3 text-4xl font-semibold text-[var(--onr-dark-text)] sm:text-5xl">
-              Spaces. Communities. Possibilities.
-            </h1>
-            <p className="mt-4 max-w-2xl text-base leading-relaxed text-[var(--onr-secondary-text)]">
-              Every project clearly states One Nine Rezo&apos;s exact role — whether ONR-developed,
-              ONR-promoted partnership, or an independent third-party development marketed by ONR.
+        <section className="border-b border-[var(--onr-hairline)] py-20 lg:py-28">
+          <div className="mx-auto max-w-[84rem] px-5 sm:px-8 lg:px-12">
+            <p className="eyebrow">Developments</p>
+            <h1 className="display-lg mt-5">Spaces Built to Endure.</h1>
+            <p className="mt-6 max-w-2xl text-[17px] leading-relaxed text-[var(--onr-secondary-text)]">
+              Every development states One Nine Rezo&apos;s exact role: developed, promoted, or presented as a Signature Presentation.
             </p>
           </div>
         </section>
 
-        <section className="py-16">
-          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <section className="py-16 lg:py-20">
+          <div className="mx-auto max-w-[84rem] px-5 sm:px-8 lg:px-12">
             <PortfolioGrid projects={projects} />
           </div>
         </section>

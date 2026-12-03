@@ -26,7 +26,19 @@ export async function getGlobalSettings(): Promise<GlobalSettings> {
       .eq("site_key", "default")
       .single();
     if (error || !data) return DEFAULT_GLOBAL_SETTINGS;
-    return data as GlobalSettings;
+    // Merge over defaults so newly added settings keys never render as undefined.
+    const row = data as GlobalSettings;
+    const d = DEFAULT_GLOBAL_SETTINGS;
+    return {
+      ...d,
+      ...row,
+      brand_colors: { ...d.brand_colors, ...row.brand_colors },
+      footer_config: { ...d.footer_config, ...row.footer_config },
+      contact_details: { ...d.contact_details, ...row.contact_details },
+      header_ctas: { ...d.header_ctas, ...row.header_ctas },
+      seo_defaults: { ...d.seo_defaults, ...row.seo_defaults },
+      navigation: row.navigation?.length ? row.navigation : d.navigation,
+    };
   } catch {
     return DEFAULT_GLOBAL_SETTINGS;
   }
