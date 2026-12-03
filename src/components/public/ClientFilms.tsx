@@ -21,7 +21,7 @@ function FilmCard({ film }: { film: ClientFilm }) {
 
   return (
     <figure className="w-[78vw] shrink-0 snap-start sm:w-[26rem]">
-      <div className="relative aspect-video overflow-hidden border border-[var(--onr-hairline)] bg-[var(--onr-light-blue)]">
+      <div className="relative aspect-video overflow-hidden rounded-2xl border border-[var(--onr-hairline)] bg-[var(--onr-light-blue)]">
         {playing ? (
           yt ? (
             <iframe
@@ -63,7 +63,7 @@ export function ClientFilms({ films, emptyNote }: { films: ClientFilm[]; emptyNo
       <div>
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-3" aria-hidden>
           {[0, 1, 2].map((i) => (
-            <div key={i} className="flex aspect-video items-center justify-center border border-dashed border-[var(--onr-hairline)]">
+            <div key={i} className="flex aspect-video items-center justify-center rounded-2xl border border-dashed border-[var(--onr-hairline)]">
               <span className="flex h-12 w-12 items-center justify-center rounded-full border border-[var(--onr-hairline)] text-[var(--onr-secondary-text)]/60">
                 <Play className="ml-0.5 h-4 w-4" strokeWidth={1.4} />
               </span>

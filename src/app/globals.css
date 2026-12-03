@@ -99,9 +99,16 @@ h4,
   color: var(--onr-white);
 }
 .btn-solid:hover {
+  background: #1c4562;
+  border-color: #1c4562;
+}
+.btn:focus-visible, a:focus-visible, button:focus-visible { outline: 2px solid var(--onr-primary-blue); outline-offset: 3px; }
+.btn-green {
   background: var(--onr-nature-green);
+  color: #fff;
   border-color: var(--onr-nature-green);
 }
+.btn-green:hover { filter: brightness(0.92); }
 .btn-line {
   background: transparent;
   color: var(--onr-deep-blue);
