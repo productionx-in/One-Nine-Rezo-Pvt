@@ -1,0 +1,338 @@
+{
+    "_schemaVersion": "1.0.0",
+    "_collection": "faqs",
+    "_revision": 23,
+    "_lastModified": "2026-11-11T08:48:34Z",
+    "data": [
+        {
+            "id": "faq-1",
+            "question": "What does One Nine Rezo do?",
+            "answer": "One Nine Rezo operates across real estate development and property advisory, helping customers explore residential and commercial property opportunities in Hyderabad.",
+            "pageAssignment": "homepage",
+            "category": "General & Advisory",
+            "displayOrder": 1,
+            "status": "published",
+            "updatedAt": "2026-11-11T07:59:51.027Z"
+        },
+        {
+            "id": "faq-2",
+            "question": "What types of properties can I explore through One Nine Rezo?",
+            "answer": "Depending on our current portfolio, you can explore premium apartments, luxury villas, residential communities, plots and commercial properties.",
+            "pageAssignment": "homepage",
+            "category": "General & Advisory",
+            "displayOrder": 2,
+            "status": "published",
+            "updatedAt": "2026-11-11T07:59:51.027Z"
+        },
+        {
+            "id": "faq-3",
+            "question": "Does One Nine Rezo offer projects from other developers?",
+            "answer": "Yes. In addition to its own developments, One Nine Rezo works with selected developer partners to present property opportunities, subject to current availability.",
+            "pageAssignment": "homepage",
+            "category": "General & Advisory",
+            "displayOrder": 3,
+            "status": "published",
+            "updatedAt": "2026-11-11T07:59:51.027Z"
+        },
+        {
+            "id": "faq-4",
+            "question": "Which locations in Hyderabad can I explore?",
+            "answer": "Property options may be available across locations such as Kokapet, Tellapur, Kollur, the Financial District, Gachibowli, Narsingi, Patancheru, Kompally and Miyapur. Availability depends on the current portfolio.",
+            "pageAssignment": "homepage",
+            "category": "General & Advisory",
+            "displayOrder": 4,
+            "status": "published",
+            "updatedAt": "2026-11-11T07:59:51.027Z"
+        },
+        {
+            "id": "faq-5",
+            "question": "Can I schedule a property site visit?",
+            "answer": "Yes. Contact our team with your preferred project and availability so we can coordinate a site visit.",
+            "pageAssignment": "homepage",
+            "category": "General & Advisory",
+            "displayOrder": 5,
+            "status": "published",
+            "updatedAt": "2026-11-11T07:59:51.027Z"
+        },
+        {
+            "id": "faq-6",
+            "question": "Does One Nine Rezo assist with home loans?",
+            "answer": "We can help coordinate home-loan enquiries with relevant lending institutions, subject to availability and lender requirements. Loan approval remains the lender's decision.",
+            "pageAssignment": "homepage",
+            "category": "General & Advisory",
+            "displayOrder": 6,
+            "status": "published",
+            "updatedAt": "2026-11-11T07:59:51.027Z"
+        },
+        {
+            "id": "faq-7",
+            "question": "Can NRIs explore properties through One Nine Rezo?",
+            "answer": "NRIs can contact our team to discuss available property opportunities and remote consultation or site-visit arrangements, where supported.",
+            "pageAssignment": "homepage",
+            "category": "General & Advisory",
+            "displayOrder": 7,
+            "status": "published",
+            "updatedAt": "2026-11-11T07:59:51.027Z"
+        },
+        {
+            "id": "faq-8",
+            "question": "How do I choose the right property for my needs?",
+            "answer": "Start by defining your budget, preferred location, intended use and timeline. Review the project's approvals, documentation, total purchase costs, connectivity and suitability. Our advisory team can help you explore relevant options.",
+            "pageAssignment": "homepage",
+            "category": "General & Advisory",
+            "displayOrder": 8,
+            "status": "published",
+            "updatedAt": "2026-11-11T07:59:51.027Z"
+        },
+        {
+            "id": "faq-9",
+            "question": "How can I verify a project's RERA registration?",
+            "answer": "Where RERA registration is applicable, request the registration details and verify them through the official Telangana RERA portal before proceeding.",
+            "pageAssignment": "homepage",
+            "category": "General & Advisory",
+            "displayOrder": 9,
+            "status": "published",
+            "updatedAt": "2026-11-11T07:59:51.027Z"
+        },
+        {
+            "id": "faq-10",
+            "question": "How can I contact One Nine Rezo?",
+            "answer": "You can contact our team through the enquiry form, phone or email listed on this website to discuss your requirements and available property opportunities.",
+            "pageAssignment": "homepage",
+            "category": "General & Advisory",
+            "displayOrder": 10,
+            "status": "published",
+            "updatedAt": "2026-11-11T07:59:51.027Z"
+        },
+        {
+            "id": "faq-11",
+            "question": "How does One Nine Rezo select the projects in its portfolio?",
+            "answer": "We curate projects through a multi-point vetting framework: promoter credibility and delivery track record, legal clear titles with non-encumbrance status, Telangana RERA and HMDA/GHMC statutory approvals, architectural spatial efficiency, and projected infrastructure growth in the micro-market.",
+            "pageAssignment": "projects",
+            "category": "Projects & TSRERA",
+            "displayOrder": 1,
+            "status": "published",
+            "updatedAt": "2026-11-11T07:59:51.027Z"
+        },
+        {
+            "id": "faq-12",
+            "question": "Are all projects listed RERA-registered?",
+            "answer": "Yes. All active residential and commercial projects offered through One Nine Rezo are registered with the Telangana State Real Estate Regulatory Authority (TSRERA), or clearly identified if under pre-launch regulatory application. RERA registration numbers are published openly for independent buyer verification.",
+            "pageAssignment": "projects",
+            "category": "Projects & TSRERA",
+            "displayOrder": 2,
+            "status": "published",
+            "updatedAt": "2026-11-11T07:59:51.027Z"
+        },
+        {
+            "id": "faq-13",
+            "question": "What is the difference between ONR developments and represented projects?",
+            "answer": "ONR Developments are projects where One Nine Rezo acts directly as the master developer or joint-venture partner managing planning, design, and execution. Represented Projects are developments where ONR acts as the authorized strategic sales, marketing, or transaction advisory partner. In all cases, promoter details and our exact role are transparently disclosed.",
+            "pageAssignment": "projects",
+            "category": "Projects & TSRERA",
+            "displayOrder": 3,
+            "status": "published",
+            "updatedAt": "2026-11-11T07:59:51.027Z"
+        },
+        {
+            "id": "faq-14",
+            "question": "Can NRI buyers purchase and manage properties through One Nine Rezo?",
+            "answer": "Yes. We offer specialized NRI Advisory services, including digital virtual tours, secure power of attorney (POA) advisory, NRE/NRO banking assistance, remote agreement execution, and turnkey property handover management.",
+            "pageAssignment": "projects",
+            "category": "Projects & TSRERA",
+            "displayOrder": 4,
+            "status": "published",
+            "updatedAt": "2026-11-11T07:59:51.027Z"
+        },
+        {
+            "id": "faq-15",
+            "question": "What stages of project completion are available to explore?",
+            "answer": "Our portfolio spans multiple development stages to align with varied financial timelines: Ready-to-Move properties for immediate occupancy and rental yield, Ongoing Projects with stage-linked construction milestones, and select Pre-Launch opportunities for early-stage capital appreciation.",
+            "pageAssignment": "projects",
+            "category": "Projects & TSRERA",
+            "displayOrder": 5,
+            "status": "published",
+            "updatedAt": "2026-11-11T07:59:51.027Z"
+        },
+        {
+            "id": "faq-16",
+            "question": "How do I arrange an on-site visit or private portfolio walkthrough?",
+            "answer": "You can schedule a private site visit by clicking \"Enquire Now\" or contacting our advisory desk directly via WhatsApp or phone (+91 958 19 19 19 8). Our property advisors will coordinate dedicated chauffeur-driven site inspections and customized project presentations at your convenience.",
+            "pageAssignment": "projects",
+            "category": "Projects & TSRERA",
+            "displayOrder": 6,
+            "status": "published",
+            "updatedAt": "2026-11-11T07:59:51.027Z"
+        },
+        {
+            "id": "faq-17",
+            "question": "What services does One Nine Rezo offer?",
+            "answer": "One Nine Rezo offers services across real estate development, sales and marketing, property consulting, and investment advisory. The scope of each engagement depends on the client's requirements and agreed deliverables.",
+            "pageAssignment": "services",
+            "category": "Real Estate Services",
+            "displayOrder": 1,
+            "status": "published",
+            "updatedAt": "2026-11-11T07:59:51.028Z"
+        },
+        {
+            "id": "faq-18",
+            "question": "Is One Nine Rezo based in Hyderabad?",
+            "answer": "Yes. One Nine Rezo is a Hyderabad-based real estate company serving real estate requirements connected to the Hyderabad market and relevant property opportunities.",
+            "pageAssignment": "services",
+            "category": "Real Estate Services",
+            "displayOrder": 2,
+            "status": "published",
+            "updatedAt": "2026-11-11T07:59:51.028Z"
+        },
+        {
+            "id": "faq-19",
+            "question": "Does ONR provide real estate marketing for developers?",
+            "answer": "ONR's real estate sales and marketing offering covers areas such as project positioning, digital marketing, lead generation, campaign strategy, and marketing performance evaluation, subject to the agreed scope of work.",
+            "pageAssignment": "services",
+            "category": "Real Estate Services",
+            "displayOrder": 3,
+            "status": "published",
+            "updatedAt": "2026-11-11T07:59:51.028Z"
+        },
+        {
+            "id": "faq-20",
+            "question": "Can developers engage ONR for project-specific requirements?",
+            "answer": "Developers can approach ONR to discuss project positioning, development-related strategy, consulting, and sales and marketing requirements. The engagement scope is determined after understanding the project and its objectives.",
+            "pageAssignment": "services",
+            "category": "Real Estate Services",
+            "displayOrder": 4,
+            "status": "published",
+            "updatedAt": "2026-11-11T07:59:51.028Z"
+        },
+        {
+            "id": "faq-21",
+            "question": "Does One Nine Rezo provide property investment advisory?",
+            "answer": "ONR offers an investment advisory approach focused on evaluating property opportunities, relevant market context, pricing considerations, ownership costs, and potential risks. Specific services and any applicable regulatory requirements should be confirmed for each engagement.",
+            "pageAssignment": "services",
+            "category": "Real Estate Services",
+            "displayOrder": 5,
+            "status": "published",
+            "updatedAt": "2026-11-11T07:59:51.028Z"
+        },
+        {
+            "id": "faq-22",
+            "question": "Does ONR work with residential and commercial real estate?",
+            "answer": "ONR's service framework can address residential and commercial real estate requirements, subject to the nature of the opportunity, the expertise required, and the agreed engagement scope.",
+            "pageAssignment": "services",
+            "category": "Real Estate Services",
+            "displayOrder": 6,
+            "status": "published",
+            "updatedAt": "2026-11-11T07:59:51.028Z"
+        },
+        {
+            "id": "faq-23",
+            "question": "How can I discuss my real estate requirements with ONR?",
+            "answer": "You can contact One Nine Rezo through the website enquiry form and share your project, consulting, marketing, or investment requirements. The team can review your enquiry and discuss the appropriate next steps.",
+            "pageAssignment": "services",
+            "category": "Real Estate Services",
+            "displayOrder": 7,
+            "status": "published",
+            "updatedAt": "2026-11-11T07:59:51.028Z"
+        },
+        {
+            "id": "faq-24",
+            "question": "How can I contact One Nine Rezo?",
+            "answer": "You can reach our team through the enquiry form on this page, call our advisory hotline at +91 958 19 19 19 8, or email info@oneninerezo.com.",
+            "pageAssignment": "contact",
+            "category": "Office & Advisory",
+            "displayOrder": 1,
+            "status": "published",
+            "updatedAt": "2026-11-11T07:59:51.028Z"
+        },
+        {
+            "id": "faq-25",
+            "question": "Where is the One Nine Rezo corporate office located?",
+            "answer": "Our corporate office is located at B 109, B-BLOCK Asian Sun City, Behind AMB Mall Forest Dept Colony, Kothaguda, X Road, Kondapur, Hyderabad, Telangana 500084.",
+            "pageAssignment": "contact",
+            "category": "Office & Advisory",
+            "displayOrder": 2,
+            "status": "published",
+            "updatedAt": "2026-11-11T07:59:51.028Z"
+        },
+        {
+            "id": "faq-26",
+            "question": "What types of property enquiries can I submit?",
+            "answer": "You can enquire about premium residential properties, real estate investment opportunities, project sales and marketing, real estate advisory, development partnerships, landowner partnerships, NRI services, and other business opportunities.",
+            "pageAssignment": "contact",
+            "category": "Office & Advisory",
+            "displayOrder": 3,
+            "status": "published",
+            "updatedAt": "2026-11-11T07:59:51.028Z"
+        },
+        {
+            "id": "faq-27",
+            "question": "Can I approach One Nine Rezo for project sales and marketing?",
+            "answer": "Yes. Submit an enquiry through the form and select \"Project Sales & Marketing\". Include relevant project information so our team can understand your requirements.",
+            "pageAssignment": "contact",
+            "category": "Office & Advisory",
+            "displayOrder": 4,
+            "status": "published",
+            "updatedAt": "2026-11-11T07:59:51.028Z"
+        },
+        {
+            "id": "faq-28",
+            "question": "Does One Nine Rezo consider development partnerships and joint ventures?",
+            "answer": "You can submit your development partnership or joint venture proposal using the enquiry form. Provide relevant project or land details so the team can review your enquiry.",
+            "pageAssignment": "contact",
+            "category": "Office & Advisory",
+            "displayOrder": 5,
+            "status": "published",
+            "updatedAt": "2026-11-11T07:59:51.028Z"
+        },
+        {
+            "id": "faq-29",
+            "question": "Can I enquire about real estate investment opportunities in Hyderabad?",
+            "answer": "Yes. Select \"Real Estate Investment Opportunities\" in the enquiry form and describe your preferred location, investment objectives, and other relevant requirements.",
+            "pageAssignment": "contact",
+            "category": "Office & Advisory",
+            "displayOrder": 6,
+            "status": "published",
+            "updatedAt": "2026-11-11T07:59:51.028Z"
+        },
+        {
+            "id": "faq-30",
+            "question": "Does One Nine Rezo provide real estate services for NRIs?",
+            "answer": "Select \"NRI Real Estate Services\" in the enquiry form and share the assistance you require. Our team can review your enquiry and advise on the next steps.",
+            "pageAssignment": "contact",
+            "category": "Office & Advisory",
+            "displayOrder": 7,
+            "status": "published",
+            "updatedAt": "2026-11-11T07:59:51.028Z"
+        },
+        {
+            "id": "faq-31",
+            "question": "What information should I include in my enquiry?",
+            "answer": "Provide your name, contact details, enquiry category, preferred location or project, and any additional information that will help our team understand your requirements.",
+            "pageAssignment": "contact",
+            "category": "Office & Advisory",
+            "displayOrder": 8,
+            "status": "published",
+            "updatedAt": "2026-11-11T07:59:51.028Z"
+        },
+        {
+            "id": "faq-32",
+            "question": "What are One Nine Rezo's business hours?",
+            "answer": "The listed business hours are Monday to Sunday, 9 AM to 8 PM.",
+            "pageAssignment": "contact",
+            "category": "Office & Advisory",
+            "displayOrder": 9,
+            "status": "published",
+            "updatedAt": "2026-11-11T07:59:51.028Z"
+        },
+        {
+            "id": "faq-33",
+            "question": "How can I request more information about a property or project?",
+            "answer": "Submit the enquiry form and select the relevant enquiry category. Include the property or project name and your questions so our team can review your requirements.",
+            "pageAssignment": "contact",
+            "category": "Office & Advisory",
+            "displayOrder": 10,
+            "status": "published",
+            "updatedAt": "2026-11-11T07:59:51.028Z"
+        }
+    ]
+}

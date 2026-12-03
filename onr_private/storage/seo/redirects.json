@@ -1,0 +1,24 @@
+{
+    "_schemaVersion": "1.0.0",
+    "_collection": "redirects",
+    "_revision": 14,
+    "_lastModified": "2026-11-11T08:48:34Z",
+    "data": [
+        {
+            "id": "red-1",
+            "sourcePath": "/properties",
+            "destinationUrl": "/projects/",
+            "statusCode": 301,
+            "isActive": true,
+            "createdAt": "2025-02-01T10:00:00Z"
+        },
+        {
+            "id": "red-2",
+            "sourcePath": "/villas-in-isnapur",
+            "destinationUrl": "/projects/ongoing/",
+            "statusCode": 301,
+            "isActive": true,
+            "createdAt": "2025-04-12T11:30:00Z"
+        }
+    ]
+}

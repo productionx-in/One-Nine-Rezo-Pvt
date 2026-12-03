@@ -1,0 +1,29 @@
+{
+    "_schemaVersion": "1.0.0",
+    "_collection": "users",
+    "_revision": 4,
+    "_lastModified": "2026-11-13T13:41:30Z",
+    "data": [
+        {
+            "id": "usr-admin-1",
+            "name": "One Nine Rezo Administrator",
+            "passwordHash": "$2y$12$bzH8FfkCjdTFZLh2ClL79eCbeUP8FUWLYHgdStJEmf3aqEd/ai0E2",
+            "status": "active",
+            "role": "Administrator",
+            "createdAt": "2026-11-11T08:49:03Z",
+            "updatedAt": "2026-11-13T13:41:30Z",
+            "email": "admin@oneninerezo.com",
+            "lastLogin": "2026-11-13T13:41:30Z"
+        },
+        {
+            "id": "usr-editor-1",
+            "name": "One Nine Rezo Editorial",
+            "passwordHash": "$2y$12$ZzanCPv2mLJIamJCKL7fYuezjTTiN5OFrB3nYXqHFPlZApfO8Ivnm",
+            "status": "active",
+            "role": "Editor",
+            "createdAt": "2026-11-11T08:49:03Z",
+            "updatedAt": "2026-11-11T08:49:03Z",
+            "email": "editor@oneninerezo.com"
+        }
+    ]
+}

@@ -1,0 +1,40 @@
+# ONE NINE REZO — UPLOADS DIRECTORY SECURITY LOCKDOWN
+# Completely disables script execution and restricts file access to media formats
+
+# Disable directory listing and script execution
+Options -Indexes -ExecCGI
+
+# Apache 2.4+ Require all denied on script extensions
+<IfModule mod_authz_core.c>
+  <FilesMatch "(?i)\.(php[0-9]?|phtml|phps|phar|pl|py|cgi|sh|bash|exe|bat|cmd|jsp|asp|aspx|shtml)$">
+    Require all denied
+  </FilesMatch>
+</IfModule>
+
+# Apache 2.2 fallback
+<IfModule !mod_authz_core.c>
+  <FilesMatch "(?i)\.(php[0-9]?|phtml|phps|phar|pl|py|cgi|sh|bash|exe|bat|cmd|jsp|asp|aspx|shtml)$">
+    Order Deny,Allow
+    Deny from all
+  </FilesMatch>
+</IfModule>
+
+# Strip PHP handler if mod_php is active
+<IfModule mod_php.c>
+  php_flag engine off
+</IfModule>
+<IfModule mod_php7.c>
+  php_flag engine off
+</IfModule>
+<IfModule mod_php8.c>
+  php_flag engine off
+</IfModule>
+
+# Remove script handlers
+RemoveHandler .php .phtml .php3 .php4 .php5 .php7 .php8 .phps .cgi .pl .py .sh
+SetHandler default-handler
+
+# Force sniffing protection
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+</IfModule>

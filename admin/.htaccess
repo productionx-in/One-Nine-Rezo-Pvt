@@ -1,0 +1,25 @@
+# ====================================================================
+# ONE NINE REZO — ADMIN SPA ROUTING CONFIGURATION
+# Route all admin subpaths to /admin/index.html unless physical file exists
+# ====================================================================
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /admin/
+
+  # If an existing file or directory is requested directly, serve it
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Otherwise fallback to the Admin Single Page Application entrypoint
+  RewriteRule ^ index.html [L]
+</IfModule>
+
+# Security headers for Admin Console
+<IfModule mod_headers.c>
+  Header set X-Frame-Options "DENY"
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  Header set Permissions-Policy "geolocation=(), microphone=(), camera=()"
+</IfModule>

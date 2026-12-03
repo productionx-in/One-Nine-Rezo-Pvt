@@ -1,0 +1,22 @@
+{
+    "_schemaVersion": "1.0.0",
+    "_collection": "audit",
+    "_revision": 2,
+    "_lastModified": "2026-11-11T09:00:32Z",
+    "data": [
+        {
+            "id": "log-6ee0b40c-1794387632",
+            "userId": "usr-admin-1",
+            "userName": "One Nine Rezo Administrator",
+            "action": "LOGIN",
+            "module": "auth",
+            "entityId": "usr-admin-1",
+            "entityName": "Successful login via web console",
+            "details": "Successful login via web console",
+            "timestamp": "2026-11-11T09:00:32Z",
+            "ipAddress": "183.83.254.243",
+            "createdAt": "2026-11-11T09:00:32Z",
+            "updatedAt": "2026-11-11T09:00:32Z"
+        }
+    ]
+}

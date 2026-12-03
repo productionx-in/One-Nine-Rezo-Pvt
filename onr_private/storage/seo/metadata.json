@@ -1,0 +1,92 @@
+{
+    "_schemaVersion": "1.0.0",
+    "_collection": "metadata",
+    "_revision": 14,
+    "_lastModified": "2026-11-11T08:48:34Z",
+    "data": {
+        "/": {
+            "path": "/",
+            "title": "One Nine Rezo | Luxury Real Estate & Strategic Advisory Hyderabad",
+            "description": "Discover curated luxury villas, premium apartments, and strategic real estate advisory across Hyderabad's premier growth corridors.",
+            "focusKeyword": "luxury real estate hyderabad",
+            "secondaryKeywords": [
+                "hyderabad villas",
+                "kollur property",
+                "financial district advisory"
+            ],
+            "canonical": "https://oneninerezo.com/",
+            "robots": "index, follow",
+            "ogTitle": "One Nine Rezo | Luxury Real Estate & Strategic Advisory",
+            "ogDescription": "Discover curated luxury villas and strategic real estate advisory in Hyderabad.",
+            "ogImage": "https://oneninerezo.com/ONR_Logo.png",
+            "twitterTitle": "One Nine Rezo | Real Estate Advisory",
+            "twitterDescription": "Spaces for a better future in Hyderabad.",
+            "twitterImage": "https://oneninerezo.com/ONR_Logo.png",
+            "jsonLdType": "RealEstateAgent",
+            "lastModified": "2026-11-10T21:00:00Z"
+        },
+        "/about/": {
+            "path": "/about/",
+            "title": "About One Nine Rezo | Purpose, Leadership & Strategic Advisory",
+            "description": "Learn about One Nine Rezo's founding philosophy, leadership, and customer-first approach to Hyderabad real estate development.",
+            "focusKeyword": "about one nine rezo",
+            "secondaryKeywords": [
+                "onr leadership",
+                "hyderabad developers",
+                "property consultants"
+            ],
+            "canonical": "https://oneninerezo.com/about/",
+            "robots": "index, follow",
+            "ogTitle": "About One Nine Rezo | Purpose, Leadership & Vision",
+            "ogDescription": "Real estate beyond buildings. Spaces for a better future.",
+            "ogImage": "https://oneninerezo.com/assets/banners/About-Banner.png",
+            "twitterTitle": "About One Nine Rezo",
+            "twitterDescription": "Strategic real estate advisory founded on integrity.",
+            "twitterImage": "https://oneninerezo.com/assets/banners/About-Banner.png",
+            "jsonLdType": "AboutPage",
+            "lastModified": "2026-11-10T20:30:00Z"
+        },
+        "/services/": {
+            "path": "/services/",
+            "title": "Real Estate Services & Advisory Solutions | One Nine Rezo",
+            "description": "Specialized real estate development, sales & marketing, consulting, and property investment advisory in Hyderabad.",
+            "focusKeyword": "real estate advisory hyderabad",
+            "secondaryKeywords": [
+                "property marketing",
+                "developer consulting",
+                "commercial advisory"
+            ],
+            "canonical": "https://oneninerezo.com/services/",
+            "robots": "index, follow",
+            "ogTitle": "Real Estate Strategy. From Vision to Value | One Nine Rezo",
+            "ogDescription": "End-to-end strategic advisory for developers and property buyers.",
+            "ogImage": "https://oneninerezo.com/assets/banners/Services-Banner.png",
+            "twitterTitle": "Real Estate Strategy | One Nine Rezo Services",
+            "twitterDescription": "From Vision to Value.",
+            "twitterImage": "https://oneninerezo.com/assets/banners/Services-Banner.png",
+            "jsonLdType": "Service",
+            "lastModified": "2026-11-10T21:00:00Z"
+        },
+        "/projects/": {
+            "path": "/projects/",
+            "title": "Curated Property Portfolio | Luxury Villas & Apartments Hyderabad",
+            "description": "Explore verified residential and commercial developments across Hyderabad's premier corridors including Shangri-La's MyCasa.",
+            "focusKeyword": "hyderabad luxury projects",
+            "secondaryKeywords": [
+                "mycasa villas",
+                "kokapet luxury apartments",
+                "tellapur gated communities"
+            ],
+            "canonical": "https://oneninerezo.com/projects/",
+            "robots": "index, follow",
+            "ogTitle": "Curated Developments. Strategic Opportunities | One Nine Rezo",
+            "ogDescription": "Verified real estate developments across western Hyderabad.",
+            "ogImage": "https://oneninerezo.com/assets/banners/Project-Banner.png",
+            "twitterTitle": "Curated Developments | One Nine Rezo Portfolio",
+            "twitterDescription": "Strategic opportunities in Hyderabad.",
+            "twitterImage": "https://oneninerezo.com/assets/banners/Project-Banner.png",
+            "jsonLdType": "CollectionPage",
+            "lastModified": "2026-11-10T19:00:00Z"
+        }
+    }
+}

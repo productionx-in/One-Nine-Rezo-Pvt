@@ -1,0 +1,10 @@
+{
+    "_schemaVersion": "1.0.0",
+    "_collection": "rate_limits",
+    "_revision": 4,
+    "_lastModified": "2026-11-13T13:41:30Z",
+    "data": {
+        "attempts": [],
+        "lockouts": []
+    }
+}
