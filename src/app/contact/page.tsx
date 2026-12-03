@@ -33,7 +33,7 @@ export default async function ContactPage() {
           </div>
 
           <div className="lg:col-span-7">
-            <div className="rounded-sm border border-slate-200 bg-[var(--onr-soft-bg)] p-8">
+            <div className="rounded-xl border border-slate-200 bg-[var(--onr-soft-bg)] p-8">
               <h3 className="font-heading mb-5 text-xl font-semibold text-[var(--onr-dark-text)]">
                 Send Us a Message
               </h3>

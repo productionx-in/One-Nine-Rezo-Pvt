@@ -85,7 +85,7 @@ export default async function HomePage() {
     <div className="flex min-h-screen flex-col">
       <Navbar settings={settings} />
 
-      <main className="flex-1">
+      <main id="main" className="flex-1">
         {/* 2 ─ HERO */}
         {!hidden.has("hero") && (
           <section className="relative overflow-hidden bg-gradient-to-b from-[var(--onr-light-blue)] via-[var(--onr-soft-bg)] to-[var(--onr-white)]">

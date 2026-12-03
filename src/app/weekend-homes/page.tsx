@@ -9,8 +9,8 @@ export default function WeekendHomesPage() {
     <CorporatePageShell slug="weekend-homes" heroBgClass="bg-[var(--onr-soft-bg)]">
       <section id="register-interest" className="border-t border-slate-100 bg-[var(--onr-soft-bg)] py-20">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          <div className="rounded-sm border border-slate-200 bg-white p-8 sm:p-10">
-            <span className="inline-block rounded-sm bg-[var(--onr-light-green)] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[var(--onr-nature-green)]">
+          <div className="rounded-xl border border-slate-200 bg-white p-8 sm:p-10">
+            <span className="inline-block rounded-xl bg-[var(--onr-light-green)] px-3 py-1 text-xs font-semibold uppercase tracking-wider text-[var(--onr-nature-green)]">
               Nature-First Living
             </span>
             <h2 className="font-heading mt-3 text-2xl font-semibold text-[var(--onr-dark-text)] sm:text-3xl">

@@ -46,8 +46,8 @@ function Section({
   tint?: boolean;
 }) {
   return (
-    <section id={id} className={`scroll-mt-20 border-b border-[var(--onr-hairline)] py-20 lg:py-28 ${tint ? "bg-[var(--onr-soft-bg)]" : ""}`}>
-      <div className="mx-auto max-w-[84rem] px-5 sm:px-8 lg:px-12">
+    <section id={id} className={`scroll-mt-20 py-20 lg:py-24 ${tint ? "bg-[var(--onr-soft-bg)]" : ""}`}>
+      <div className="mx-auto max-w-[80rem] px-5 sm:px-8 lg:px-10">
         <Reveal className="max-w-3xl">
           <p className="eyebrow">{eyebrow}</p>
           <h2 className="display-lg mt-5">{title}</h2>
@@ -70,7 +70,7 @@ export default async function NandanaPage() {
   return (
     <div className="flex min-h-screen flex-col">
       <Navbar settings={settings} />
-      <main className="flex-1">
+      <main id="main" className="flex-1">
         {/* HERO */}
         <section className="border-b border-[var(--onr-hairline)]">
           <div className="mx-auto max-w-[84rem] px-5 pb-12 pt-14 sm:px-8 sm:pt-20 lg:px-12">
@@ -101,13 +101,13 @@ export default async function NandanaPage() {
               src={project?.hero_config?.video_url || undefined}
               poster={project?.hero_config?.image || "/images/hero-landscape.svg"}
               alt="Nandana farm-villa estate in daylight"
-              className="mt-12 aspect-[4/3] w-full border border-[var(--onr-hairline)] sm:aspect-[16/9] lg:aspect-[21/9]"
+              className="mt-12 aspect-[4/3] w-full overflow-hidden rounded-3xl border border-white shadow-[0_30px_80px_-30px_rgba(36,84,122,0.45)] sm:aspect-[16/9] lg:aspect-[21/9]"
             />
 
-            <dl className="grid grid-cols-2 border-x border-b border-[var(--onr-hairline)] md:grid-cols-4">
+            <dl className="mt-5 grid grid-cols-2 gap-3 md:grid-cols-4">
               {NANDANA.heroFacts.map((f, i) => (
-                <div key={f.label} className={`px-6 py-6 ${i > 0 ? "md:border-l md:border-[var(--onr-hairline)]" : ""} ${i % 2 === 1 ? "border-l border-[var(--onr-hairline)] md:border-l" : ""} ${i > 1 ? "border-t border-[var(--onr-hairline)] md:border-t-0" : ""}`}>
-                  <dd className="font-heading text-4xl leading-none">{f.value}</dd>
+                <div key={f.label} className="rounded-2xl bg-[var(--onr-light-blue)] px-6 py-6">
+                  <dd className="font-heading text-4xl leading-none text-[var(--onr-deep-blue)]">{f.value}</dd>
                   <dt className="mt-2 text-[10.5px] uppercase tracking-[0.18em] text-[var(--onr-secondary-text)]">{f.label}</dt>
                 </div>
               ))}
@@ -115,11 +115,20 @@ export default async function NandanaPage() {
           </div>
         </section>
 
+        <nav aria-label="On this page" className="sticky top-[72px] z-30 border-y border-[var(--onr-hairline)] bg-white/90 backdrop-blur">
+          <ul className="mx-auto flex max-w-[80rem] gap-1 overflow-x-auto px-5 py-2 text-[13px] font-medium sm:px-8 lg:px-10">
+            {[["Ratio", "#ratio"], ["Plans", "#plans"], ["Clubhouse", "#clubhouse"], ["Pricing", "#pricing"], ["Location", "#location"]].map(([l, h]) => (
+              <li key={h}><a href={h} className="block whitespace-nowrap rounded-full px-4 py-1.5 text-[var(--onr-secondary-text)] transition hover:bg-[var(--onr-light-blue)] hover:text-[var(--onr-deep-blue)]">{l}</a></li>
+            ))}
+            <li className="ml-auto"><a href="#enquire" className="block whitespace-nowrap rounded-full bg-[var(--onr-deep-blue)] px-4 py-1.5 text-white">Private Viewing</a></li>
+          </ul>
+        </nav>
+
         {/* 200 / 800 */}
-        <Section eyebrow="The Signature Ratio" title={NANDANA.ratio.headline} lead={NANDANA.ratio.body}>
+        <Section id="ratio" eyebrow="The Signature Ratio" title={NANDANA.ratio.headline} lead={NANDANA.ratio.body}>
           <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-12">
             <Reveal className="lg:col-span-5">
-              <div className="mx-auto max-w-md border border-[var(--onr-hairline)] bg-[var(--onr-soft-bg)] p-7">
+              <div className="mx-auto max-w-md rounded-3xl bg-[var(--onr-light-blue)] p-7">
                 <PlotDiagram house={NANDANA.ratio.house} garden={NANDANA.ratio.garden} />
               </div>
             </Reveal>
@@ -151,7 +160,7 @@ export default async function NandanaPage() {
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
             <Reveal variant="curtain" className="lg:col-span-7">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/nandana-plan.svg" alt="Nandana layout plan" className="aspect-[3/2] w-full border border-[var(--onr-hairline)] object-cover" />
+              <img src="/images/nandana-plan.svg" alt="Nandana layout plan" className="aspect-[3/2] w-full rounded-3xl object-cover shadow-lg" />
               <p className="mt-3 text-[11px] uppercase tracking-[0.18em] text-[var(--onr-secondary-text)]">Illustrative layout. Not to scale.</p>
             </Reveal>
             <Reveal className="lg:col-span-5" delay={100}>
@@ -176,10 +185,10 @@ export default async function NandanaPage() {
               <p className="mt-3 text-[15.5px] leading-relaxed text-[var(--onr-secondary-text)]">{NANDANA.landscape.biodiversity}</p>
             </Reveal>
             <Reveal className="lg:col-span-6 lg:col-start-7" delay={100}>
-              <dl className="grid grid-cols-2 border-l border-t border-[var(--onr-hairline)]">
+              <dl className="grid grid-cols-2 gap-3">
                 {NANDANA.landscape.features.map((f) => (
-                  <div key={f.label} className="border-b border-r border-[var(--onr-hairline)] p-6">
-                    <dd className="font-heading text-5xl leading-none">{f.value}</dd>
+                  <div key={f.label} className="rounded-2xl bg-[var(--onr-light-green)] p-6">
+                    <dd className="font-heading text-5xl leading-none text-[var(--onr-deep-blue)]">{f.value}</dd>
                     <dt className="mt-3 text-[11px] uppercase tracking-[0.16em] text-[var(--onr-secondary-text)]">{f.label}</dt>
                   </div>
                 ))}
@@ -189,12 +198,12 @@ export default async function NandanaPage() {
         </Section>
 
         {/* CLUBHOUSE */}
-        <Section eyebrow="Clubhouse & Amenities" title={NANDANA.clubhouse.headline} lead={NANDANA.clubhouse.note}>
-          <ul className="grid grid-cols-1 border-l border-t border-[var(--onr-hairline)] sm:grid-cols-2 lg:grid-cols-5">
+        <Section id="clubhouse" eyebrow="Clubhouse & Amenities" title={NANDANA.clubhouse.headline} lead={NANDANA.clubhouse.note}>
+          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {NANDANA.clubhouse.items.map((a, i) => (
-              <Reveal as="li" key={a.title} delay={i * 70} className="border-b border-r border-[var(--onr-hairline)] p-7">
+              <Reveal as="li" key={a.title} delay={i * 70} className="rounded-2xl border border-[var(--onr-hairline)] bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
                 <p className="text-[11px] tracking-[0.2em] text-[var(--onr-primary-blue)]">{String(i + 1).padStart(2, "0")}</p>
-                <h3 className="font-heading mt-4 text-2xl leading-tight">{a.title}</h3>
+                <h3 className="mt-4 text-xl leading-tight">{a.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed text-[var(--onr-secondary-text)]">{a.body}</p>
               </Reveal>
             ))}
@@ -208,13 +217,13 @@ export default async function NandanaPage() {
 
         {/* PRICING */}
         <Section id="pricing" eyebrow="Pricing" title={NANDANA.pricing.headline} lead={NANDANA.pricing.body}>
-          <ol className="grid grid-cols-1 border border-[var(--onr-hairline)] md:grid-cols-4">
+          <ol className="grid grid-cols-1 gap-4 md:grid-cols-4">
             {NANDANA.pricing.steps.map((s, i) => (
               <Reveal
                 as="li"
                 key={s.step}
                 delay={i * 90}
-                className={`p-7 md:border-l md:border-[var(--onr-hairline)] md:first:border-l-0 ${i > 0 ? "border-t border-[var(--onr-hairline)] md:border-t-0" : ""} ${s.emphasis ? "bg-[var(--onr-light-green)]" : ""}`}
+                className={`rounded-2xl border p-7 shadow-sm ${s.emphasis ? "border-[var(--onr-nature-green)]/40 bg-[var(--onr-light-green)]" : "border-[var(--onr-hairline)] bg-white"}`}
               >
                 <p className="text-[11px] tracking-[0.2em] text-[var(--onr-primary-blue)]">STEP {s.step}</p>
                 <p className="mt-4 text-[13px] leading-snug text-[var(--onr-secondary-text)]">{s.label}</p>
@@ -224,7 +233,7 @@ export default async function NandanaPage() {
               </Reveal>
             ))}
           </ol>
-          <Reveal className="mt-8 flex flex-col justify-between gap-4 border border-[var(--onr-hairline)] bg-[var(--onr-soft-bg)] p-7 sm:flex-row sm:items-center">
+          <Reveal className="mt-6 flex flex-col justify-between gap-4 rounded-2xl bg-[var(--onr-light-blue)] p-7 sm:flex-row sm:items-center">
             <div>
               <p className="eyebrow">{NANDANA.pricing.villa.label}</p>
               <p className="font-heading mt-2 text-4xl">{NANDANA.pricing.villa.price}</p>
@@ -234,7 +243,7 @@ export default async function NandanaPage() {
         </Section>
 
         {/* LOCATION */}
-        <Section tint eyebrow="Location" title={NANDANA.location.headline} lead={`${NANDANA.locationLine}. ${NANDANA.location.body}`}>
+        <Section id="location" tint eyebrow="Location" title={NANDANA.location.headline} lead={`${NANDANA.locationLine}. ${NANDANA.location.body}`}>
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
             <Reveal className="lg:col-span-7">
               <ul className="divide-y divide-[var(--onr-hairline)] border-y border-[var(--onr-hairline)]">
@@ -272,7 +281,7 @@ export default async function NandanaPage() {
               </div>
             </Reveal>
             <Reveal className="lg:col-span-7" delay={100}>
-              <div className="border border-[var(--onr-hairline)] bg-[var(--onr-soft-bg)] p-7 sm:p-10">
+              <div className="rounded-3xl border border-[var(--onr-hairline)] bg-white p-7 shadow-sm sm:p-10">
                 <h3 className="font-heading mb-6 text-3xl">Request a Private Viewing</h3>
                 <EnquiryForm
                   category="project"

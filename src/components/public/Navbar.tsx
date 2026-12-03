@@ -38,7 +38,7 @@ export function Navbar({ settings }: NavbarProps) {
             <Link
               key={item.href + item.label}
               href={item.href}
-              className="text-[12px] font-medium uppercase tracking-[0.16em] text-[var(--onr-dark-text)]/80 transition-colors hover:text-[var(--onr-nature-green)]"
+              className="text-[14px] font-medium text-[var(--onr-dark-text)]/80 transition-colors hover:text-[var(--onr-deep-blue)]"
             >
               {item.label}
             </Link>
@@ -47,7 +47,7 @@ export function Navbar({ settings }: NavbarProps) {
 
         <div className="hidden shrink-0 lg:block">
           {cta?.label && (
-            <Link href={cta.href || "/#partnerships"} className="btn btn-solid !py-2.5 !text-[12px] uppercase !tracking-[0.14em]">
+            <Link href={cta.href || "/#partnerships"} className="btn btn-solid !py-2.5 !text-[13.5px]">
               {cta.label}
             </Link>
           )}

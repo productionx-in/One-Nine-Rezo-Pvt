@@ -20,7 +20,7 @@ export default async function ProjectsListingPage() {
   return (
     <div className="flex min-h-screen flex-col">
       <Navbar settings={settings} />
-      <main className="flex-1">
+      <main id="main" className="flex-1">
         <section className="border-b border-[var(--onr-hairline)] py-20 lg:py-28">
           <div className="mx-auto max-w-[84rem] px-5 sm:px-8 lg:px-12">
             <p className="eyebrow">Developments</p>

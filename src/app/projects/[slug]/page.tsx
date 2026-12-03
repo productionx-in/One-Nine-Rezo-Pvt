@@ -56,9 +56,9 @@ export default async function ProjectLandingPage({
     <div className="flex min-h-screen flex-col">
       <Navbar settings={settings} />
 
-      <main className="flex-1">
+      <main id="main" className="flex-1">
         {/* Project Header / Hero */}
-        <section className="border-b border-[var(--onr-hairline)]">
+        <section className="bg-gradient-to-b from-[var(--onr-light-blue)] to-white">
           <div className="mx-auto max-w-[84rem] px-5 pb-12 pt-14 sm:px-8 sm:pt-20 lg:px-12">
             <nav aria-label="Breadcrumb" className="text-[11px] uppercase tracking-[0.18em] text-[var(--onr-secondary-text)]">
               <Link href="/projects" className="hover:text-[var(--onr-deep-blue)]">Developments</Link>
@@ -101,7 +101,7 @@ export default async function ProjectLandingPage({
             <img
               src={project.hero_config?.image || "/images/hero-landscape.svg"}
               alt={project.name}
-              className="mt-12 aspect-[16/9] w-full border border-[var(--onr-hairline)] object-cover lg:aspect-[21/9]"
+              className="mt-12 aspect-[16/9] w-full rounded-3xl border border-[var(--onr-hairline)] object-cover shadow-lg lg:aspect-[21/9]"
             />
           </div>
         </section>
@@ -117,7 +117,7 @@ export default async function ProjectLandingPage({
         ) : (
           <section className="py-16">
             <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-              <div className="rounded-sm border border-slate-200 bg-[var(--onr-soft-bg)] p-8">
+              <div className="rounded-xl border border-slate-200 bg-[var(--onr-soft-bg)] p-8">
                 <h2 className="font-heading mb-4 text-2xl font-semibold text-[var(--onr-dark-text)]">
                   Enquire About {project.name}
                 </h2>

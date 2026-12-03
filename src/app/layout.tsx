@@ -75,6 +75,7 @@ export default async function RootLayout({
   return (
     <html lang="en" className={`${inter.variable} ${display.variable} ${signature.variable}`} style={cssVars}>
       <body className="min-h-screen bg-[var(--onr-white)] text-[var(--onr-dark-text)] antialiased">
+        <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:shadow-lg">Skip to content</a>
         {children}
       </body>
     </html>

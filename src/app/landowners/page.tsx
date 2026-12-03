@@ -9,7 +9,7 @@ export default function LandownersPage() {
     <CorporatePageShell slug="landowners" heroBgClass="bg-[var(--onr-light-blue)]/60">
       <section className="py-20">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          <div className="rounded-sm border border-slate-200 bg-white p-8 sm:p-10">
+          <div className="rounded-xl border border-slate-200 bg-white p-8 sm:p-10">
             <h2 className="font-heading text-2xl font-semibold text-[var(--onr-dark-text)]">
               Discuss a Development Partnership
             </h2>

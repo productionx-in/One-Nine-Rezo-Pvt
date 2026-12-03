@@ -9,7 +9,7 @@ export default function InvestorsPage() {
     <CorporatePageShell slug="investors">
       <section className="py-20">
         <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-          <div className="rounded-sm border border-slate-200 bg-[var(--onr-soft-bg)] p-8 sm:p-10">
+          <div className="rounded-xl border border-slate-200 bg-[var(--onr-soft-bg)] p-8 sm:p-10">
             <h2 className="font-heading text-2xl font-semibold text-[var(--onr-dark-text)]">
               Discuss Investment Opportunities
             </h2>

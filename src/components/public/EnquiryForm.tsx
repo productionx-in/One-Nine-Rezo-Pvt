@@ -156,7 +156,7 @@ export function EnquiryForm({
             value={name}
             onChange={(e) => setName(e.target.value)}
             placeholder="Your full name"
-            className="w-full rounded-sm border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[var(--onr-dark-text)] focus:border-[var(--onr-deep-blue)] focus:outline-none"
+            className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[var(--onr-dark-text)] focus:border-[var(--onr-deep-blue)] focus:outline-none"
           />
         </div>
         <div>
@@ -169,7 +169,7 @@ export function EnquiryForm({
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             placeholder="+91"
-            className="w-full rounded-sm border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[var(--onr-dark-text)] focus:border-[var(--onr-deep-blue)] focus:outline-none"
+            className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[var(--onr-dark-text)] focus:border-[var(--onr-deep-blue)] focus:outline-none"
           />
         </div>
       </div>
@@ -185,7 +185,7 @@ export function EnquiryForm({
             value={email}
             onChange={(e) => setEmail(e.target.value)}
             placeholder="you@example.com"
-            className="w-full rounded-sm border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[var(--onr-dark-text)] focus:border-[var(--onr-deep-blue)] focus:outline-none"
+            className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[var(--onr-dark-text)] focus:border-[var(--onr-deep-blue)] focus:outline-none"
           />
         </div>
 
@@ -199,7 +199,7 @@ export function EnquiryForm({
               value={organisation}
               onChange={(e) => setOrganisation(e.target.value)}
               placeholder="Firm / Family Office / Individual"
-              className="w-full rounded-sm border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[var(--onr-dark-text)] focus:border-[var(--onr-deep-blue)] focus:outline-none"
+              className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[var(--onr-dark-text)] focus:border-[var(--onr-deep-blue)] focus:outline-none"
             />
           </div>
         )}
@@ -214,7 +214,7 @@ export function EnquiryForm({
               value={landLocation}
               onChange={(e) => setLandLocation(e.target.value)}
               placeholder="Area / Mandal / Corridor"
-              className="w-full rounded-sm border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[var(--onr-dark-text)] focus:border-[var(--onr-deep-blue)] focus:outline-none"
+              className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[var(--onr-dark-text)] focus:border-[var(--onr-deep-blue)] focus:outline-none"
             />
           </div>
         )}
@@ -230,7 +230,7 @@ export function EnquiryForm({
             value={investmentInterest}
             onChange={(e) => setInvestmentInterest(e.target.value)}
             placeholder="e.g., Residential Developments, Land Partnerships, Weekend Homes"
-            className="w-full rounded-sm border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[var(--onr-dark-text)] focus:border-[var(--onr-deep-blue)] focus:outline-none"
+            className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[var(--onr-dark-text)] focus:border-[var(--onr-deep-blue)] focus:outline-none"
           />
         </div>
       )}
@@ -246,7 +246,7 @@ export function EnquiryForm({
               value={landExtent}
               onChange={(e) => setLandExtent(e.target.value)}
               placeholder="e.g., 2 Acres / 1,500 Sq. Yards"
-              className="w-full rounded-sm border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[var(--onr-dark-text)] focus:border-[var(--onr-deep-blue)] focus:outline-none"
+              className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[var(--onr-dark-text)] focus:border-[var(--onr-deep-blue)] focus:outline-none"
             />
           </div>
           <div>
@@ -256,7 +256,7 @@ export function EnquiryForm({
             <select
               value={opportunityType}
               onChange={(e) => setOpportunityType(e.target.value)}
-              className="w-full rounded-sm border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[var(--onr-dark-text)] focus:border-[var(--onr-deep-blue)] focus:outline-none"
+              className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[var(--onr-dark-text)] focus:border-[var(--onr-deep-blue)] focus:outline-none"
             >
               <option value="Joint Development">Joint Development (JD)</option>
               <option value="Joint Venture">Joint Venture (JV)</option>
@@ -277,7 +277,7 @@ export function EnquiryForm({
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           placeholder="Share any context or questions..."
-          className="w-full rounded-sm border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[var(--onr-dark-text)] focus:border-[var(--onr-deep-blue)] focus:outline-none"
+          className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-[var(--onr-dark-text)] focus:border-[var(--onr-deep-blue)] focus:outline-none"
         />
       </div>
 
@@ -290,7 +290,7 @@ export function EnquiryForm({
             type="file"
             accept=".pdf,.png,.jpg,.jpeg"
             onChange={(e) => setDocumentFile(e.target.files?.[0] || null)}
-            className="block w-full text-sm text-[var(--onr-secondary-text)] file:mr-4 file:rounded-sm file:border-0 file:bg-[var(--onr-light-blue)] file:px-4 file:py-2 file:text-xs file:font-medium file:text-[var(--onr-deep-blue)] hover:file:bg-[#e3ddcc]"
+            className="block w-full text-sm text-[var(--onr-secondary-text)] file:mr-4 file:rounded-xl file:border-0 file:bg-[var(--onr-light-blue)] file:px-4 file:py-2 file:text-xs file:font-medium file:text-[var(--onr-deep-blue)] hover:file:bg-[#e3ddcc]"
           />
         </div>
       )}
@@ -301,7 +301,7 @@ export function EnquiryForm({
 
       {statusMessage && (
         <div
-          className={`rounded-sm border px-4 py-3 text-sm ${
+          className={`rounded-xl border px-4 py-3 text-sm ${
             statusMessage.type === "success"
               ? "border-[#5A6B4B]/40 bg-[#E8ECDD] text-[#2f3a26]"
               : "border-red-300 bg-red-50 text-red-800"
@@ -315,7 +315,7 @@ export function EnquiryForm({
         type="submit"
         disabled={submitting}
         style={{ backgroundColor: accentColor }}
-        className="w-full rounded-sm px-6 py-3 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-60 sm:w-auto"
+        className="w-full rounded-xl px-6 py-3 text-sm font-medium text-white transition-opacity hover:opacity-90 disabled:opacity-60 sm:w-auto"
       >
         {submitting ? "Submitting..." : submitLabel}
       </button>

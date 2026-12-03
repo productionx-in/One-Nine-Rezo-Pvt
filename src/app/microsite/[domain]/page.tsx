@@ -84,14 +84,14 @@ export default async function ProjectMicrositePage({
           <a
             href="#microsite-enquire"
             style={{ backgroundColor: brand.primary_color }}
-            className="rounded-sm px-5 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90"
+            className="rounded-xl px-5 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90"
           >
             Enquire Now
           </a>
         </div>
       </header>
 
-      <main className="flex-1">
+      <main id="main" className="flex-1">
         {/* Microsite Hero */}
         <section className="border-b border-slate-200/70 py-20">
           <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
@@ -119,7 +119,7 @@ export default async function ProjectMicrositePage({
 
               {/* Explicit Developer & Relationship Disclosure */}
               {project.relationship_disclosure && (
-                <div className="mt-6 rounded-sm border border-slate-200 bg-slate-50 p-4 text-xs leading-relaxed text-slate-600">
+                <div className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs leading-relaxed text-slate-600">
                   {project.relationship_disclosure}
                 </div>
               )}
@@ -130,7 +130,7 @@ export default async function ProjectMicrositePage({
               <img
                 src={project.hero_config?.image || "/images/weekend-homes.svg"}
                 alt={project.name}
-                className="w-full rounded-sm border border-slate-200 object-cover"
+                className="w-full rounded-xl border border-slate-200 object-cover"
               />
             </div>
           </div>
@@ -150,7 +150,7 @@ export default async function ProjectMicrositePage({
         {/* Independent Enquiry Section */}
         <section id="microsite-enquire" className="border-t border-slate-200 bg-slate-50 py-20">
           <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-            <div className="rounded-sm border border-slate-200 bg-white p-8 sm:p-10">
+            <div className="rounded-xl border border-slate-200 bg-white p-8 sm:p-10">
               <h2 className="font-heading text-2xl font-semibold">
                 Request Details — {project.name}
               </h2>
