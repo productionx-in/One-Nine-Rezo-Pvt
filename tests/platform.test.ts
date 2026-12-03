@@ -55,8 +55,8 @@ describe("Brand & CMS Seed Data", () => {
     expect(DEFAULT_GLOBAL_SETTINGS.brand_colors.deep_blue).toBe("#24547A");
   });
 
-  it("leaves the logo slot empty so <BrandLogo /> renders its placeholder", () => {
-    expect(DEFAULT_GLOBAL_SETTINGS.logo_light_url).toBe("");
+  it("points the logo slot at the brand logo", () => {
+    expect(DEFAULT_GLOBAL_SETTINGS.logo_light_url).toBe("/brand/ONR_Logo.png");
   });
 
   it("uses the official desk and statutory details", () => {

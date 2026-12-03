@@ -42,8 +42,8 @@ export const DEFAULT_GLOBAL_SETTINGS: GlobalSettings = {
   founder_name: "Kranthi Kurapati",
   // Logo slot: leave empty to render the typographic placeholder in <BrandLogo />.
   // Drop the finalised SVG into /public and set the path here (or in /admin → Settings).
-  logo_light_url: "",
-  logo_dark_url: "",
+  logo_light_url: "/brand/ONR_Logo.png",
+  logo_dark_url: "/brand/ONR_White_Logo.png",
   secondary_logo_url: "",
   favicon_url: "/favicon.svg",
   brand_colors: {
