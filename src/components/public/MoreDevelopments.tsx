@@ -7,7 +7,7 @@ import type { Project } from "@/types/cms";
 import { DELIVERED_PROJECTS } from "@/lib/content/archive";
 
 interface MoreDevelopmentsProps {
-  /** Secondary developments that are still current (e.g. Vasavi Enclave, Vajra Residences). */
+  /** Secondary developments that are still current (e.g. Vasavi Enclave). */
   others: Project[];
   defaultOpen?: boolean;
 }

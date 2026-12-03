@@ -22,7 +22,7 @@ const PILLAR_ICONS = [ShieldCheck, TreePine, Ruler, Handshake];
 type C = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
 
 /** Flagship order on the homepage grid; anything else follows by recency. */
-const PROJECT_ORDER = ["nandana", "bollinenis-mycasa", "vajra-residences", "vasavi-enclave"];
+const PROJECT_ORDER = ["nandana", "bollinenis-mycasa", "vasavi-enclave"];
 function orderProjects(projects: Project[]): Project[] {
   const rank = (p: Project) => {
     const i = PROJECT_ORDER.indexOf(p.slug);
@@ -436,7 +436,7 @@ export default async function HomePage() {
           <div className="mx-auto max-w-[80rem] overflow-hidden rounded-3xl bg-[var(--onr-deep-blue)] px-8 py-14 text-center text-white sm:px-14 sm:py-16">
             <h2 className="mx-auto max-w-2xl !text-white display-md">Let&apos;s build something meaningful.</h2>
             <p className="mx-auto mt-4 max-w-xl text-[15.5px] text-white/75">
-              Visit Nandana, see the Signature Presentation, or talk to us about a development. We respond within one working day.
+              Visit Nandana, see the Signature Presentation, or talk to us about a development.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
               <Link href="/projects/nandana#enquire" className="btn bg-white text-[var(--onr-deep-blue)] hover:bg-[var(--onr-light-blue)]">Request a Private Viewing</Link>

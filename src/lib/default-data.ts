@@ -806,61 +806,6 @@ export const DEFAULT_PROJECTS: Project[] = [
     },
   },
   {
-    id: "11111111-1111-4111-8111-111111111103",
-    slug: "vajra-residences",
-    name: "Vajra Residences",
-    category: "Residential Developments",
-    status_label: "Residences & Villas",
-    relationship_type: "onr_promoted",
-    relationship_disclosure:
-      "Promoter details, title documents, and approvals available for review on request.",
-    developer_name: "One Nine Rezo Private Limited",
-    developer_details: {
-      approvals_disclosure:
-        "Promoter details, title documents, and approvals available for review on request.",
-    },
-    location: "Near Mallampet ORR Exit, Hyderabad",
-    short_description:
-      "60–70 apartments near the Mallampet ORR Exit, with villas alongside.",
-    full_description:
-      "Vajra Residences is a residential development of 60–70 apartments with villas, near the Mallampet ORR Exit. Plans, specifications and availability are shared on request.",
-    hero_config: {
-      headline: "Vajra Residences",
-      subheadline: "Apartments and villas near Mallampet ORR Exit.",
-      image: "/images/residences-elevation.svg",
-    },
-    sections: [
-      {
-        id: "v-enq",
-        type: "enquiry_form",
-        title: "Discuss Vajra Residences",
-        subtitle: "Plans, specifications and availability on request.",
-        enquiryCategory: "project",
-      },
-    ],
-    highlights: ["60–70 apartments", "Villas alongside", "Near Mallampet ORR Exit"],
-    amenities: [],
-    specifications: [{ label: "Homes", value: "60–70 apartments + villas" }],
-    location_advantages: ["Near Mallampet ORR Exit"],
-    floor_plans: [],
-    brochures: [],
-    gallery: [{ url: "/images/residences-elevation.svg", alt: "Vajra Residences elevation" }],
-    videos: [],
-    contact_details: { phone: "+91 95819 19198", email: "info@oneninerezo.com" },
-    is_featured: false,
-    is_published: true,
-    is_microsite_enabled: false,
-    microsite_branding: {
-      logo_url: "",
-      primary_color: "#232A22",
-      accent_color: "#5A6B4B",
-      background_color: "#FCFBF7",
-      text_color: "#1E231D",
-      show_onr_attribution: true,
-      attribution_text: "Promoted by One Nine Rezo",
-    },
-  },
-  {
     id: "11111111-1111-4111-8111-111111111104",
     slug: "vasavi-enclave",
     name: "Vasavi Enclave",

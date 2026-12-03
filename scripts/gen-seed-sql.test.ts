@@ -44,7 +44,7 @@ ON CONFLICT (site_key) DO UPDATE SET
   for (const s of DEFAULT_HOMEPAGE_SECTIONS as any[]) {
     out.push(`INSERT INTO public.homepage_sections (section_key, section_type, title, subtitle, content, media_url, mobile_media_url, video_url, overlay_opacity, cta_primary_label, cta_primary_href, cta_secondary_label, cta_secondary_href, sort_order, is_visible, is_published) VALUES (${q(s.section_key)}, ${q(s.section_type)}, ${q(s.title)}, ${q(s.subtitle)}, ${obj(s.content)}, ${q(s.media_url)}, ${q(s.mobile_media_url)}, ${q(s.video_url)}, ${Number(s.overlay_opacity ?? 0)}, ${q(s.cta_primary_label)}, ${q(s.cta_primary_href)}, ${q(s.cta_secondary_label)}, ${q(s.cta_secondary_href)}, ${Number(s.sort_order ?? 0)}, ${b(s.is_visible)}, ${b(s.is_published)});`);
   }
-  out.push(`\nDELETE FROM public.projects WHERE slug IN ('onr-urban-residences-concept','green-meadows-partnership','veranda-greens');`);
+  out.push(`\nDELETE FROM public.projects WHERE slug IN ('onr-urban-residences-concept','green-meadows-partnership','veranda-greens','vajra-residences');`);
   const cols = ["slug","name","category","status_label","relationship_type","relationship_disclosure","developer_name","developer_details","location","short_description","full_description","hero_config","sections","highlights","amenities","specifications","location_advantages","floor_plans","brochures","gallery","videos","contact_details","is_featured","is_published","is_microsite_enabled","microsite_branding"];
   const jsonCols = new Set(["developer_details","hero_config","sections","highlights","amenities","specifications","location_advantages","floor_plans","brochures","gallery","videos","contact_details","microsite_branding"]);
   for (const p of DEFAULT_PROJECTS as any[]) {

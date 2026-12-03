@@ -9,7 +9,7 @@ import { ContactDock } from "@/components/public/ContactDock";
 export const metadata = {
   title: "Developments & Projects",
   description:
-    "Nandana farm-villa estate, Bollineni's MyCasa (Signature Presentation), Vajra Residences, Vasavi Enclave and upcoming developments by One Nine Rezo.",
+    "Nandana farm-villa estate, Bollineni's MyCasa (Signature Presentation), Vasavi Enclave, our delivered projects and upcoming developments by One Nine Rezo.",
 };
 
 export const dynamic = "force-dynamic";

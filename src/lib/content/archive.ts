@@ -26,4 +26,5 @@ export const DELIVERED_PROJECTS: DeliveredProject[] = [
   { slug: "sai-residency", name: "Sai Residency", area: "Mallampet", type: "2 BHK apartments", size: "1,620 sq. ft", image: img("sai-residency") },
   { slug: "sai-residency-2", name: "Sai Residency II", area: "Mallampet", type: "2 BHK apartments", size: "1,450 sq. ft", image: img("sai-residency-2") },
   { slug: "navatha-residency", name: "Navatha Residency", area: "Mallampet", type: "2 BHK apartments", size: "1,320 sq. ft", image: img("navatha-residency") },
+  { slug: "vajra-residences", name: "Vajra Residences", area: "Mallampet", type: "Apartments & villas", size: "60–70 homes", image: "/images/residences-elevation.svg" },
 ];
