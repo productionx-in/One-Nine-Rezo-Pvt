@@ -12,6 +12,7 @@ import { Reveal } from "@/components/public/Reveal";
 import { PlotDiagram } from "@/components/public/PlotDiagram";
 import { VillaPlanTabs } from "@/components/public/VillaPlanTabs";
 import { EnquiryForm } from "@/components/public/EnquiryForm";
+import { BrochureDownload } from "@/components/public/BrochureDownload";
 import { RelationshipBadge } from "@/components/public/RelationshipBadge";
 
 export const dynamic = "force-dynamic";
@@ -26,7 +27,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title,
     description,
-    openGraph: { title, description, images: [seo?.og_image_url || "/images/hero-landscape.svg"] },
+    openGraph: { title, description, images: [seo?.og_image_url || "/projects/nandana/hero.jpg"] },
   };
 }
 
@@ -93,13 +94,14 @@ export default async function NandanaPage() {
                 <div className="mt-8 flex flex-wrap gap-3">
                   <a href="#enquire" className="btn btn-solid">Request a Private Viewing</a>
                   <a href="#plans" className="btn btn-line">Villa Plans</a>
+                  <BrochureDownload slug="nandana" projectName="Nandana" label="Brochure" className="btn btn-line" />
                 </div>
               </div>
             </div>
 
             <ScrollVideo
               src={project?.hero_config?.video_url || undefined}
-              poster={project?.hero_config?.image || "/images/hero-landscape.svg"}
+              poster={project?.hero_config?.image || "/projects/nandana/hero.jpg"}
               alt="Nandana farm-villa estate in daylight"
               className="mt-12 aspect-[4/3] w-full overflow-hidden rounded-3xl border border-white shadow-[0_30px_80px_-30px_rgba(36,84,122,0.45)] sm:aspect-[16/9] lg:aspect-[21/9]"
             />
@@ -160,8 +162,8 @@ export default async function NandanaPage() {
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
             <Reveal variant="curtain" className="lg:col-span-7">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/nandana-plan.svg" alt="Nandana layout plan" className="aspect-[3/2] w-full rounded-3xl object-cover shadow-lg" />
-              <p className="mt-3 text-[11px] uppercase tracking-[0.18em] text-[var(--onr-secondary-text)]">Illustrative layout. Not to scale.</p>
+              <img src="/projects/nandana/layout.jpg" alt="Nandana layout plan" className="aspect-[3/2] w-full rounded-3xl object-cover shadow-lg" />
+              <p className="mt-3 text-[11px] uppercase tracking-[0.18em] text-[var(--onr-secondary-text)]">Aerial view of a 1,000 sq. yd plot. Artist's impression.</p>
             </Reveal>
             <Reveal className="lg:col-span-5" delay={100}>
               <dl className="divide-y divide-[var(--onr-hairline)] border-y border-[var(--onr-hairline)]">
@@ -274,6 +276,7 @@ export default async function NandanaPage() {
                 <p className="flex items-center gap-3"><Phone className="h-4 w-4 text-[var(--onr-nature-green)]" strokeWidth={1.4} /><a href={`tel:${phone.replace(/[^+\d]/g, "")}`} className="hover:text-[var(--onr-nature-green)]">{phone}</a></p>
                 <p className="flex items-center gap-3"><Mail className="h-4 w-4 text-[var(--onr-nature-green)]" strokeWidth={1.4} /><a href={`mailto:${email}`} className="hover:text-[var(--onr-nature-green)]">{email}</a></p>
               </div>
+              <div className="mt-8"><BrochureDownload slug="nandana" projectName="Nandana" label="Download the brochure" className="btn btn-solid" /></div>
               <div className="mt-10 border-t border-[var(--onr-hairline)] pt-6">
                 <RelationshipBadge relationshipType={project?.relationship_type ?? "onr_promoted"} developerName={project?.developer_name} />
                 <p className="mt-3 text-sm leading-relaxed text-[var(--onr-secondary-text)]">{NANDANA.operationsNote} {approvals}</p>

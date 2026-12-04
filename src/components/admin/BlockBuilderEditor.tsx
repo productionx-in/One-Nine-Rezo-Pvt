@@ -74,12 +74,12 @@ export function BlockBuilderEditor({ blocks, onChange }: BlockBuilderEditorProps
 
   return (
     <div className="space-y-4">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-sm border border-slate-200 bg-[var(--onr-soft-bg)] p-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-slate-200 bg-[var(--onr-soft-bg)] p-3">
         <div className="flex items-center gap-2">
           <select
             value={newType}
             onChange={(e) => setNewType(e.target.value as BlockType)}
-            className="rounded-sm border border-slate-300 bg-white px-3 py-1.5 text-xs"
+            className="rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-xs"
           >
             {BLOCK_TYPES.map((bt) => (
               <option key={bt.type} value={bt.type}>
@@ -90,18 +90,18 @@ export function BlockBuilderEditor({ blocks, onChange }: BlockBuilderEditorProps
           <button
             type="button"
             onClick={addBlock}
-            className="inline-flex items-center gap-1.5 rounded-sm bg-[var(--onr-deep-blue)] px-3 py-1.5 text-xs font-medium text-white"
+            className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--onr-deep-blue)] px-3 py-1.5 text-xs font-medium text-white"
           >
             <Plus className="h-3.5 w-3.5" />
             Add Section
           </button>
         </div>
 
-        <div className="flex items-center gap-1 rounded-sm border border-slate-200 bg-white p-1">
+        <div className="flex items-center gap-1 rounded-lg border border-slate-200 bg-white p-1">
           <button
             type="button"
             onClick={() => setPreviewMode("edit")}
-            className={`rounded-sm px-2.5 py-1 text-xs ${
+            className={`rounded-lg px-2.5 py-1 text-xs ${
               previewMode === "edit" ? "bg-[var(--onr-light-blue)] text-[var(--onr-deep-blue)] font-medium" : "text-slate-600"
             }`}
           >
@@ -110,7 +110,7 @@ export function BlockBuilderEditor({ blocks, onChange }: BlockBuilderEditorProps
           <button
             type="button"
             onClick={() => setPreviewMode("desktop")}
-            className={`inline-flex items-center gap-1 rounded-sm px-2.5 py-1 text-xs ${
+            className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs ${
               previewMode === "desktop" ? "bg-[var(--onr-light-blue)] text-[var(--onr-deep-blue)] font-medium" : "text-slate-600"
             }`}
           >
@@ -119,7 +119,7 @@ export function BlockBuilderEditor({ blocks, onChange }: BlockBuilderEditorProps
           <button
             type="button"
             onClick={() => setPreviewMode("mobile")}
-            className={`inline-flex items-center gap-1 rounded-sm px-2.5 py-1 text-xs ${
+            className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-1 text-xs ${
               previewMode === "mobile" ? "bg-[var(--onr-light-blue)] text-[var(--onr-deep-blue)] font-medium" : "text-slate-600"
             }`}
           >
@@ -130,7 +130,7 @@ export function BlockBuilderEditor({ blocks, onChange }: BlockBuilderEditorProps
 
       {previewMode !== "edit" ? (
         <div
-          className={`mx-auto rounded-sm border border-slate-300 bg-white p-6 ${
+          className={`mx-auto rounded-lg border border-slate-300 bg-white p-6 ${
             previewMode === "mobile" ? "max-w-sm" : "w-full"
           }`}
         >
@@ -141,7 +141,7 @@ export function BlockBuilderEditor({ blocks, onChange }: BlockBuilderEditorProps
             {blocks
               .filter((b) => !b.isHidden)
               .map((b) => (
-                <div key={b.id} className="rounded-sm border border-slate-200 p-4">
+                <div key={b.id} className="rounded-lg border border-slate-200 p-4">
                   <div className="text-[10px] uppercase tracking-wider text-[var(--onr-deep-blue)]">
                     {b.type}
                   </div>
@@ -155,7 +155,7 @@ export function BlockBuilderEditor({ blocks, onChange }: BlockBuilderEditorProps
       ) : (
         <div className="space-y-3">
           {blocks.length === 0 && (
-            <p className="rounded-sm border border-dashed border-slate-300 p-6 text-center text-xs text-slate-500">
+            <p className="rounded-lg border border-dashed border-slate-300 p-6 text-center text-xs text-slate-500">
               No sections yet. Select a block type above and click &ldquo;Add Section&rdquo;.
             </p>
           )}
@@ -163,12 +163,12 @@ export function BlockBuilderEditor({ blocks, onChange }: BlockBuilderEditorProps
           {blocks.map((block, index) => (
             <div
               key={block.id}
-              className={`rounded-sm border bg-white p-4 ${
+              className={`rounded-lg border bg-white p-4 ${
                 block.isHidden ? "border-slate-200 opacity-60" : "border-slate-200"
               }`}
             >
               <div className="mb-3 flex items-center justify-between border-b border-slate-100 pb-2">
-                <span className="rounded-sm bg-[var(--onr-light-blue)] px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--onr-deep-blue)]">
+                <span className="rounded-lg bg-[var(--onr-light-blue)] px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-[var(--onr-deep-blue)]">
                   {block.type.replace("_", " ")}
                 </span>
                 <div className="flex items-center gap-1">
@@ -176,7 +176,7 @@ export function BlockBuilderEditor({ blocks, onChange }: BlockBuilderEditorProps
                     type="button"
                     onClick={() => moveBlock(index, -1)}
                     title="Move Up"
-                    className="rounded-sm p-1 text-slate-500 hover:bg-slate-100"
+                    className="rounded-lg p-1 text-slate-500 hover:bg-slate-100"
                   >
                     <ArrowUp className="h-3.5 w-3.5" />
                   </button>
@@ -184,7 +184,7 @@ export function BlockBuilderEditor({ blocks, onChange }: BlockBuilderEditorProps
                     type="button"
                     onClick={() => moveBlock(index, 1)}
                     title="Move Down"
-                    className="rounded-sm p-1 text-slate-500 hover:bg-slate-100"
+                    className="rounded-lg p-1 text-slate-500 hover:bg-slate-100"
                   >
                     <ArrowDown className="h-3.5 w-3.5" />
                   </button>
@@ -192,7 +192,7 @@ export function BlockBuilderEditor({ blocks, onChange }: BlockBuilderEditorProps
                     type="button"
                     onClick={() => duplicateBlock(index)}
                     title="Duplicate"
-                    className="rounded-sm p-1 text-slate-500 hover:bg-slate-100"
+                    className="rounded-lg p-1 text-slate-500 hover:bg-slate-100"
                   >
                     <Copy className="h-3.5 w-3.5" />
                   </button>
@@ -200,7 +200,7 @@ export function BlockBuilderEditor({ blocks, onChange }: BlockBuilderEditorProps
                     type="button"
                     onClick={() => updateBlock(index, { isHidden: !block.isHidden })}
                     title={block.isHidden ? "Show" : "Hide"}
-                    className="rounded-sm p-1 text-slate-500 hover:bg-slate-100"
+                    className="rounded-lg p-1 text-slate-500 hover:bg-slate-100"
                   >
                     {block.isHidden ? <EyeOff className="h-3.5 w-3.5" /> : <Eye className="h-3.5 w-3.5" />}
                   </button>
@@ -208,7 +208,7 @@ export function BlockBuilderEditor({ blocks, onChange }: BlockBuilderEditorProps
                     type="button"
                     onClick={() => removeBlock(index)}
                     title="Delete"
-                    className="rounded-sm p-1 text-red-500 hover:bg-red-50"
+                    className="rounded-lg p-1 text-red-500 hover:bg-red-50"
                   >
                     <Trash2 className="h-3.5 w-3.5" />
                   </button>
@@ -222,7 +222,7 @@ export function BlockBuilderEditor({ blocks, onChange }: BlockBuilderEditorProps
                     type="text"
                     value={block.title || ""}
                     onChange={(e) => updateBlock(index, { title: e.target.value })}
-                    className="w-full rounded-sm border border-slate-300 px-2.5 py-1.5 text-xs"
+                    className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs"
                   />
                 </div>
                 <div>
@@ -231,7 +231,7 @@ export function BlockBuilderEditor({ blocks, onChange }: BlockBuilderEditorProps
                     type="text"
                     value={block.subtitle || ""}
                     onChange={(e) => updateBlock(index, { subtitle: e.target.value })}
-                    className="w-full rounded-sm border border-slate-300 px-2.5 py-1.5 text-xs"
+                    className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs"
                   />
                 </div>
               </div>
@@ -246,7 +246,7 @@ export function BlockBuilderEditor({ blocks, onChange }: BlockBuilderEditorProps
                     rows={3}
                     value={block.body || ""}
                     onChange={(e) => updateBlock(index, { body: e.target.value })}
-                    className="w-full rounded-sm border border-slate-300 px-2.5 py-1.5 text-xs"
+                    className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs"
                   />
                 </div>
               )}
@@ -262,7 +262,7 @@ export function BlockBuilderEditor({ blocks, onChange }: BlockBuilderEditorProps
                     value={block.image || ""}
                     onChange={(e) => updateBlock(index, { image: e.target.value })}
                     placeholder="/images/..."
-                    className="w-full rounded-sm border border-slate-300 px-2.5 py-1.5 text-xs"
+                    className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs"
                   />
                 </div>
               )}
@@ -275,7 +275,7 @@ export function BlockBuilderEditor({ blocks, onChange }: BlockBuilderEditorProps
                     value={block.videoUrl || ""}
                     onChange={(e) => updateBlock(index, { videoUrl: e.target.value })}
                     placeholder="https://..."
-                    className="w-full rounded-sm border border-slate-300 px-2.5 py-1.5 text-xs"
+                    className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs"
                   />
                 </div>
               )}
@@ -293,7 +293,7 @@ export function BlockBuilderEditor({ blocks, onChange }: BlockBuilderEditorProps
                         items: e.target.value.split("\n").filter((x) => x.trim().length > 0),
                       })
                     }
-                    className="w-full rounded-sm border border-slate-300 px-2.5 py-1.5 text-xs"
+                    className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs"
                   />
                 </div>
               )}
@@ -308,7 +308,7 @@ export function BlockBuilderEditor({ blocks, onChange }: BlockBuilderEditorProps
                       type="text"
                       value={block.ctaLabel || ""}
                       onChange={(e) => updateBlock(index, { ctaLabel: e.target.value })}
-                      className="w-full rounded-sm border border-slate-300 px-2.5 py-1.5 text-xs"
+                      className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs"
                     />
                   </div>
                   <div>
@@ -319,7 +319,7 @@ export function BlockBuilderEditor({ blocks, onChange }: BlockBuilderEditorProps
                       type="text"
                       value={block.ctaHref || ""}
                       onChange={(e) => updateBlock(index, { ctaHref: e.target.value })}
-                      className="w-full rounded-sm border border-slate-300 px-2.5 py-1.5 text-xs"
+                      className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs"
                     />
                   </div>
                 </div>

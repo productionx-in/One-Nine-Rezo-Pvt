@@ -15,7 +15,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
 
   if (!profile && !isLoginRoute) {
     // Allow /admin/login to render without redirect loop
-    return <>{children}</>;
+    return <div className="cms min-h-screen">{children}</div>;
   }
 
   if (!profile) {
@@ -23,9 +23,9 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   }
 
   return (
-    <div className="flex min-h-screen bg-[var(--onr-soft-bg)]">
+    <div className="cms min-h-screen lg:flex">
       <AdminSidebar profile={profile} />
-      <main className="flex-1 overflow-y-auto p-6 lg:p-8">{children}</main>
+      <main className="min-w-0 flex-1 px-4 pb-16 pt-6 sm:px-6 lg:px-10 lg:pt-10">{children}</main>
     </div>
   );
 }

@@ -191,3 +191,86 @@ dialog::backdrop {
 
 /* Soft, rounded surfaces (original site feel) */
 .soft-card { border-radius: 1rem; overflow: hidden; }
+
+/* ---------------------------------------------------------------------------
+ * CMS panel — Apple-style surface (scoped to .cms so the public site is untouched)
+ * ------------------------------------------------------------------------- */
+.cms {
+  --cms-bg: #f5f5f7;
+  --cms-card: #ffffff;
+  --cms-line: rgba(0, 0, 0, 0.08);
+  --cms-text: #1d1d1f;
+  --cms-muted: #6e6e73;
+  --cms-accent: #24547a;
+  background: var(--cms-bg);
+  color: var(--cms-text);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+  letter-spacing: -0.011em;
+  -webkit-tap-highlight-color: transparent;
+}
+.cms .font-heading,
+.cms h1,
+.cms h2,
+.cms h3 {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", var(--font-display), system-ui, sans-serif;
+  letter-spacing: -0.022em;
+}
+.cms main { animation: cms-in 0.35s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes cms-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+/* soft, layered cards instead of hairline boxes */
+.cms .bg-white.border,
+.cms .bg-white[class*="border-"] {
+  border-color: var(--cms-line) !important;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px -12px rgba(0, 0, 0, 0.08);
+}
+.cms .rounded-lg { border-radius: 16px; }
+.cms .rounded-xl { border-radius: 18px; }
+
+/* form controls */
+.cms input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+.cms select,
+.cms textarea {
+  border-radius: 12px;
+  border: 1px solid rgba(0, 0, 0, 0.14);
+  background: rgba(255, 255, 255, 0.9);
+  padding: 0.6rem 0.85rem;
+  font-size: 0.9375rem;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+.cms input:focus,
+.cms select:focus,
+.cms textarea:focus {
+  outline: none;
+  border-color: var(--cms-accent);
+  box-shadow: 0 0 0 4px rgba(36, 84, 122, 0.16);
+  background: #fff;
+}
+.cms label { color: var(--cms-muted); }
+
+/* buttons: gentle press feedback */
+.cms button,
+.cms a[class*="rounded"] { transition: transform 0.15s ease, background-color 0.2s, box-shadow 0.2s, opacity 0.2s; }
+.cms button:not(:disabled):active { transform: scale(0.97); }
+.cms button:disabled { cursor: not-allowed; }
+.cms :focus-visible { outline: 3px solid rgba(120, 181, 232, 0.7); outline-offset: 2px; }
+
+/* tables */
+.cms table { border-collapse: separate; border-spacing: 0; width: 100%; }
+.cms thead th {
+  background: rgba(245, 245, 247, 0.8);
+  color: var(--cms-muted);
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+}
+.cms tbody tr { transition: background 0.15s; }
+.cms tbody tr:hover { background: rgba(0, 0, 0, 0.025); }
+
+.cms ::-webkit-scrollbar { width: 10px; height: 10px; }
+.cms ::-webkit-scrollbar-thumb { background: rgba(0, 0, 0, 0.18); border-radius: 10px; border: 3px solid transparent; background-clip: content-box; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cms *, .cms main { animation: none !important; transition: none !important; }
+}

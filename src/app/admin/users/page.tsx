@@ -79,14 +79,14 @@ export default function AdminUsersPage() {
       </div>
 
       {message && (
-        <div className="rounded-sm border border-[#78966B]/40 bg-[#EEF4EA] px-4 py-2.5 text-sm text-[#2f4527]">
+        <div className="rounded-lg border border-[#78966B]/40 bg-[#EEF4EA] px-4 py-2.5 text-sm text-[#2f4527]">
           {message}
         </div>
       )}
 
       <form
         onSubmit={handleCreateUser}
-        className="grid grid-cols-1 gap-4 rounded-sm border border-slate-200 bg-white p-6 sm:grid-cols-12"
+        className="grid grid-cols-1 gap-4 rounded-lg border border-slate-200 bg-white p-6 sm:grid-cols-12"
       >
         <div className="sm:col-span-3">
           <label className="mb-1 block text-xs font-medium text-slate-600">Full Name</label>
@@ -94,7 +94,7 @@ export default function AdminUsersPage() {
             type="text"
             value={fullName}
             onChange={(e) => setFullName(e.target.value)}
-            className="w-full rounded-sm border border-slate-300 px-3 py-2 text-sm"
+            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
           />
         </div>
         <div className="sm:col-span-3">
@@ -104,7 +104,7 @@ export default function AdminUsersPage() {
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full rounded-sm border border-slate-300 px-3 py-2 text-sm"
+            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
           />
         </div>
         <div className="sm:col-span-2">
@@ -115,7 +115,7 @@ export default function AdminUsersPage() {
             minLength={8}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="w-full rounded-sm border border-slate-300 px-3 py-2 text-sm"
+            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
           />
         </div>
         <div className="sm:col-span-2">
@@ -123,7 +123,7 @@ export default function AdminUsersPage() {
           <select
             value={role}
             onChange={(e) => setRole(e.target.value as UserRole)}
-            className="w-full rounded-sm border border-slate-300 px-3 py-2 text-sm"
+            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
           >
             {ROLES.map((r) => (
               <option key={r} value={r}>
@@ -135,7 +135,7 @@ export default function AdminUsersPage() {
         <div className="flex items-end sm:col-span-2">
           <button
             type="submit"
-            className="inline-flex w-full items-center justify-center gap-1.5 rounded-sm bg-[var(--onr-deep-blue)] px-4 py-2 text-sm font-medium text-white"
+            className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[var(--onr-deep-blue)] px-4 py-2 text-sm font-medium text-white"
           >
             <Plus className="h-4 w-4" /> Add User
           </button>
@@ -143,7 +143,7 @@ export default function AdminUsersPage() {
       </form>
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <div className="rounded-sm border border-slate-200 bg-white p-6">
+        <div className="rounded-lg border border-slate-200 bg-white p-6">
           <h2 className="font-heading mb-4 flex items-center gap-2 text-base font-semibold text-[var(--onr-dark-text)]">
             <Shield className="h-4 w-4 text-[var(--onr-deep-blue)]" /> Team Accounts
           </h2>
@@ -157,7 +157,7 @@ export default function AdminUsersPage() {
                 <select
                   value={u.role}
                   onChange={(e) => updateRole(u, e.target.value as UserRole)}
-                  className="rounded-sm border border-slate-300 px-2.5 py-1 text-xs"
+                  className="rounded-lg border border-slate-300 px-2.5 py-1 text-xs"
                 >
                   {ROLES.map((r) => (
                     <option key={r} value={r}>
@@ -170,7 +170,7 @@ export default function AdminUsersPage() {
           </div>
         </div>
 
-        <div className="rounded-sm border border-slate-200 bg-white p-6">
+        <div className="rounded-lg border border-slate-200 bg-white p-6">
           <h2 className="font-heading mb-4 text-base font-semibold text-[var(--onr-dark-text)]">
             Administrative Audit Log
           </h2>

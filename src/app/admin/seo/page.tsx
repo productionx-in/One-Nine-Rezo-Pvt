@@ -69,14 +69,14 @@ export default function AdminSeoPage() {
           <a
             href="/sitemap.xml"
             target="_blank"
-            className="inline-flex items-center gap-1 rounded-sm border border-slate-300 bg-white px-3 py-2 text-[var(--onr-deep-blue)]"
+            className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-[var(--onr-deep-blue)]"
           >
             sitemap.xml <ExternalLink className="h-3 w-3" />
           </a>
           <a
             href="/robots.txt"
             target="_blank"
-            className="inline-flex items-center gap-1 rounded-sm border border-slate-300 bg-white px-3 py-2 text-[var(--onr-deep-blue)]"
+            className="inline-flex items-center gap-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-[var(--onr-deep-blue)]"
           >
             robots.txt <ExternalLink className="h-3 w-3" />
           </a>
@@ -84,19 +84,19 @@ export default function AdminSeoPage() {
       </div>
 
       {message && (
-        <div className="rounded-sm border border-[#78966B]/40 bg-[#EEF4EA] px-4 py-2.5 text-sm text-[#2f4527]">
+        <div className="rounded-lg border border-[#78966B]/40 bg-[#EEF4EA] px-4 py-2.5 text-sm text-[#2f4527]">
           {message}
         </div>
       )}
 
-      <form onSubmit={handleSave} className="space-y-4 rounded-sm border border-slate-200 bg-white p-6">
+      <form onSubmit={handleSave} className="space-y-4 rounded-lg border border-slate-200 bg-white p-6">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
           <div>
             <label className="mb-1 block text-xs font-medium text-slate-600">Entity Type</label>
             <select
               value={entityType}
               onChange={(e) => setEntityType(e.target.value as SeoMetadata["entity_type"])}
-              className="w-full rounded-sm border border-slate-300 px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
             >
               <option value="global">Global</option>
               <option value="page">Page</option>
@@ -113,7 +113,7 @@ export default function AdminSeoPage() {
               required
               value={entityId}
               onChange={(e) => setEntityId(e.target.value)}
-              className="w-full rounded-sm border border-slate-300 px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
             />
           </div>
           <div>
@@ -122,7 +122,7 @@ export default function AdminSeoPage() {
               type="text"
               value={slug}
               onChange={(e) => setSlug(e.target.value)}
-              className="w-full rounded-sm border border-slate-300 px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
             />
           </div>
         </div>
@@ -134,7 +134,7 @@ export default function AdminSeoPage() {
               type="text"
               value={seoTitle}
               onChange={(e) => setSeoTitle(e.target.value)}
-              className="w-full rounded-sm border border-slate-300 px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
             />
           </div>
           <div>
@@ -144,7 +144,7 @@ export default function AdminSeoPage() {
               value={canonical}
               onChange={(e) => setCanonical(e.target.value)}
               placeholder="https://oneninerezo.com/..."
-              className="w-full rounded-sm border border-slate-300 px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
             />
           </div>
         </div>
@@ -155,7 +155,7 @@ export default function AdminSeoPage() {
             rows={2}
             value={metaDesc}
             onChange={(e) => setMetaDesc(e.target.value)}
-            className="w-full rounded-sm border border-slate-300 px-3 py-2 text-sm"
+            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
           />
         </div>
 
@@ -166,7 +166,7 @@ export default function AdminSeoPage() {
               type="text"
               value={ogTitle}
               onChange={(e) => setOgTitle(e.target.value)}
-              className="w-full rounded-sm border border-slate-300 px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
             />
           </div>
           <div>
@@ -177,7 +177,7 @@ export default function AdminSeoPage() {
               type="text"
               value={ogDesc}
               onChange={(e) => setOgDesc(e.target.value)}
-              className="w-full rounded-sm border border-slate-300 px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
             />
           </div>
           <div>
@@ -188,7 +188,7 @@ export default function AdminSeoPage() {
               type="text"
               value={ogImage}
               onChange={(e) => setOgImage(e.target.value)}
-              className="w-full rounded-sm border border-slate-300 px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
             />
           </div>
         </div>
@@ -204,7 +204,7 @@ export default function AdminSeoPage() {
           </label>
           <button
             type="submit"
-            className="inline-flex items-center gap-2 rounded-sm bg-[var(--onr-deep-blue)] px-5 py-2 text-sm font-medium text-white"
+            className="inline-flex items-center gap-2 rounded-lg bg-[var(--onr-deep-blue)] px-5 py-2 text-sm font-medium text-white"
           >
             <Save className="h-4 w-4" /> Save SEO Settings
           </button>
@@ -212,7 +212,7 @@ export default function AdminSeoPage() {
       </form>
 
       {records.length > 0 && (
-        <div className="rounded-sm border border-slate-200 bg-white p-6">
+        <div className="rounded-lg border border-slate-200 bg-white p-6">
           <h2 className="font-heading mb-3 text-sm font-semibold text-[var(--onr-dark-text)]">
             Configured SEO Records
           </h2>

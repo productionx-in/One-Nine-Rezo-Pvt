@@ -86,14 +86,14 @@ export default function AdminPagesManager() {
       </div>
 
       {message && (
-        <div className="rounded-sm border border-[#78966B]/40 bg-[#EEF4EA] px-4 py-2.5 text-sm text-[#2f4527]">
+        <div className="rounded-lg border border-[#78966B]/40 bg-[#EEF4EA] px-4 py-2.5 text-sm text-[#2f4527]">
           {message}
         </div>
       )}
 
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
         <div className="space-y-4 lg:col-span-4">
-          <div className="rounded-sm border border-slate-200 bg-white p-4">
+          <div className="rounded-lg border border-slate-200 bg-white p-4">
             <h2 className="font-heading mb-3 text-sm font-semibold text-[var(--onr-dark-text)]">
               All Pages
             </h2>
@@ -103,7 +103,7 @@ export default function AdminPagesManager() {
                   key={p.id}
                   type="button"
                   onClick={() => setSelected(p)}
-                  className={`flex w-full items-center justify-between rounded-sm px-3 py-2 text-left text-sm ${
+                  className={`flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm ${
                     selected?.id === p.id
                       ? "bg-[var(--onr-light-blue)] font-medium text-[var(--onr-deep-blue)]"
                       : "text-slate-700 hover:bg-slate-50"
@@ -116,7 +116,7 @@ export default function AdminPagesManager() {
             </div>
           </div>
 
-          <form onSubmit={createPage} className="rounded-sm border border-slate-200 bg-white p-4 space-y-3">
+          <form onSubmit={createPage} className="rounded-lg border border-slate-200 bg-white p-4 space-y-3">
             <h3 className="font-heading text-sm font-semibold text-[var(--onr-dark-text)]">
               Create Landing Page
             </h3>
@@ -126,7 +126,7 @@ export default function AdminPagesManager() {
               value={newTitle}
               onChange={(e) => setNewTitle(e.target.value)}
               placeholder="Page Title"
-              className="w-full rounded-sm border border-slate-300 px-3 py-1.5 text-sm"
+              className="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm"
             />
             <input
               type="text"
@@ -134,11 +134,11 @@ export default function AdminPagesManager() {
               value={newSlug}
               onChange={(e) => setNewSlug(e.target.value)}
               placeholder="url-slug"
-              className="w-full rounded-sm border border-slate-300 px-3 py-1.5 text-sm"
+              className="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm"
             />
             <button
               type="submit"
-              className="inline-flex w-full items-center justify-center gap-1.5 rounded-sm bg-[var(--onr-deep-blue)] px-3 py-2 text-xs font-medium text-white"
+              className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[var(--onr-deep-blue)] px-3 py-2 text-xs font-medium text-white"
             >
               <Plus className="h-3.5 w-3.5" /> Add Page
             </button>
@@ -147,7 +147,7 @@ export default function AdminPagesManager() {
 
         <div className="lg:col-span-8">
           {selected && (
-            <div className="space-y-5 rounded-sm border border-slate-200 bg-white p-6">
+            <div className="space-y-5 rounded-lg border border-slate-200 bg-white p-6">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
                 <div>
                   <h2 className="font-heading text-lg font-semibold text-[var(--onr-dark-text)]">
@@ -160,7 +160,7 @@ export default function AdminPagesManager() {
                     <button
                       type="button"
                       onClick={deleteSelected}
-                      className="rounded-sm border border-red-200 p-2 text-red-600 hover:bg-red-50"
+                      className="rounded-lg border border-red-200 p-2 text-red-600 hover:bg-red-50"
                     >
                       <Trash2 className="h-4 w-4" />
                     </button>
@@ -169,7 +169,7 @@ export default function AdminPagesManager() {
                     type="button"
                     onClick={saveSelected}
                     disabled={saving}
-                    className="inline-flex items-center gap-2 rounded-sm bg-[var(--onr-deep-blue)] px-4 py-2 text-sm font-medium text-white"
+                    className="inline-flex items-center gap-2 rounded-lg bg-[var(--onr-deep-blue)] px-4 py-2 text-sm font-medium text-white"
                   >
                     <Save className="h-4 w-4" />
                     {saving ? "Saving..." : "Save Page"}
@@ -184,7 +184,7 @@ export default function AdminPagesManager() {
                     type="text"
                     value={selected.title}
                     onChange={(e) => setSelected({ ...selected, title: e.target.value })}
-                    className="w-full rounded-sm border border-slate-300 px-3 py-2 text-sm"
+                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
                   />
                 </div>
                 <div>
@@ -200,7 +200,7 @@ export default function AdminPagesManager() {
                         hero_config: { ...selected.hero_config, headline: e.target.value },
                       })
                     }
-                    className="w-full rounded-sm border border-slate-300 px-3 py-2 text-sm"
+                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
                   />
                 </div>
               </div>
@@ -218,7 +218,7 @@ export default function AdminPagesManager() {
                       hero_config: { ...selected.hero_config, description: e.target.value },
                     })
                   }
-                  className="w-full rounded-sm border border-slate-300 px-3 py-2 text-sm"
+                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
                 />
               </div>
 

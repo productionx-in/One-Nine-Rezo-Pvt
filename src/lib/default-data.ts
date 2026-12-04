@@ -100,7 +100,7 @@ export const DEFAULT_GLOBAL_SETTINGS: GlobalSettings = {
     title_suffix: " | One Nine Rezo",
     default_description:
       "Building Confidence. Delivering Homes. One Nine Rezo develops nature-first farm-villa estates, weekend homes and vetted urban residences in Hyderabad. Flagship: Nandana, A Farm-Villa Estate near Shadnagar.",
-    og_image: "/images/hero-landscape.svg",
+    og_image: "/projects/nandana/hero.jpg",
   },
 };
 
@@ -129,8 +129,8 @@ export const DEFAULT_HOMEPAGE_SECTIONS: HomepageSection[] = [
         ],
       },
     },
-    media_url: "/images/hero-landscape.svg",
-    mobile_media_url: "/images/hero-landscape.svg",
+    media_url: "/projects/nandana/hero.jpg",
+    mobile_media_url: "/projects/nandana/hero.jpg",
     video_url: "",
     overlay_opacity: 0,
     cta_primary_label: "Explore Developments",
@@ -206,7 +206,7 @@ export const DEFAULT_HOMEPAGE_SECTIONS: HomepageSection[] = [
       house: 200,
       garden: 800,
     },
-    media_url: "/images/nandana-plan.svg",
+    media_url: "/projects/nandana/layout.jpg",
     mobile_media_url: "",
     video_url: "",
     overlay_opacity: 0,
@@ -242,7 +242,7 @@ export const DEFAULT_HOMEPAGE_SECTIONS: HomepageSection[] = [
       disclosure:
         "One Nine Rezo presents this development. It is not the promoter, developer or builder of Bollineni's MyCasa.",
     },
-    media_url: "/images/mycasa-elevation.svg",
+    media_url: "/projects/mycasa/street.jpg",
     mobile_media_url: "",
     video_url: "",
     overlay_opacity: 0,
@@ -657,7 +657,7 @@ export const DEFAULT_PROJECTS: Project[] = [
     hero_config: {
       headline: "Every home, a garden.",
       subheadline: NANDANA.secondaryTagline,
-      image: "/images/hero-landscape.svg",
+      image: "/projects/nandana/hero.jpg",
       video_url: "",
     },
     sections: [
@@ -688,9 +688,16 @@ export const DEFAULT_PROJECTS: Project[] = [
       { label: "Landscape", value: "Sumanjali Landscape Architects" },
     ],
     location_advantages: NANDANA.location.distances.map((d) => `${d.place} · ${d.time}`),
-    floor_plans: [],
+    floor_plans: [
+      { title: "East-facing 3BHK villa", url: "/projects/nandana/east-plan.jpg" },
+      { title: "West-facing 3BHK villa", url: "/projects/nandana/west-plan.jpg" },
+    ],
     brochures: [],
-    gallery: [{ url: "/images/hero-landscape.svg", alt: "Nandana farm-villa estate, daylight view" }],
+    gallery: [{ url: "/projects/nandana/hero.jpg", alt: "Nandana east-facing farm villa" },
+      { url: "/projects/nandana/west-villa.jpg", alt: "Nandana west-facing villa in stone and timber" },
+      { url: "/projects/nandana/layout.jpg", alt: "Aerial view of a 1,000 sq. yd Nandana plot" },
+      { url: "/projects/nandana/facade.jpg", alt: "Nandana villa facade with planted terrace" },
+      { url: "/projects/nandana/nature.jpg", alt: "Shaded lawn at golden hour" }],
     videos: [],
     contact_details: {
       phone: "+91 95819 19198",
@@ -734,7 +741,7 @@ export const DEFAULT_PROJECTS: Project[] = [
     hero_config: {
       headline: "Bollineni's MyCasa",
       subheadline: "Signature Presentation · Presented by One Nine Rezo",
-      image: "/images/mycasa-elevation.svg",
+      image: "/projects/mycasa/street.jpg",
     },
     sections: [
       {
@@ -784,9 +791,15 @@ export const DEFAULT_PROJECTS: Project[] = [
       { label: "Completion", value: "Jan 8, 2028" },
     ],
     location_advantages: ["Isnapur, on NH-65", "8–10 mins from ORR Exit 3"],
-    floor_plans: [],
+    floor_plans: [
+      { title: "2,925 sft villa · ground, first & second floor", url: "/projects/mycasa/plan-2925.jpg" },
+      { title: "3,420 sft villa · ground, first & second floor", url: "/projects/mycasa/plan-3420.jpg" },
+    ],
     brochures: [],
-    gallery: [{ url: "/images/mycasa-elevation.svg", alt: "Bollineni's MyCasa villa elevation" }],
+    gallery: [{ url: "/projects/mycasa/street.jpg", alt: "Villa avenue at Bollineni's MyCasa" },
+      { url: "/projects/mycasa/clubhouse.jpg", alt: "MyCasa Club, the 50,000 sq. ft clubhouse" },
+      { url: "/projects/mycasa/gardens.jpg", alt: "Landscaped garden and pergola" },
+      { url: "/projects/mycasa/yoga-deck.jpg", alt: "Open-air yoga deck" }],
     videos: [],
     contact_details: {
       phone: "+91 95819 19198",

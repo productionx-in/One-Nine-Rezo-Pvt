@@ -157,7 +157,7 @@ export default function AdminProjectsPage() {
         <button
           type="button"
           onClick={startNew}
-          className="inline-flex items-center gap-2 rounded-sm bg-[var(--onr-deep-blue)] px-4 py-2 text-sm font-medium text-white"
+          className="inline-flex items-center gap-2 rounded-lg bg-[var(--onr-deep-blue)] px-4 py-2 text-sm font-medium text-white"
         >
           <Plus className="h-4 w-4" /> New Project
         </button>
@@ -165,7 +165,7 @@ export default function AdminProjectsPage() {
 
       {message && (
         <div
-          className={`rounded-sm border px-4 py-3 text-sm ${
+          className={`rounded-lg border px-4 py-3 text-sm ${
             message.type === "ok"
               ? "border-[#78966B]/40 bg-[#EEF4EA] text-[#2f4527]"
               : "border-red-300 bg-red-50 text-red-800"
@@ -185,7 +185,7 @@ export default function AdminProjectsPage() {
                 setCreating(false);
                 setSelected(p);
               }}
-              className={`cursor-pointer rounded-sm border p-4 transition-colors ${
+              className={`cursor-pointer rounded-lg border p-4 transition-colors ${
                 selected?.id === p.id
                   ? "border-[var(--onr-deep-blue)] bg-[var(--onr-light-blue)]/40"
                   : "border-slate-200 bg-white hover:border-slate-300"
@@ -201,7 +201,7 @@ export default function AdminProjectsPage() {
                   </div>
                 </div>
                 <span
-                  className={`rounded-sm px-2 py-0.5 text-[10px] font-semibold uppercase ${
+                  className={`rounded-lg px-2 py-0.5 text-[10px] font-semibold uppercase ${
                     p.is_published
                       ? "bg-[#EEF4EA] text-[#3F5736]"
                       : "bg-slate-100 text-slate-600"
@@ -249,7 +249,7 @@ export default function AdminProjectsPage() {
         {/* Project Editor */}
         <div className="lg:col-span-8">
           {selected && (
-            <div className="space-y-6 rounded-sm border border-slate-200 bg-white p-6">
+            <div className="space-y-6 rounded-lg border border-slate-200 bg-white p-6">
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
                 <h2 className="font-heading text-lg font-semibold text-[var(--onr-dark-text)]">
                   {creating ? "Create New Project" : selected.name}
@@ -259,7 +259,7 @@ export default function AdminProjectsPage() {
                     type="button"
                     onClick={() => handleSave(false)}
                     disabled={saving}
-                    className="rounded-sm border border-slate-300 px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                    className="rounded-lg border border-slate-300 px-4 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50"
                   >
                     Save Draft
                   </button>
@@ -267,7 +267,7 @@ export default function AdminProjectsPage() {
                     type="button"
                     onClick={() => handleSave(true)}
                     disabled={saving}
-                    className="inline-flex items-center gap-1.5 rounded-sm bg-[var(--onr-deep-blue)] px-4 py-2 text-xs font-medium text-white"
+                    className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--onr-deep-blue)] px-4 py-2 text-xs font-medium text-white"
                   >
                     <Save className="h-3.5 w-3.5" />
                     {saving ? "Saving..." : "Publish Project"}
@@ -283,7 +283,7 @@ export default function AdminProjectsPage() {
                     type="text"
                     value={selected.name}
                     onChange={(e) => setSelected({ ...selected, name: e.target.value })}
-                    className="w-full rounded-sm border border-slate-300 px-3 py-2 text-sm"
+                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
                   />
                 </div>
                 <div>
@@ -292,7 +292,7 @@ export default function AdminProjectsPage() {
                     type="text"
                     value={selected.slug}
                     onChange={(e) => setSelected({ ...selected, slug: e.target.value })}
-                    className="w-full rounded-sm border border-slate-300 px-3 py-2 text-sm"
+                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
                   />
                 </div>
                 <div>
@@ -300,7 +300,7 @@ export default function AdminProjectsPage() {
                   <select
                     value={selected.category}
                     onChange={(e) => setSelected({ ...selected, category: e.target.value })}
-                    className="w-full rounded-sm border border-slate-300 px-3 py-2 text-sm"
+                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
                   >
                     <option value="Residential Developments">Residential Developments</option>
                     <option value="Weekend Homes">Weekend Homes</option>
@@ -315,13 +315,13 @@ export default function AdminProjectsPage() {
                     value={selected.status_label}
                     onChange={(e) => setSelected({ ...selected, status_label: e.target.value })}
                     placeholder="Upcoming / Concept / Open for Enquiries"
-                    className="w-full rounded-sm border border-slate-300 px-3 py-2 text-sm"
+                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
                   />
                 </div>
               </div>
 
               {/* Mandatory Relationship Governance */}
-              <div className="rounded-sm border border-[var(--onr-primary-blue)]/40 bg-[var(--onr-light-blue)]/40 p-4 space-y-3">
+              <div className="rounded-lg border border-[var(--onr-primary-blue)]/40 bg-[var(--onr-light-blue)]/40 p-4 space-y-3">
                 <div className="text-xs font-semibold uppercase tracking-wider text-[var(--onr-deep-blue)]">
                   Relationship with One Nine Rezo (Required Before Publishing)
                 </div>
@@ -338,7 +338,7 @@ export default function AdminProjectsPage() {
                           relationship_type: (e.target.value || null) as ProjectRelationshipType | null,
                         })
                       }
-                      className="w-full rounded-sm border border-slate-300 bg-white px-3 py-2 text-sm"
+                      className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
                     >
                       <option value="">-- Select Relationship --</option>
                       <option value="onr_developed">ONR Developed</option>
@@ -355,7 +355,7 @@ export default function AdminProjectsPage() {
                       value={selected.developer_name}
                       onChange={(e) => setSelected({ ...selected, developer_name: e.target.value })}
                       placeholder="One Nine Rezo or Third-Party Developer"
-                      className="w-full rounded-sm border border-slate-300 bg-white px-3 py-2 text-sm"
+                      className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
                     />
                   </div>
                 </div>
@@ -369,7 +369,7 @@ export default function AdminProjectsPage() {
                     onChange={(e) =>
                       setSelected({ ...selected, relationship_disclosure: e.target.value })
                     }
-                    className="w-full rounded-sm border border-slate-300 bg-white px-3 py-2 text-sm"
+                    className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
                   />
                 </div>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -386,7 +386,7 @@ export default function AdminProjectsPage() {
                           developer_details: { ...(selected.developer_details || {}), approvals_disclosure: e.target.value },
                         })
                       }
-                      className="w-full rounded-sm border border-slate-300 bg-white px-3 py-2 text-sm"
+                      className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
                     />
                   </div>
                   <div>
@@ -402,7 +402,7 @@ export default function AdminProjectsPage() {
                           developer_details: { ...(selected.developer_details || {}), rera_number: e.target.value },
                         })
                       }
-                      className="w-full rounded-sm border border-slate-300 bg-white px-3 py-2 text-sm"
+                      className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm"
                     />
                   </div>
                 </div>
@@ -415,7 +415,7 @@ export default function AdminProjectsPage() {
                     type="text"
                     value={selected.location}
                     onChange={(e) => setSelected({ ...selected, location: e.target.value })}
-                    className="w-full rounded-sm border border-slate-300 px-3 py-2 text-sm"
+                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
                   />
                 </div>
                 <div>
@@ -431,7 +431,7 @@ export default function AdminProjectsPage() {
                         hero_config: { ...selected.hero_config, image: e.target.value },
                       })
                     }
-                    className="w-full rounded-sm border border-slate-300 px-3 py-2 text-sm"
+                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
                   />
                 </div>
               </div>
@@ -444,12 +444,12 @@ export default function AdminProjectsPage() {
                   rows={2}
                   value={selected.short_description}
                   onChange={(e) => setSelected({ ...selected, short_description: e.target.value })}
-                  className="w-full rounded-sm border border-slate-300 px-3 py-2 text-sm"
+                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
                 />
               </div>
 
               {/* Independent Microsite Branding */}
-              <div className="rounded-sm border border-slate-200 bg-[var(--onr-soft-bg)] p-4 space-y-3">
+              <div className="rounded-lg border border-slate-200 bg-[var(--onr-soft-bg)] p-4 space-y-3">
                 <label className="flex items-center gap-2 text-sm font-medium text-[var(--onr-dark-text)]">
                   <input
                     type="checkbox"
@@ -479,7 +479,7 @@ export default function AdminProjectsPage() {
                             },
                           })
                         }
-                        className="w-full rounded-sm border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
+                        className="w-full rounded-lg border border-slate-300 bg-white px-2.5 py-1.5 text-xs"
                       />
                     </div>
                     <div>
@@ -498,7 +498,7 @@ export default function AdminProjectsPage() {
                             },
                           })
                         }
-                        className="h-8 w-full rounded-sm border border-slate-300"
+                        className="h-8 w-full rounded-lg border border-slate-300"
                       />
                     </div>
                     <div>
@@ -517,7 +517,7 @@ export default function AdminProjectsPage() {
                             },
                           })
                         }
-                        className="h-8 w-full rounded-sm border border-slate-300"
+                        className="h-8 w-full rounded-lg border border-slate-300"
                       />
                     </div>
                   </div>

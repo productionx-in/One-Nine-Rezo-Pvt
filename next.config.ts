@@ -1,6 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  // The brochure PDF lives outside /public so it can only be fetched through the lead form.
+  outputFileTracingIncludes: { "/api/brochure/[slug]": ["./private/brochures/**"] },
   // BackRoots is now Nandana: keep old links and bookmarks working.
   async redirects() {
     return [
