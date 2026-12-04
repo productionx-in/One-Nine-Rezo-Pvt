@@ -1,4 +1,5 @@
 import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { InquiryProvider } from "@/components/public/InquiryProvider";
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, Inter, Mrs_Saint_Delafield } from "next/font/google";
@@ -97,6 +98,7 @@ export default async function RootLayout({
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgLd) }} />
         <InquiryProvider>{children}</InquiryProvider>
         <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
