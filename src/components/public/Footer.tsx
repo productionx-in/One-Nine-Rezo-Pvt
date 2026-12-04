@@ -74,7 +74,6 @@ export function Footer({ settings }: FooterProps) {
               <Link href="/privacy-policy" className="hover:text-[var(--onr-dark-text)]">Privacy</Link>
               <Link href="/terms-and-conditions" className="hover:text-[var(--onr-dark-text)]">Terms</Link>
               <Link href="/disclaimer" className="hover:text-[var(--onr-dark-text)]">Disclaimer</Link>
-              <Link href="/admin" className="opacity-50 hover:opacity-100">CMS</Link>
             </div>
           </div>
           <p className="mt-4">{fc?.copyright}</p>
