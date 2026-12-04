@@ -41,7 +41,7 @@ export const NANDANA = {
   locationShort: "Near Shadnagar",
   independenceNote:
     "Nandana is an independent project. It is not affiliated with Heartfulness or Kanha Shanti Vanam; they are listed only as neighbouring landmarks.",
-  operationsNote: "Developed and executed by One Nine Rezo.",
+  operationsNote: "Executed and presented by One Nine Rezo.",
   approvalsDisclosure:
     "Promoter details, title documents, and approvals available for review at the site office and on request.",
 

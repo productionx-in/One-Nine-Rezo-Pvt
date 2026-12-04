@@ -89,7 +89,7 @@ describe("Portfolio & positioning rules", () => {
   const bySlug = (s: string) => DEFAULT_PROJECTS.find((p) => p.slug === s)!;
 
   it("lists Nandana first, then MyCasa and Vasavi", () => {
-    expect(DEFAULT_PROJECTS.map((p) => p.slug)).toEqual(["nandana", "bollinenis-mycasa", "vasavi-enclave"]);
+    expect(DEFAULT_PROJECTS.map((p) => p.slug)).toEqual(["nandana", "bollinenis-mycasa", "vajra-residences", "vasavi-enclave"]);
   });
 
   it("presents Bollineni's MyCasa only as a Signature Presentation", () => {
@@ -114,8 +114,8 @@ describe("Portfolio & positioning rules", () => {
     expect(by("nandana").relationship_type).toBe("onr_developed");
     expect(by("bollinenis-mycasa").relationship_type).toBe("third_party_marketed");
     expect(by("vasavi-enclave").status_label).toBe("4 Homes Available");
-    expect(DELIVERED_PROJECTS).toHaveLength(11);
-    expect(new Set(DELIVERED_PROJECTS.map((d) => d.slug)).size).toBe(11);
+    expect(DELIVERED_PROJECTS).toHaveLength(10);
+    expect(new Set(DELIVERED_PROJECTS.map((d) => d.slug)).size).toBe(10);
   });
 
   it("never uses prohibited positioning words in default content", () => {

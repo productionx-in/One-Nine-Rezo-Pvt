@@ -13,8 +13,8 @@ export const RELATIONSHIP_META: Record<
   { label: string; badge: string; description: string }
 > = {
   onr_developed: {
-    label: "Developed by One Nine Rezo",
-    badge: "Developed by One Nine Rezo",
+    label: "Flagship Community · Executed & Presented by One Nine Rezo",
+    badge: "Flagship Community · Executed & Presented by One Nine Rezo",
     description:
       "A development planned and delivered directly by One Nine Rezo Private Limited.",
   },
@@ -115,7 +115,7 @@ export const DEFAULT_HOMEPAGE_SECTIONS: HomepageSection[] = [
     content: {
       eyebrow: "One Nine Rezo Private Limited · Hyderabad",
       showcase: {
-        eyebrow: "Flagship · Developed by One Nine Rezo",
+        eyebrow: "Flagship Community · Executed & Presented by One Nine Rezo",
         name: "Nandana",
         descriptor: "A Farm-Villa Estate",
         line: "Near Shadnagar · Every home, a garden.",
@@ -191,7 +191,7 @@ export const DEFAULT_HOMEPAGE_SECTIONS: HomepageSection[] = [
     subtitle:
       "Nandana is a 60-acre gated farm-villa estate near Shadnagar, planned around one idea: 200 sq. yd for the house and 800 sq. yd for everything else.",
     content: {
-      eyebrow: "Flagship Development · Developed by One Nine Rezo",
+      eyebrow: "Flagship Community · Executed & Presented by One Nine Rezo",
       name: "Nandana",
       descriptor: "A Farm-Villa Estate",
       tagline: "Stay Rooted in Nature. Relive the G(olden) Days.",
@@ -203,6 +203,8 @@ export const DEFAULT_HOMEPAGE_SECTIONS: HomepageSection[] = [
         { label: "Clubhouse", value: "Planned 10,000 sq. ft with bio-swimming pool" },
         { label: "Pricing", value: "From ₹12,499 per sq. yd · plot + villa from ~₹1.85 Cr" },
       ],
+      landscape_note: "Landscape by Sumanjali Landscape Architects, est. 1991 — Lotus Pond & Organo eco-communities.",
+      villa_options: "East 3BHK 2,187 sft · West 3BHK 2,195 sft · Canopy House ~3,000 sft · Plot + Villa from ₹1.85 Cr.",
       house: 200,
       garden: 800,
     },
@@ -642,7 +644,7 @@ export const DEFAULT_PROJECTS: Project[] = [
     category: "Weekend Homes",
     status_label: "Flagship",
     relationship_type: "onr_developed",
-    relationship_disclosure: `Developed by One Nine Rezo Private Limited. ${NANDANA.approvalsDisclosure}`,
+    relationship_disclosure: `Executed and presented by One Nine Rezo Private Limited. ${NANDANA.approvalsDisclosure}`,
     developer_name: "One Nine Rezo Private Limited",
     developer_details: {
       approvals_disclosure: NANDANA.approvalsDisclosure,
@@ -713,7 +715,7 @@ export const DEFAULT_PROJECTS: Project[] = [
       background_color: "#FCFBF7",
       text_color: "#1E231D",
       show_onr_attribution: true,
-      attribution_text: "Developed by One Nine Rezo",
+      attribution_text: "Executed & Presented by One Nine Rezo",
     },
   },
   {
@@ -784,7 +786,17 @@ export const DEFAULT_PROJECTS: Project[] = [
       "50,000 sft clubhouse · Precast / Mivan",
       "₹2.30 Cr onwards · TG-RERA P01100009381",
     ],
-    amenities: ["50,000 sft clubhouse"],
+    amenities: [
+      "50,000 sft clubhouse with infinity pool",
+      "Multipurpose halls · outdoor dining · supermarket",
+      "Indoor gym · aerobics, yoga & meditation · spa",
+      "Creche · guest rooms · pharmacy & clinic",
+      "Snooker · indoor games · badminton court · kids pool",
+      "Coworking space · preview theatre",
+      "4-acre outdoor ecosystem: cycling track, open gym, half basketball court",
+      "Children's play area · skating rink · amphitheatre · central park",
+      "5 kW solar panels for each villa · rainwater harvesting",
+    ],
     specifications: [
       { label: "Promoter", value: "Shangrila Infracon India Pvt. Ltd." },
       { label: "TG-RERA", value: "P01100009381" },
@@ -816,6 +828,63 @@ export const DEFAULT_PROJECTS: Project[] = [
       text_color: "#1E231D",
       show_onr_attribution: true,
       attribution_text: "Signature Presentation · Presented by One Nine Rezo",
+    },
+  },
+  {
+    id: "11111111-1111-4111-8111-111111111103",
+    slug: "vajra-residences",
+    name: "Vajra Residences",
+    category: "Residential Developments",
+    status_label: "Available",
+    relationship_type: "onr_promoted",
+    relationship_disclosure:
+      "Promoter details, title documents, and approvals available for review on request.",
+    developer_name: "One Nine Rezo Private Limited",
+    developer_details: {
+      availability: "Apartments & villas",
+      price_line: "Enquire for availability",
+      approvals_disclosure:
+        "Promoter details, title documents, and approvals available for review on request.",
+    },
+    location: "Near Mallampet ORR Exit, Hyderabad",
+    short_description:
+      "60–70 apartments near the Mallampet ORR Exit, with villas alongside.",
+    full_description:
+      "Vajra Residences is a residential development of 60–70 apartments with villas, near the Mallampet ORR Exit. Plans, specifications and availability are shared on request.",
+    hero_config: {
+      headline: "Vajra Residences",
+      subheadline: "Apartments and villas near Mallampet ORR Exit.",
+      image: "/images/residences-elevation.svg",
+    },
+    sections: [
+      {
+        id: "v-enq",
+        type: "enquiry_form",
+        title: "Discuss Vajra Residences",
+        subtitle: "Plans, specifications and availability on request.",
+        enquiryCategory: "project",
+      },
+    ],
+    highlights: ["60–70 apartments", "Villas alongside", "Near Mallampet ORR Exit"],
+    amenities: [],
+    specifications: [{ label: "Homes", value: "60–70 apartments + villas" }],
+    location_advantages: ["Near Mallampet ORR Exit"],
+    floor_plans: [],
+    brochures: [],
+    gallery: [{ url: "/images/residences-elevation.svg", alt: "Vajra Residences elevation" }],
+    videos: [],
+    contact_details: { phone: "+91 95819 19198", email: "info@oneninerezo.com" },
+    is_featured: false,
+    is_published: true,
+    is_microsite_enabled: false,
+    microsite_branding: {
+      logo_url: "",
+      primary_color: "#232A22",
+      accent_color: "#5A6B4B",
+      background_color: "#FCFBF7",
+      text_color: "#1E231D",
+      show_onr_attribution: true,
+      attribution_text: "Promoted by One Nine Rezo",
     },
   },
   {

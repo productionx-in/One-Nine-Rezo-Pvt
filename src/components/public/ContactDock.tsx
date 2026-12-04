@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { MessageCircle, Phone } from "lucide-react";
+import { InquiryButton, type InquiryType } from "./InquiryProvider";
 
 interface ContactDockProps {
   phone: string;
@@ -10,13 +11,14 @@ interface ContactDockProps {
   /** Where the primary action goes. */
   enquireHref?: string;
   enquireLabel?: string;
+  inquiryType?: InquiryType;
 }
 
 /**
  * Persistent, low-friction contact: a bottom bar on phones and a small
  * WhatsApp pill on desktop. Appears after the visitor starts scrolling.
  */
-export function ContactDock({ phone, whatsapp, enquireHref = "/#partnerships", enquireLabel = "Private Viewing" }: ContactDockProps) {
+export function ContactDock({ phone, whatsapp, enquireHref = "/#partnerships", enquireLabel = "Private Viewing", inquiryType = "nandana" }: ContactDockProps) {
   const [show, setShow] = useState(false);
   useEffect(() => {
     const on = () => setShow(window.scrollY > 520);
@@ -45,9 +47,9 @@ export function ContactDock({ phone, whatsapp, enquireHref = "/#partnerships", e
         ) : (
           <span />
         )}
-        <Link href={enquireHref} className="flex items-center justify-center bg-[var(--onr-deep-blue)] py-3.5 text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--onr-white)]">
+        <InquiryButton type={inquiryType} className="flex min-h-[44px] items-center justify-center bg-[var(--onr-deep-blue)] py-3.5 text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--onr-white)]">
           {enquireLabel}
-        </Link>
+        </InquiryButton>
       </div>
 
       {/* desktop */}

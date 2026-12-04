@@ -199,6 +199,23 @@ export default async function NandanaPage() {
           </div>
         </Section>
 
+        {/* LIFE ON THE LAND — brochure imagery */}
+        <section className="pb-4 pt-2">
+          <div className="mx-auto grid max-w-[84rem] grid-cols-1 gap-4 px-5 sm:grid-cols-3 sm:px-8 lg:px-12">
+            {[
+              ["/projects/nandana/layout-west.jpg", "Aerial view of a 1,000 sq. yd plot with pool deck, tree court and garden walk", "The plot, from above"],
+              ["/projects/nandana/facade.jpg", "Nandana villa with a planted upper terrace and permeable paver courtyard", "Crafted for light, air and longevity"],
+              ["/projects/nandana/nature.jpg", "Shaded lawn at golden hour", "The rhythm of golden days"],
+            ].map(([src, alt, cap]) => (
+              <Reveal as="article" key={src}>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={src} alt={alt} loading="lazy" className="aspect-[4/3] w-full rounded-2xl border border-[var(--onr-hairline)] object-cover" />
+                <p className="mt-3 text-[11px] uppercase tracking-[0.16em] text-[var(--onr-secondary-text)]">{cap}</p>
+              </Reveal>
+            ))}
+          </div>
+        </section>
+
         {/* CLUBHOUSE */}
         <Section id="clubhouse" eyebrow="Clubhouse & Amenities" title={NANDANA.clubhouse.headline} lead={NANDANA.clubhouse.note}>
           <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">

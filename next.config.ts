@@ -7,7 +7,6 @@ const nextConfig: NextConfig = {
   async redirects() {
     return [
       { source: "/projects/backroots", destination: "/projects/nandana", permanent: true },
-      { source: "/projects/vajra-residences", destination: "/projects", permanent: false },
       { source: "/backroots", destination: "/projects/nandana", permanent: true },
     ];
   },

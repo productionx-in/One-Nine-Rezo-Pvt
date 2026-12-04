@@ -1,3 +1,4 @@
+import { InquiryProvider } from "@/components/public/InquiryProvider";
 import type { Metadata, Viewport } from "next";
 import { Plus_Jakarta_Sans, Inter, Mrs_Saint_Delafield } from "next/font/google";
 import { getGlobalSettings } from "@/lib/data/cms-queries";
@@ -93,7 +94,7 @@ export default async function RootLayout({
       <body className="min-h-screen bg-[var(--onr-white)] text-[var(--onr-dark-text)] antialiased">
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:shadow-lg">Skip to content</a>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgLd) }} />
-        {children}
+        <InquiryProvider>{children}</InquiryProvider>
       </body>
     </html>
   );
