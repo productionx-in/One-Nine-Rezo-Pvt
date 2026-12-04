@@ -12,6 +12,7 @@ import { Reveal } from "@/components/public/Reveal";
 import { PlotDiagram } from "@/components/public/PlotDiagram";
 import { VillaPlanTabs } from "@/components/public/VillaPlanTabs";
 import { EnquiryForm } from "@/components/public/EnquiryForm";
+import { BrochureDownload } from "@/components/public/BrochureDownload";
 import { RelationshipBadge } from "@/components/public/RelationshipBadge";
 
 export const dynamic = "force-dynamic";
@@ -93,6 +94,7 @@ export default async function NandanaPage() {
                 <div className="mt-8 flex flex-wrap gap-3">
                   <a href="#enquire" className="btn btn-solid">Request a Private Viewing</a>
                   <a href="#plans" className="btn btn-line">Villa Plans</a>
+                  <BrochureDownload slug="nandana" projectName="Nandana" label="Brochure" className="btn btn-line" />
                 </div>
               </div>
             </div>
@@ -274,6 +276,7 @@ export default async function NandanaPage() {
                 <p className="flex items-center gap-3"><Phone className="h-4 w-4 text-[var(--onr-nature-green)]" strokeWidth={1.4} /><a href={`tel:${phone.replace(/[^+\d]/g, "")}`} className="hover:text-[var(--onr-nature-green)]">{phone}</a></p>
                 <p className="flex items-center gap-3"><Mail className="h-4 w-4 text-[var(--onr-nature-green)]" strokeWidth={1.4} /><a href={`mailto:${email}`} className="hover:text-[var(--onr-nature-green)]">{email}</a></p>
               </div>
+              <div className="mt-8"><BrochureDownload slug="nandana" projectName="Nandana" label="Download the brochure" className="btn btn-solid" /></div>
               <div className="mt-10 border-t border-[var(--onr-hairline)] pt-6">
                 <RelationshipBadge relationshipType={project?.relationship_type ?? "onr_promoted"} developerName={project?.developer_name} />
                 <p className="mt-3 text-sm leading-relaxed text-[var(--onr-secondary-text)]">{NANDANA.operationsNote} {approvals}</p>
