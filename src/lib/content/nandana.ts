@@ -37,8 +37,8 @@ export const NANDANA = {
   descriptor: "A Farm-Villa Estate",
   tagline: "Every home, a garden.",
   secondaryTagline: "Stay Rooted in Nature. Relive the G(olden) Days.",
-  locationLine: "Eadulapally, Nandigama Mandal, Ranga Reddy District",
-  locationShort: "Eadulapally · 7 km from Shadnagar, off NH-44",
+  locationLine: "Near Shadnagar, Hyderabad",
+  locationShort: "Near Shadnagar",
   independenceNote:
     "Nandana is an independent project. It is not affiliated with Heartfulness or Kanha Shanti Vanam; they are listed only as neighbouring landmarks.",
   operationsNote: "Developed and executed by One Nine Rezo.",
@@ -179,7 +179,7 @@ export const NANDANA = {
 
   location: {
     headline: "Quiet land, close to everything that matters.",
-    body: "Eadulapally sits seven kilometres from Shadnagar, just off NH-44, with the city reachable in about an hour.",
+    body: "Nandana sits near Shadnagar on Hyderabad's green corridor: far enough for stillness, close enough for weekend drives.",
     distances: [
       { place: "Symbiosis University", time: "10 min" },
       { place: "Kanha Shanti Vanam", time: "19 min" },
