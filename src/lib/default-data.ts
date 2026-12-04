@@ -1,3 +1,4 @@
+import { PRIVACY_SECTIONS, TERMS_SECTIONS, DISCLAIMER_SECTIONS } from "@/lib/content/legal";
 import type {
   DomainMapping,
   GlobalSettings,
@@ -379,7 +380,7 @@ export const DEFAULT_HOMEPAGE_SECTIONS: HomepageSection[] = [
       // Add real client films here (or in /admin → Homepage). Each item:
       // { "title": "Name, Development", "video_url": "https://youtu.be/… or /media/clip.mp4", "poster": "/media/poster.jpg" }
       videos: [],
-      empty_note: "Films from our homebuyers will be published here.",
+      empty_note: "",
     },
     media_url: "",
     mobile_media_url: "",
@@ -579,14 +580,7 @@ export const DEFAULT_PAGES: PageData[] = [
       description:
         "How One Nine Rezo Private Limited collects, uses, and safeguards your information.",
     },
-    sections: [
-      {
-        id: "pp-1",
-        type: "custom_content",
-        title: "Information Collection & Use",
-        body: "[Editable in CMS: Insert approved Privacy Policy text for One Nine Rezo Private Limited. Information submitted through enquiry forms is used solely to respond to your request and is never sold to third parties.]",
-      },
-    ],
+    sections: PRIVACY_SECTIONS,
     is_published: true,
     is_system_page: true,
   },
@@ -601,14 +595,7 @@ export const DEFAULT_PAGES: PageData[] = [
       description:
         "Terms governing the use of oneninerezo.com and associated project pages.",
     },
-    sections: [
-      {
-        id: "tc-1",
-        type: "custom_content",
-        title: "Website Terms",
-        body: "[Editable in CMS: Insert approved Terms and Conditions for One Nine Rezo Private Limited.]",
-      },
-    ],
+    sections: TERMS_SECTIONS,
     is_published: true,
     is_system_page: true,
   },
@@ -623,14 +610,7 @@ export const DEFAULT_PAGES: PageData[] = [
       description:
         "Important disclosures regarding project information, visuals, and Signature Presentations.",
     },
-    sections: [
-      {
-        id: "disc-1",
-        type: "custom_content",
-        title: "General & Project Disclaimer",
-        body: "[Editable in CMS: All architectural illustrations, placeholder imagery, and concept descriptions on this website are for informational and illustrative purposes only and do not constitute an offer, contract, or guarantee. Signature Presentations are independent developments presented by One Nine Rezo; their promoters and registration details are disclosed on each project page.]",
-      },
-    ],
+    sections: DISCLAIMER_SECTIONS,
     is_published: true,
     is_system_page: true,
   },
