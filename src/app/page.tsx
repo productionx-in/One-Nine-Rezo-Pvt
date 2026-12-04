@@ -9,7 +9,7 @@ import { MoreDevelopments } from "@/components/public/MoreDevelopments";
 import { ContactDock } from "@/components/public/ContactDock";
 import { ScrollVideo } from "@/components/public/ScrollVideo";
 import { Reveal } from "@/components/public/Reveal";
-import { PartnershipModal } from "@/components/public/PartnershipModal";
+import { InquiryButton } from "@/components/public/InquiryProvider";
 import { ClientFilms, type ClientFilm } from "@/components/public/ClientFilms";
 import { Signature } from "@/components/public/Signature";
 import { PlotDiagram } from "@/components/public/PlotDiagram";
@@ -22,7 +22,7 @@ const PILLAR_ICONS = [ShieldCheck, TreePine, Ruler, Handshake];
 type C = Record<string, any>; // eslint-disable-line @typescript-eslint/no-explicit-any
 
 /** Flagship order on the homepage grid; anything else follows by recency. */
-const PROJECT_ORDER = ["nandana", "bollinenis-mycasa", "vasavi-enclave"];
+const PROJECT_ORDER = ["nandana", "bollinenis-mycasa", "vajra-residences", "vasavi-enclave"];
 function orderProjects(projects: Project[]): Project[] {
   const rank = (p: Project) => {
     const i = PROJECT_ORDER.indexOf(p.slug);
@@ -212,6 +212,22 @@ export default async function HomePage() {
                     </div>
                   ))}
                 </Reveal>
+                {(fc.landscape_note || fc.villa_options) && (
+                  <Reveal delay={160} className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    {fc.landscape_note ? (
+                      <div className="rounded-2xl border border-[var(--onr-hairline)] bg-white p-5">
+                        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--onr-primary-blue)]">Landscape</p>
+                        <p className="mt-2 text-[14.5px] leading-relaxed">{String(fc.landscape_note)}</p>
+                      </div>
+                    ) : null}
+                    {fc.villa_options ? (
+                      <div className="rounded-2xl border border-[var(--onr-hairline)] bg-white p-5">
+                        <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[var(--onr-primary-blue)]">Villa options &amp; pricing</p>
+                        <p className="mt-2 text-[14.5px] leading-relaxed">{String(fc.villa_options)}</p>
+                      </div>
+                    ) : null}
+                  </Reveal>
+                )}
               </div>
 
               <div className="lg:col-span-5">
@@ -237,9 +253,9 @@ export default async function HomePage() {
                       <ArrowRight className="h-4 w-4" strokeWidth={1.8} />
                     </Link>
                     {fl.cta_secondary_label && (
-                      <Link href={fl.cta_secondary_href || "/projects/nandana#enquire"} className="btn btn-line">
+                      <InquiryButton type="nandana" className="btn btn-line">
                         {fl.cta_secondary_label}
-                      </Link>
+                      </InquiryButton>
                     )}
                   </div>
                 </Reveal>
@@ -313,9 +329,9 @@ export default async function HomePage() {
                   <p className="eyebrow">{String(up.title)}</p>
                   <p className="mt-2 text-[15px] leading-relaxed text-[var(--onr-secondary-text)]">{String(up.body || "")}</p>
                 </div>
-                <Link href={String(up.href || "/#partnerships")} className="btn btn-line shrink-0 bg-white">
+                <InquiryButton type="available" className="btn btn-line shrink-0 bg-white">
                   {String(up.cta || "Discuss a Development")}
-                </Link>
+                </InquiryButton>
               </Reveal>
             )}
           </div>
@@ -372,12 +388,12 @@ export default async function HomePage() {
                       ))}
                     </ul>
                     <div className="mt-auto pt-8">
-                      <PartnershipModal
-                        initialTrack={k === "investors" ? "investor" : "landowner"}
-                        triggerLabel={String(col.cta || "Request Investor / JV Brief")}
-                        triggerClassName={idx === 0 ? "btn btn-solid" : "btn btn-line bg-white"}
-                        disclaimer={String(pc.disclaimer || "")}
-                      />
+                      <InquiryButton
+                        type={k === "investors" ? "investor" : "landowner"}
+                        className={idx === 0 ? "btn btn-solid" : "btn btn-line bg-white"}
+                      >
+                        {String(col.cta || "Request Investor / JV Brief")}
+                      </InquiryButton>
                     </div>
                   </Reveal>
                 );
@@ -389,7 +405,7 @@ export default async function HomePage() {
         )}
 
         {/* 9 ─ CLIENT STORIES */}
-        {!hidden.has("stories") && (
+        {!hidden.has("stories") && films.length > 0 && (
         <section className="bg-[var(--onr-soft-bg)] py-24 lg:py-28">
           <div className="mx-auto max-w-[80rem] px-5 sm:px-8 lg:px-10">
             <Reveal className="mb-10 max-w-2xl">
@@ -397,7 +413,7 @@ export default async function HomePage() {
               <h2 className="display-lg mt-4">{st.title}</h2>
               <p className="mt-4 text-[17px] text-[var(--onr-secondary-text)]">{st.subtitle}</p>
             </Reveal>
-            <ClientFilms films={films} emptyNote={String(stc.empty_note || "")} />
+            <ClientFilms films={films} />
           </div>
         </section>
         )}
@@ -407,35 +423,29 @@ export default async function HomePage() {
         <section className="py-24 lg:py-28">
           <div className="mx-auto max-w-[80rem] px-5 sm:px-8 lg:px-10">
             <Reveal className="grid grid-cols-1 items-center gap-10 overflow-hidden rounded-3xl border border-[var(--onr-hairline)] bg-gradient-to-br from-white via-white to-[var(--onr-light-blue)] p-6 shadow-sm sm:p-10 lg:grid-cols-12 lg:gap-14 lg:p-12">
-              <div className="mx-auto w-full max-w-sm lg:col-span-4 lg:max-w-none">
-                <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-[var(--onr-light-blue)]">
-                  {foc.photo_url ? (
-                    // eslint-disable-next-line @next/next/no-img-element
+              {foc.photo_url ? (
+                <div className="mx-auto w-full max-w-sm lg:col-span-4 lg:max-w-none">
+                  <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-[var(--onr-light-blue)]">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img src={String(foc.photo_url)} alt={String(foc.founder_name || settings.founder_name)} className="h-full w-full object-cover" />
-                  ) : (
-                    <svg viewBox="0 0 200 250" className="h-full w-full" role="img" aria-label="Founder portrait placeholder">
-                      <rect width="200" height="250" fill="#EAF5FC" />
-                      <circle cx="100" cy="95" r="38" fill="#C6DFF3" />
-                      <path d="M34 250c0-56 29-92 66-92s66 36 66 92z" fill="#C6DFF3" />
-                    </svg>
-                  )}
-                  <div className="absolute inset-x-3 bottom-3 rounded-xl bg-white/90 px-4 py-3 backdrop-blur">
-                    <p className="font-heading text-[15px] leading-tight">{String(foc.founder_name || settings.founder_name)}</p>
-                    <p className="mt-0.5 text-[11px] uppercase tracking-[0.12em] text-[var(--onr-secondary-text)]">
-                      {settings.footer_config?.founder_title || "Founder & Director"}
-                    </p>
+                    <div className="absolute inset-x-3 bottom-3 rounded-xl bg-white/90 px-4 py-3 backdrop-blur">
+                      <p className="font-heading text-[15px] leading-tight">{String(foc.founder_name || settings.founder_name)}</p>
+                      <p className="mt-0.5 text-[11px] uppercase tracking-[0.12em] text-[var(--onr-secondary-text)]">
+                        {settings.footer_config?.founder_title || "Founder & Director"}
+                      </p>
+                    </div>
                   </div>
                 </div>
-              </div>
+              ) : null}
 
-              <div className="lg:col-span-8">
+              <div className={foc.photo_url ? "lg:col-span-8" : "mx-auto max-w-3xl text-center lg:col-span-12"}>
                 <p className="eyebrow">Founder&apos;s Message</p>
                 <h2 className="display-lg mt-3">{fo.title}</h2>
-                <blockquote className="mt-6 border-l-[3px] border-[var(--onr-primary-blue)] pl-5 text-[19px] italic leading-relaxed text-[var(--onr-dark-text)]/90">
+                <blockquote className={`mt-6 text-[19px] italic leading-relaxed text-[var(--onr-dark-text)]/90 ${foc.photo_url ? "border-l-[3px] border-[var(--onr-primary-blue)] pl-5" : "mx-auto"}`}>
                   {String(foc.quote || "Real estate should inspire confidence long before construction begins — through honesty, thoughtful land stewardship, and spaces built for real human life.")}
                 </blockquote>
-                <p className="mt-5 max-w-2xl text-[16px] leading-relaxed text-[var(--onr-secondary-text)]">{fo.subtitle}</p>
-                <div className="mt-6 flex flex-wrap items-end justify-between gap-6">
+                <p className={`mt-5 max-w-2xl text-[16px] leading-relaxed text-[var(--onr-secondary-text)] ${foc.photo_url ? "" : "mx-auto"}`}>{fo.subtitle}</p>
+                <div className={`mt-6 flex flex-wrap items-end gap-6 ${foc.photo_url ? "justify-between" : "justify-center"}`}>
                   <div className="max-w-full [&_.signature-ink]:!text-[3.1rem] sm:[&_.signature-ink]:!text-[5rem]">
                   <Signature
                     name={String(foc.founder_name || settings.founder_name)}
@@ -463,7 +473,7 @@ export default async function HomePage() {
               Visit Nandana, see the Signature Presentation, or talk to us about a development.
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-3">
-              <Link href="/projects/nandana#enquire" className="btn bg-white text-[var(--onr-deep-blue)] hover:bg-[var(--onr-light-blue)]">Request a Private Viewing</Link>
+              <InquiryButton type="nandana" className="btn bg-white text-[var(--onr-deep-blue)] hover:bg-[var(--onr-light-blue)]">Request a Private Viewing</InquiryButton>
               <a href={`tel:${settings.contact_details.phone.replace(/[^+\d]/g, "")}`} className="btn !border-white/50 !text-white hover:bg-white/10">Call {settings.contact_details.phone}</a>
             </div>
           </div>

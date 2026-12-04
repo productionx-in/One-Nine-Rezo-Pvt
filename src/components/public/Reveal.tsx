@@ -23,7 +23,7 @@ export function Reveal({ children, className = "", variant = "fade", delay = 0, 
   useEffect(() => {
     const el = ref.current;
     if (!el || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (el.getBoundingClientRect().top < window.innerHeight * 0.92) return;
+    if (el.getBoundingClientRect().top < window.innerHeight * 1.05) return;
     setState("hidden");
     const io = new IntersectionObserver(
       (entries) => {
@@ -32,7 +32,7 @@ export function Reveal({ children, className = "", variant = "fade", delay = 0, 
           io.disconnect();
         }
       },
-      { threshold: 0.12, rootMargin: "0px 0px -6% 0px" }
+      { threshold: 0.05, rootMargin: "0px 0px 8% 0px" }
     );
     io.observe(el);
     return () => io.disconnect();

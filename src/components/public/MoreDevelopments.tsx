@@ -19,9 +19,13 @@ interface MoreDevelopmentsProps {
  */
 export function MoreDevelopments({ others, defaultOpen = false }: MoreDevelopmentsProps) {
   const [open, setOpen] = useState(defaultOpen);
+  const [failed, setFailed] = useState<Set<string>>(new Set());
   const [tab, setTab] = useState<"current" | "delivered">("current");
   const id = useId();
   const total = others.length + DELIVERED_PROJECTS.length;
+  const hasPhoto = (d: (typeof DELIVERED_PROJECTS)[number]) => !!d.image && !d.image.endsWith(".svg") && !failed.has(d.slug);
+  const photoCards = DELIVERED_PROJECTS.filter(hasPhoto);
+  const archiveRows = DELIVERED_PROJECTS.filter((d) => !hasPhoto(d));
 
   return (
     <div className="mt-12">
@@ -39,7 +43,7 @@ export function MoreDevelopments({ others, defaultOpen = false }: MoreDevelopmen
 
       <div
         id={id}
-        className={`grid transition-[grid-template-rows,opacity] duration-500 ease-out ${open ? "mt-8 grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
+        className={`grid transition-[grid-template-rows] duration-300 ease-out ${open ? "mt-8 grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
         aria-hidden={!open}
       >
         <div className="overflow-hidden">
@@ -93,28 +97,43 @@ export function MoreDevelopments({ others, defaultOpen = false }: MoreDevelopmen
             </ul>
           ) : (
             <div>
-              <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-5">
-                {DELIVERED_PROJECTS.map((p) => (
-                  <li key={p.slug} className="group">
-                    <div className="relative aspect-[3/4] overflow-hidden rounded-xl border border-[var(--onr-hairline)] bg-[var(--onr-light-blue)]">
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={p.image}
-                        alt={`${p.name}, ${p.area}`}
-                        loading="lazy"
-                        className="h-full w-full object-cover grayscale-[55%] transition duration-700 group-hover:scale-[1.03] group-hover:grayscale-0"
-                      />
-                      <span className="absolute left-2 top-2 rounded-full bg-[var(--onr-white)] px-2 py-1 text-[9.5px] font-medium uppercase tracking-[0.18em] text-[var(--onr-secondary-text)]">
-                        Sold out
-                      </span>
-                    </div>
-                    <p className="font-heading mt-3 text-lg leading-tight">{p.name}</p>
-                    <p className="mt-1 text-xs text-[var(--onr-secondary-text)]">
-                      {p.area} · {p.type}
-                    </p>
-                  </li>
-                ))}
-              </ul>
+              {photoCards.length > 0 && (
+                <ul className="mt-8 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-5">
+                  {photoCards.map((p) => (
+                    <li key={p.slug} className="group">
+                      <div className="relative aspect-[3/4] overflow-hidden rounded-xl border border-[var(--onr-hairline)] bg-[var(--onr-light-blue)]">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img
+                          src={p.image}
+                          alt={`${p.name}, ${p.area}`}
+                          loading="lazy"
+                          onError={() => setFailed((f) => new Set(f).add(p.slug))}
+                          className="h-full w-full object-cover grayscale-[55%] transition duration-700 group-hover:scale-[1.03] group-hover:grayscale-0"
+                        />
+                        <span className="absolute left-2 top-2 rounded-full bg-[var(--onr-white)] px-2 py-1 text-[9.5px] font-medium uppercase tracking-[0.18em] text-[var(--onr-secondary-text)]">
+                          Sold out
+                        </span>
+                      </div>
+                      <p className="font-heading mt-3 text-lg leading-tight">{p.name}</p>
+                      <p className="mt-1 text-xs text-[var(--onr-secondary-text)]">
+                        {p.area} · {p.type}
+                      </p>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {archiveRows.length > 0 && (
+                <ul className={`divide-y divide-[var(--onr-hairline)] border-y border-[var(--onr-hairline)] ${photoCards.length > 0 ? "mt-10" : "mt-8"}`}>
+                  {archiveRows.map((p) => (
+                    <li key={p.slug} className="grid grid-cols-1 gap-1 py-4 sm:grid-cols-12 sm:items-baseline sm:gap-6">
+                      <span className="font-heading text-lg sm:col-span-4">{p.name}</span>
+                      <span className="text-sm text-[var(--onr-secondary-text)] sm:col-span-3">{p.area}</span>
+                      <span className="text-sm text-[var(--onr-secondary-text)] sm:col-span-3">{p.type}</span>
+                      <span className="text-[11px] uppercase tracking-[0.16em] text-[var(--onr-secondary-text)] sm:col-span-2 sm:text-right">Sold out</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
               <p className="mt-8 text-xs text-[var(--onr-secondary-text)]">All homes in these projects have been sold and delivered.</p>
             </div>
           )}

@@ -26,7 +26,7 @@ export default async function ProjectsListingPage() {
             <p className="eyebrow">Developments</p>
             <h1 className="display-lg mt-5">Spaces Built to Endure.</h1>
             <p className="mt-6 max-w-2xl text-[17px] leading-relaxed text-[var(--onr-secondary-text)]">
-              Nandana is developed by One Nine Rezo. Bollineni&apos;s MyCasa is a Signature Presentation. Each development states our exact role.
+              Nandana is a flagship community executed and presented by One Nine Rezo. Bollineni&apos;s MyCasa is a Signature Presentation. Each development states our exact role.
             </p>
           </div>
         </section>

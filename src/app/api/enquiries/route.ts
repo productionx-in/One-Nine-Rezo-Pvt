@@ -7,7 +7,7 @@ import { requirePermission } from "@/lib/auth/permissions";
 const enquirySchema = z.object({
   name: z.string().trim().min(2, "Please enter your name.").max(120),
   phone: z.string().trim().min(7, "Please enter a valid phone number.").max(30),
-  email: z.string().trim().email("Please enter a valid email address.").max(160),
+  email: z.union([z.literal(""), z.string().trim().email("Please enter a valid email address.").max(160)]).default(""),
   organisation: z.string().trim().max(160).optional().default(""),
   enquiry_category: z
     .enum(["general", "project", "weekend_homes", "investor", "landowner", "partnership"])

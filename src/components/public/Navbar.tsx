@@ -1,5 +1,6 @@
 "use client";
 
+import { InquiryButton } from "@/components/public/InquiryProvider";
 import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { Menu, X } from "lucide-react";
@@ -47,9 +48,9 @@ export function Navbar({ settings }: NavbarProps) {
 
         <div className="hidden shrink-0 lg:block">
           {cta?.label && (
-            <Link href={cta.href || "/#partnerships"} className="btn btn-solid !py-2.5 !text-[13.5px]">
+            <InquiryButton type="nandana" className="btn btn-solid !py-2.5 !text-[13.5px]">
               {cta.label}
-            </Link>
+            </InquiryButton>
           )}
         </div>
 
@@ -79,9 +80,9 @@ export function Navbar({ settings }: NavbarProps) {
             ))}
           </nav>
           {cta?.label && (
-            <Link href={cta.href || "/#partnerships"} onClick={() => setMobileOpen(false)} className="btn btn-solid mt-6 w-full">
+            <InquiryButton type="nandana" onClick={() => setMobileOpen(false)} className="btn btn-solid mt-6 w-full">
               {cta.label}
-            </Link>
+            </InquiryButton>
           )}
         </div>
       )}
