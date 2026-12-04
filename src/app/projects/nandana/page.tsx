@@ -26,7 +26,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return {
     title,
     description,
-    openGraph: { title, description, images: [seo?.og_image_url || "/images/hero-landscape.svg"] },
+    openGraph: { title, description, images: [seo?.og_image_url || "/projects/nandana/hero.jpg"] },
   };
 }
 
@@ -99,7 +99,7 @@ export default async function NandanaPage() {
 
             <ScrollVideo
               src={project?.hero_config?.video_url || undefined}
-              poster={project?.hero_config?.image || "/images/hero-landscape.svg"}
+              poster={project?.hero_config?.image || "/projects/nandana/hero.jpg"}
               alt="Nandana farm-villa estate in daylight"
               className="mt-12 aspect-[4/3] w-full overflow-hidden rounded-3xl border border-white shadow-[0_30px_80px_-30px_rgba(36,84,122,0.45)] sm:aspect-[16/9] lg:aspect-[21/9]"
             />
@@ -160,8 +160,8 @@ export default async function NandanaPage() {
           <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
             <Reveal variant="curtain" className="lg:col-span-7">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/images/nandana-plan.svg" alt="Nandana layout plan" className="aspect-[3/2] w-full rounded-3xl object-cover shadow-lg" />
-              <p className="mt-3 text-[11px] uppercase tracking-[0.18em] text-[var(--onr-secondary-text)]">Illustrative layout. Not to scale.</p>
+              <img src="/projects/nandana/layout.jpg" alt="Nandana layout plan" className="aspect-[3/2] w-full rounded-3xl object-cover shadow-lg" />
+              <p className="mt-3 text-[11px] uppercase tracking-[0.18em] text-[var(--onr-secondary-text)]">Aerial view of a 1,000 sq. yd plot. Artist's impression.</p>
             </Reveal>
             <Reveal className="lg:col-span-5" delay={100}>
               <dl className="divide-y divide-[var(--onr-hairline)] border-y border-[var(--onr-hairline)]">

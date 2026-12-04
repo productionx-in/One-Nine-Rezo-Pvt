@@ -44,6 +44,8 @@ export default async function AdminDashboardPage() {
   const newEnq = enq.filter((e) => e.status === "New").length;
   const byProject = new Map<string, number>();
   for (const e of enq) byProject.set(e.project_name || "General", (byProject.get(e.project_name || "General") || 0) + 1);
+  const hr = new Date().getUTCHours() + 5.5;
+  const greeting = hr % 24 < 12 ? "Good morning" : hr % 24 < 17 ? "Good afternoon" : "Good evening";
   const firstName = (profile.full_name || profile.email).split(/[ @]/)[0];
 
   const stats = [
@@ -62,12 +64,12 @@ export default async function AdminDashboardPage() {
 
   return (
     <div className="mx-auto max-w-6xl space-y-8">
-      <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[var(--onr-deep-blue)] to-[#3a7ab0] p-8 text-white shadow-lg sm:p-10">
+      <section className="relative overflow-hidden rounded-[28px] bg-gradient-to-br from-[#1d4466] via-[var(--onr-deep-blue)] to-[#4a8cc0] p-7 text-white shadow-[0_24px_48px_-24px_rgba(36,84,122,0.7)] sm:p-10">
         <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-white/10" />
         <div className="pointer-events-none absolute -bottom-24 right-24 h-56 w-56 rounded-full bg-[var(--onr-nature-green)]/30" />
         <div className="relative max-w-xl">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/70">Control panel</p>
-          <h1 className="font-heading mt-2 text-3xl font-bold sm:text-4xl">Welcome back, {firstName}.</h1>
+          <h1 className="font-heading mt-2 text-3xl font-bold sm:text-4xl">{greeting}, {firstName}.</h1>
           <p className="mt-2 text-white/80">Manage developments, pages, media and enquiries for One Nine Rezo.</p>
           {all.length === 0 && (
             <div className="mt-6 rounded-2xl bg-white/10 p-5 backdrop-blur">
@@ -83,7 +85,7 @@ export default async function AdminDashboardPage() {
 
       <section className="grid grid-cols-2 gap-4 lg:grid-cols-5">
         {stats.map((s) => (
-          <div key={s.label} className="rounded-2xl border border-[var(--onr-hairline)] bg-white p-5 shadow-sm">
+          <div key={s.label} className="rounded-3xl border border-black/5 bg-white p-5 shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
             <span className={`inline-flex h-10 w-10 items-center justify-center rounded-xl ${s.tone}`}><s.icon className="h-5 w-5" /></span>
             <div className="font-heading mt-4 text-3xl font-bold text-[var(--onr-dark-text)]">{s.value}</div>
             <div className="mt-0.5 text-xs font-medium text-[var(--onr-secondary-text)]">{s.label}</div>
@@ -93,7 +95,7 @@ export default async function AdminDashboardPage() {
 
       <section className="grid grid-cols-2 gap-3 sm:grid-cols-4">
         {actions.map((a) => (
-          <Link key={a.href} href={a.href} className="group flex items-center justify-between rounded-2xl border border-[var(--onr-hairline)] bg-white px-5 py-4 text-sm font-semibold text-[var(--onr-dark-text)] shadow-sm transition hover:-translate-y-0.5 hover:border-[var(--onr-primary-blue)] hover:shadow-md">
+          <Link key={a.href} href={a.href} className="group flex items-center justify-between rounded-3xl border border-black/5 bg-white px-5 py-4 text-sm font-semibold text-[var(--onr-dark-text)] shadow-sm transition hover:-translate-y-0.5 hover:border-[var(--onr-primary-blue)] hover:shadow-md">
             <span className="flex items-center gap-2.5"><a.icon className="h-4 w-4 text-[var(--onr-deep-blue)]" />{a.label}</span>
             <ArrowUpRight className="h-4 w-4 text-slate-300 transition group-hover:text-[var(--onr-primary-blue)]" />
           </Link>
@@ -112,7 +114,7 @@ export default async function AdminDashboardPage() {
             {all.slice(0, 12).map((p) => {
               const archived = p.developer_details?.archived;
               return (
-                <Link key={p.id} href="/admin/projects" className="group overflow-hidden rounded-2xl border border-[var(--onr-hairline)] bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
+                <Link key={p.id} href="/admin/projects" className="group overflow-hidden rounded-3xl border border-black/5 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
                   <div className="relative aspect-[16/10] bg-[var(--onr-light-blue)]">
                     {p.hero_config?.image && (
                       // eslint-disable-next-line @next/next/no-img-element
@@ -137,7 +139,7 @@ export default async function AdminDashboardPage() {
       </section>
 
       <section className="grid grid-cols-1 gap-6 lg:grid-cols-2">
-        <div className="rounded-2xl border border-[var(--onr-hairline)] bg-white p-6 shadow-sm">
+        <div className="rounded-3xl border border-black/5 bg-white p-6 shadow-sm">
           <h2 className="font-heading mb-4 flex items-center gap-2 text-base font-bold text-[var(--onr-dark-text)]"><Building2 className="h-4 w-4 text-[var(--onr-deep-blue)]" />Enquiries by project</h2>
           {byProject.size === 0 ? <p className="text-sm text-[var(--onr-secondary-text)]">No enquiries recorded yet.</p> : (
             <div className="divide-y divide-slate-100">
@@ -150,7 +152,7 @@ export default async function AdminDashboardPage() {
             </div>
           )}
         </div>
-        <div className="rounded-2xl border border-[var(--onr-hairline)] bg-white p-6 shadow-sm">
+        <div className="rounded-3xl border border-black/5 bg-white p-6 shadow-sm">
           <h2 className="font-heading mb-4 text-base font-bold text-[var(--onr-dark-text)]">Recent activity</h2>
           {(logs || []).length === 0 ? <p className="text-sm text-[var(--onr-secondary-text)]">No recent activity.</p> : (
             <div className="divide-y divide-slate-100">

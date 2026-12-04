@@ -41,8 +41,8 @@ export default function AdminLoginPage() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[var(--onr-soft-bg)] px-4">
-      <div className="w-full max-w-md rounded-lg border border-slate-200 bg-white p-8 shadow-sm">
+    <div className="flex min-h-screen items-center justify-center bg-gradient-to-br from-[#eaf5fc] via-[#f5f5f7] to-[#eef4ea] px-4">
+      <div className="w-full max-w-md rounded-[28px] border border-white bg-white/80 p-8 shadow-[0_30px_60px_-30px_rgba(36,84,122,0.35)] backdrop-blur-xl sm:p-10">
         <div className="mb-6 text-center">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img

@@ -106,6 +106,38 @@ export default async function ProjectLandingPage({
           </div>
         </section>
 
+        {(project.gallery?.length > 1 || project.floor_plans?.length > 0) && (
+          <section className="py-16">
+            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+              {project.gallery?.length > 1 && (
+                <>
+                  <h2 className="font-heading text-2xl font-bold text-[var(--onr-dark-text)]">Gallery</h2>
+                  <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    {project.gallery.slice(1).map((g) => (
+                      // eslint-disable-next-line @next/next/no-img-element
+                      <img key={g.url} src={g.url} alt={g.alt} loading="lazy" className="aspect-[4/3] w-full rounded-2xl border border-[var(--onr-hairline)] object-cover" />
+                    ))}
+                  </div>
+                </>
+              )}
+              {project.floor_plans?.length > 0 && (
+                <>
+                  <h2 className="font-heading mt-14 text-2xl font-bold text-[var(--onr-dark-text)]">Floor plans</h2>
+                  <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
+                    {project.floor_plans.map((f) => (
+                      <figure key={f.url} className="overflow-hidden rounded-2xl border border-[var(--onr-hairline)] bg-white">
+                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                        <img src={f.url} alt={f.title} loading="lazy" className="w-full" />
+                        <figcaption className="border-t border-[var(--onr-hairline)] px-4 py-3 text-sm text-[var(--onr-secondary-text)]">{f.title}</figcaption>
+                      </figure>
+                    ))}
+                  </div>
+                </>
+              )}
+            </div>
+          </section>
+        )}
+
         {/* Configurable Page Builder Sections */}
         {project.sections && project.sections.length > 0 ? (
           <BlockRenderer

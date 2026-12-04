@@ -98,7 +98,7 @@ export const NANDANA = {
       tab: "East-Facing 3BHK",
       name: "Facing the Sunrise",
       tagline: "East-facing 3BHK farm villa",
-      image: "/images/villa-east.svg",
+      image: "/projects/nandana/east-villa.jpg",
       total: "2,186.9 sq. ft",
       breakdown: "1,350.3 ground floor + 836.6 first floor",
       highlights: [
@@ -114,7 +114,7 @@ export const NANDANA = {
       tab: "West-Facing 3BHK",
       name: "Clean Lines, Stone & Timber",
       tagline: "West-facing 3BHK farm villa",
-      image: "/images/villa-west.svg",
+      image: "/projects/nandana/west-villa.jpg",
       total: "2,194.5 sq. ft",
       breakdown: "1,361.0 ground floor + 833.5 first floor",
       highlights: [
@@ -129,7 +129,7 @@ export const NANDANA = {
       tab: "The Canopy House",
       name: "The Canopy House",
       tagline: "Optional upgrade on the same 1,000 sq. yd plot",
-      image: "/images/villa-canopy.svg",
+      image: "/projects/nandana/canopy-house.jpg",
       total: "~3,000 sq. ft",
       highlights: ["Larger villa on the same plot", "Plan and cost on request"],
       note: "Plan and cost shared on request.",
