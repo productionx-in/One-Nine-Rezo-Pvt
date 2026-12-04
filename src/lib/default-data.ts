@@ -118,7 +118,7 @@ export const DEFAULT_HOMEPAGE_SECTIONS: HomepageSection[] = [
         eyebrow: "Flagship · Developed by One Nine Rezo",
         name: "Nandana",
         descriptor: "A Farm-Villa Estate",
-        line: "Eadulapally, near Shadnagar · Every home, a garden.",
+        line: "Near Shadnagar · Every home, a garden.",
         href: "/projects/nandana",
         cta: "View Nandana",
         facts: [
@@ -196,7 +196,7 @@ export const DEFAULT_HOMEPAGE_SECTIONS: HomepageSection[] = [
       descriptor: "A Farm-Villa Estate",
       tagline: "Stay Rooted in Nature. Relive the G(olden) Days.",
       facts: [
-        { label: "Location", value: "Eadulapally, Nandigama Mandal, 7 km from Shadnagar off NH-44" },
+        { label: "Location", value: "Near Shadnagar, Hyderabad" },
         { label: "Estate", value: "60 acres · 218 plots · about four to the acre" },
         { label: "Plots", value: "1,000 sq. yd · 100 × 90 ft · East & West facing" },
         { label: "Landscape", value: "Sumanjali Landscape Architects (est. 1991)" },
@@ -649,7 +649,7 @@ export const DEFAULT_PROJECTS: Project[] = [
       rera_number: "",
       price_line: "Plots from ₹12,499 / sq. yd",
     },
-    location: "Eadulapally, Nandigama Mandal, Ranga Reddy · 7 km from Shadnagar",
+    location: "Near Shadnagar, Hyderabad",
     short_description:
       "A 60-acre gated farm-villa estate of 218 plots, each 1,000 sq. yd: 200 for the house, 800 for everything else.",
     full_description:
