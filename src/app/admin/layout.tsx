@@ -25,7 +25,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   return (
     <div className="flex min-h-screen bg-[var(--onr-soft-bg)]">
       <AdminSidebar profile={profile} />
-      <main className="flex-1 overflow-y-auto p-6 lg:p-8">{children}</main>
+      <main className="min-w-0 flex-1 p-6 lg:p-10">{children}</main>
     </div>
   );
 }

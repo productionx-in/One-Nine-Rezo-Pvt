@@ -43,20 +43,20 @@ export default function AdminGlobalSettingsPage() {
         <button
           type="submit"
           disabled={saving}
-          className="inline-flex items-center gap-2 rounded-sm bg-[var(--onr-deep-blue)] px-5 py-2 text-sm font-medium text-white"
+          className="inline-flex items-center gap-2 rounded-lg bg-[var(--onr-deep-blue)] px-5 py-2 text-sm font-medium text-white"
         >
           <Save className="h-4 w-4" /> {saving ? "Saving..." : "Save Settings"}
         </button>
       </div>
 
       {message && (
-        <div className="rounded-sm border border-[#78966B]/40 bg-[#EEF4EA] px-4 py-2.5 text-sm text-[#2f4527]">
+        <div className="rounded-lg border border-[#78966B]/40 bg-[#EEF4EA] px-4 py-2.5 text-sm text-[#2f4527]">
           {message}
         </div>
       )}
 
       {/* Identity & Logos */}
-      <div className="rounded-sm border border-slate-200 bg-white p-6 space-y-4">
+      <div className="rounded-lg border border-slate-200 bg-white p-6 space-y-4">
         <h2 className="font-heading text-base font-semibold text-[var(--onr-dark-text)]">
           Company Identity &amp; Logos
         </h2>
@@ -67,7 +67,7 @@ export default function AdminGlobalSettingsPage() {
               type="text"
               value={settings.company_name}
               onChange={(e) => setSettings({ ...settings, company_name: e.target.value })}
-              className="w-full rounded-sm border border-slate-300 px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
             />
           </div>
           <div>
@@ -76,7 +76,7 @@ export default function AdminGlobalSettingsPage() {
               type="text"
               value={settings.brand_motto}
               onChange={(e) => setSettings({ ...settings, brand_motto: e.target.value })}
-              className="w-full rounded-sm border border-slate-300 px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
             />
           </div>
           <div>
@@ -87,7 +87,7 @@ export default function AdminGlobalSettingsPage() {
               type="text"
               value={settings.logo_light_url}
               onChange={(e) => setSettings({ ...settings, logo_light_url: e.target.value })}
-              className="w-full rounded-sm border border-slate-300 px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
             />
           </div>
           <div>
@@ -98,14 +98,14 @@ export default function AdminGlobalSettingsPage() {
               type="text"
               value={settings.logo_dark_url}
               onChange={(e) => setSettings({ ...settings, logo_dark_url: e.target.value })}
-              className="w-full rounded-sm border border-slate-300 px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
             />
           </div>
         </div>
       </div>
 
       {/* Brand Colours */}
-      <div className="rounded-sm border border-slate-200 bg-white p-6 space-y-4">
+      <div className="rounded-lg border border-slate-200 bg-white p-6 space-y-4">
         <h2 className="font-heading text-base font-semibold text-[var(--onr-dark-text)]">
           Editable Colour Tokens
         </h2>
@@ -125,7 +125,7 @@ export default function AdminGlobalSettingsPage() {
                       brand_colors: { ...settings.brand_colors, [key]: e.target.value },
                     })
                   }
-                  className="h-9 w-12 rounded-sm border border-slate-300"
+                  className="h-9 w-12 rounded-lg border border-slate-300"
                 />
                 <input
                   type="text"
@@ -136,7 +136,7 @@ export default function AdminGlobalSettingsPage() {
                       brand_colors: { ...settings.brand_colors, [key]: e.target.value },
                     })
                   }
-                  className="w-full rounded-sm border border-slate-300 px-2 py-1.5 text-xs"
+                  className="w-full rounded-lg border border-slate-300 px-2 py-1.5 text-xs"
                 />
               </div>
             </div>
@@ -145,7 +145,7 @@ export default function AdminGlobalSettingsPage() {
       </div>
 
       {/* Contact & Footer */}
-      <div className="rounded-sm border border-slate-200 bg-white p-6 space-y-4">
+      <div className="rounded-lg border border-slate-200 bg-white p-6 space-y-4">
         <h2 className="font-heading text-base font-semibold text-[var(--onr-dark-text)]">
           Contact Details &amp; Footer
         </h2>
@@ -161,7 +161,7 @@ export default function AdminGlobalSettingsPage() {
                   contact_details: { ...settings.contact_details, office_address: e.target.value },
                 })
               }
-              className="w-full rounded-sm border border-slate-300 px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
             />
           </div>
           <div>
@@ -175,7 +175,7 @@ export default function AdminGlobalSettingsPage() {
                   contact_details: { ...settings.contact_details, phone: e.target.value },
                 })
               }
-              className="w-full rounded-sm border border-slate-300 px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
             />
           </div>
           <div>
@@ -189,7 +189,7 @@ export default function AdminGlobalSettingsPage() {
                   contact_details: { ...settings.contact_details, email: e.target.value },
                 })
               }
-              className="w-full rounded-sm border border-slate-300 px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
             />
           </div>
           <div>
@@ -203,7 +203,7 @@ export default function AdminGlobalSettingsPage() {
                   footer_config: { ...settings.footer_config, copyright: e.target.value },
                 })
               }
-              className="w-full rounded-sm border border-slate-300 px-3 py-2 text-sm"
+              className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
             />
           </div>
         </div>

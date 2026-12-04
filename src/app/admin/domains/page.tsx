@@ -73,14 +73,14 @@ export default function AdminDomainsPage() {
       </div>
 
       {message && (
-        <div className="rounded-sm border border-[#78966B]/40 bg-[#EEF4EA] px-4 py-2.5 text-sm text-[#2f4527]">
+        <div className="rounded-lg border border-[#78966B]/40 bg-[#EEF4EA] px-4 py-2.5 text-sm text-[#2f4527]">
           {message}
         </div>
       )}
 
       <form
         onSubmit={handleMapDomain}
-        className="grid grid-cols-1 gap-4 rounded-sm border border-slate-200 bg-white p-6 sm:grid-cols-12"
+        className="grid grid-cols-1 gap-4 rounded-lg border border-slate-200 bg-white p-6 sm:grid-cols-12"
       >
         <div className="sm:col-span-5">
           <label className="mb-1 block text-xs font-medium text-slate-600">
@@ -92,7 +92,7 @@ export default function AdminDomainsPage() {
             value={newDomain}
             onChange={(e) => setNewDomain(e.target.value)}
             placeholder="projectname.oneninerezo.com or projectsite.com"
-            className="w-full rounded-sm border border-slate-300 px-3 py-2 text-sm"
+            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
           />
         </div>
         <div className="sm:col-span-5">
@@ -100,7 +100,7 @@ export default function AdminDomainsPage() {
           <select
             value={projectId}
             onChange={(e) => setProjectId(e.target.value)}
-            className="w-full rounded-sm border border-slate-300 px-3 py-2 text-sm"
+            className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
           >
             {projects.map((p) => (
               <option key={p.id} value={p.id}>
@@ -112,14 +112,14 @@ export default function AdminDomainsPage() {
         <div className="flex items-end sm:col-span-2">
           <button
             type="submit"
-            className="inline-flex w-full items-center justify-center gap-1.5 rounded-sm bg-[var(--onr-deep-blue)] px-4 py-2 text-sm font-medium text-white"
+            className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[var(--onr-deep-blue)] px-4 py-2 text-sm font-medium text-white"
           >
             <Plus className="h-4 w-4" /> Map
           </button>
         </div>
       </form>
 
-      <div className="overflow-hidden rounded-sm border border-slate-200 bg-white">
+      <div className="overflow-hidden rounded-lg border border-slate-200 bg-white">
         <table className="w-full text-left text-sm">
           <thead className="border-b border-slate-200 bg-[var(--onr-soft-bg)] text-xs uppercase tracking-wider text-slate-500">
             <tr>
@@ -143,7 +143,7 @@ export default function AdminDomainsPage() {
                 <td className="px-5 py-3.5 text-slate-700">{d.project?.name || d.project_id}</td>
                 <td className="px-5 py-3.5">
                   <span
-                    className={`inline-flex items-center gap-1 rounded-sm px-2.5 py-0.5 text-xs font-medium ${
+                    className={`inline-flex items-center gap-1 rounded-lg px-2.5 py-0.5 text-xs font-medium ${
                       d.verification_status === "verified"
                         ? "bg-[#EEF4EA] text-[#3F5736]"
                         : "bg-amber-50 text-amber-800"

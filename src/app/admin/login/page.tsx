@@ -42,11 +42,11 @@ export default function AdminLoginPage() {
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-[var(--onr-soft-bg)] px-4">
-      <div className="w-full max-w-md rounded-sm border border-slate-200 bg-white p-8 shadow-sm">
+      <div className="w-full max-w-md rounded-lg border border-slate-200 bg-white p-8 shadow-sm">
         <div className="mb-6 text-center">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
-            src="/images/logo-onr-light.svg"
+            src="/brand/ONR_Logo.png"
             alt="One Nine Rezo"
             className="mx-auto h-10 w-auto"
           />
@@ -59,7 +59,7 @@ export default function AdminLoginPage() {
         </div>
 
         {!configured && (
-          <div className="mb-5 rounded-sm border border-amber-300 bg-amber-50 p-3.5 text-xs leading-relaxed text-amber-900">
+          <div className="mb-5 rounded-lg border border-amber-300 bg-amber-50 p-3.5 text-xs leading-relaxed text-amber-900">
             <strong>Supabase not configured yet.</strong> Add{" "}
             <code>NEXT_PUBLIC_SUPABASE_URL</code>, <code>NEXT_PUBLIC_SUPABASE_ANON_KEY</code>, and{" "}
             <code>SUPABASE_SERVICE_ROLE_KEY</code> to <code>.env.local</code> and run the SQL
@@ -78,7 +78,7 @@ export default function AdminLoginPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="admin@oneninerezo.com"
-              className="w-full rounded-sm border border-slate-300 px-3.5 py-2.5 text-sm focus:border-[var(--onr-deep-blue)] focus:outline-none"
+              className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-[var(--onr-deep-blue)] focus:outline-none"
             />
           </div>
 
@@ -92,12 +92,12 @@ export default function AdminLoginPage() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              className="w-full rounded-sm border border-slate-300 px-3.5 py-2.5 text-sm focus:border-[var(--onr-deep-blue)] focus:outline-none"
+              className="w-full rounded-lg border border-slate-300 px-3.5 py-2.5 text-sm focus:border-[var(--onr-deep-blue)] focus:outline-none"
             />
           </div>
 
           {error && (
-            <div className="rounded-sm border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700">
+            <div className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700">
               {error}
             </div>
           )}
@@ -105,7 +105,7 @@ export default function AdminLoginPage() {
           <button
             type="submit"
             disabled={loading || !configured}
-            className="w-full rounded-sm bg-[var(--onr-deep-blue)] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:opacity-90 disabled:opacity-50"
+            className="w-full rounded-lg bg-[var(--onr-deep-blue)] px-4 py-2.5 text-sm font-medium text-white transition-colors hover:opacity-90 disabled:opacity-50"
           >
             {loading ? "Signing in..." : "Sign In to CMS"}
           </button>

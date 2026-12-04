@@ -101,7 +101,7 @@ export default function AdminHomepageEditor() {
           <button
             type="button"
             onClick={addCustomSection}
-            className="inline-flex items-center gap-2 rounded-sm border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-[var(--onr-dark-text)] hover:bg-slate-50"
+            className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-[var(--onr-dark-text)] hover:bg-slate-50"
           >
             <Plus className="h-4 w-4" />
             Add Section
@@ -110,7 +110,7 @@ export default function AdminHomepageEditor() {
             type="button"
             onClick={handleSave}
             disabled={saving}
-            className="inline-flex items-center gap-2 rounded-sm bg-[var(--onr-deep-blue)] px-5 py-2 text-sm font-medium text-white hover:opacity-90 disabled:opacity-60"
+            className="inline-flex items-center gap-2 rounded-lg bg-[var(--onr-deep-blue)] px-5 py-2 text-sm font-medium text-white hover:opacity-90 disabled:opacity-60"
           >
             <Save className="h-4 w-4" />
             {saving ? "Publishing..." : "Save & Publish"}
@@ -119,7 +119,7 @@ export default function AdminHomepageEditor() {
       </div>
 
       {message && (
-        <div className="rounded-sm border border-[#78966B]/40 bg-[#EEF4EA] px-4 py-3 text-sm text-[#2f4527]">
+        <div className="rounded-lg border border-[#78966B]/40 bg-[#EEF4EA] px-4 py-3 text-sm text-[#2f4527]">
           {message}
         </div>
       )}
@@ -128,13 +128,13 @@ export default function AdminHomepageEditor() {
         {sections.map((sec, idx) => (
           <div
             key={sec.id}
-            className={`rounded-sm border bg-white p-6 ${
+            className={`rounded-lg border bg-white p-6 ${
               sec.is_visible ? "border-slate-200" : "border-slate-200 opacity-65"
             }`}
           >
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
               <div className="flex items-center gap-3">
-                <span className="rounded-sm bg-[var(--onr-light-blue)] px-2.5 py-1 text-xs font-semibold uppercase tracking-wider text-[var(--onr-deep-blue)]">
+                <span className="rounded-lg bg-[var(--onr-light-blue)] px-2.5 py-1 text-xs font-semibold uppercase tracking-wider text-[var(--onr-deep-blue)]">
                   {sec.section_key}
                 </span>
                 <span className="text-xs text-slate-400">Order #{idx + 1}</span>
@@ -144,7 +144,7 @@ export default function AdminHomepageEditor() {
                 <button
                   type="button"
                   onClick={() => moveSection(idx, -1)}
-                  className="rounded-sm border border-slate-200 p-1.5 text-slate-600 hover:bg-slate-50"
+                  className="rounded-lg border border-slate-200 p-1.5 text-slate-600 hover:bg-slate-50"
                   title="Move Up"
                 >
                   <ArrowUp className="h-4 w-4" />
@@ -152,7 +152,7 @@ export default function AdminHomepageEditor() {
                 <button
                   type="button"
                   onClick={() => moveSection(idx, 1)}
-                  className="rounded-sm border border-slate-200 p-1.5 text-slate-600 hover:bg-slate-50"
+                  className="rounded-lg border border-slate-200 p-1.5 text-slate-600 hover:bg-slate-50"
                   title="Move Down"
                 >
                   <ArrowDown className="h-4 w-4" />
@@ -160,7 +160,7 @@ export default function AdminHomepageEditor() {
                 <button
                   type="button"
                   onClick={() => updateSection(idx, { is_visible: !sec.is_visible })}
-                  className="inline-flex items-center gap-1 rounded-sm border border-slate-200 px-2.5 py-1.5 text-xs text-slate-700 hover:bg-slate-50"
+                  className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2.5 py-1.5 text-xs text-slate-700 hover:bg-slate-50"
                 >
                   {sec.is_visible ? (
                     <>
@@ -175,7 +175,7 @@ export default function AdminHomepageEditor() {
                 <button
                   type="button"
                   onClick={() => deleteSection(idx)}
-                  className="rounded-sm border border-red-200 p-1.5 text-red-600 hover:bg-red-50"
+                  className="rounded-lg border border-red-200 p-1.5 text-red-600 hover:bg-red-50"
                   title="Delete Section"
                 >
                   <Trash2 className="h-4 w-4" />
@@ -190,7 +190,7 @@ export default function AdminHomepageEditor() {
                   type="text"
                   value={sec.title}
                   onChange={(e) => updateSection(idx, { title: e.target.value })}
-                  className="w-full rounded-sm border border-slate-300 px-3 py-2 text-sm"
+                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
                 />
               </div>
               <div>
@@ -202,7 +202,7 @@ export default function AdminHomepageEditor() {
                   value={sec.media_url}
                   onChange={(e) => updateSection(idx, { media_url: e.target.value })}
                   placeholder="/images/..."
-                  className="w-full rounded-sm border border-slate-300 px-3 py-2 text-sm"
+                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
                 />
               </div>
             </div>
@@ -215,7 +215,7 @@ export default function AdminHomepageEditor() {
                 rows={2}
                 value={sec.subtitle}
                 onChange={(e) => updateSection(idx, { subtitle: e.target.value })}
-                className="w-full rounded-sm border border-slate-300 px-3 py-2 text-sm"
+                className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
               />
             </div>
 
@@ -228,7 +228,7 @@ export default function AdminHomepageEditor() {
                   type="text"
                   value={sec.mobile_media_url}
                   onChange={(e) => updateSection(idx, { mobile_media_url: e.target.value })}
-                  className="w-full rounded-sm border border-slate-300 px-3 py-2 text-sm"
+                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
                 />
               </div>
               <div>
@@ -239,7 +239,7 @@ export default function AdminHomepageEditor() {
                   type="text"
                   value={sec.video_url}
                   onChange={(e) => updateSection(idx, { video_url: e.target.value })}
-                  className="w-full rounded-sm border border-slate-300 px-3 py-2 text-sm"
+                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
                 />
               </div>
             </div>
@@ -253,7 +253,7 @@ export default function AdminHomepageEditor() {
                   type="text"
                   value={sec.cta_primary_label}
                   onChange={(e) => updateSection(idx, { cta_primary_label: e.target.value })}
-                  className="w-full rounded-sm border border-slate-300 px-3 py-2 text-sm"
+                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
                 />
               </div>
               <div>
@@ -264,7 +264,7 @@ export default function AdminHomepageEditor() {
                   type="text"
                   value={sec.cta_primary_href}
                   onChange={(e) => updateSection(idx, { cta_primary_href: e.target.value })}
-                  className="w-full rounded-sm border border-slate-300 px-3 py-2 text-sm"
+                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
                 />
               </div>
               <div>
@@ -275,7 +275,7 @@ export default function AdminHomepageEditor() {
                   type="text"
                   value={sec.cta_secondary_label}
                   onChange={(e) => updateSection(idx, { cta_secondary_label: e.target.value })}
-                  className="w-full rounded-sm border border-slate-300 px-3 py-2 text-sm"
+                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
                 />
               </div>
               <div>
@@ -286,7 +286,7 @@ export default function AdminHomepageEditor() {
                   type="text"
                   value={sec.cta_secondary_href}
                   onChange={(e) => updateSection(idx, { cta_secondary_href: e.target.value })}
-                  className="w-full rounded-sm border border-slate-300 px-3 py-2 text-sm"
+                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
                 />
               </div>
             </div>
