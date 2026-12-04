@@ -7,6 +7,8 @@ import {
 } from "lucide-react";
 import { getCurrentUserProfile } from "@/lib/auth/permissions";
 import { createServerSupabase } from "@/lib/supabase/server";
+import { hasPermission } from "@/lib/auth/rbac";
+import { seedStarterProjects } from "@/lib/data/seed-projects";
 import { SeedStarterButton } from "@/components/admin/SeedStarterButton";
 
 export const dynamic = "force-dynamic";
@@ -28,6 +30,11 @@ export default async function AdminDashboardPage() {
   if (!profile) redirect("/admin/login");
 
   const supabase = await createServerSupabase();
+  // First visit with an empty CMS: load the live developments automatically.
+  if (hasPermission(profile.role, "settings.manage")) {
+    const { count } = await supabase.from("projects").select("id", { count: "exact", head: true });
+    if (count === 0) await seedStarterProjects().catch(() => undefined);
+  }
   const [{ data: projects }, { data: enquiries }, { data: logs }] = await Promise.all([
     supabase.from("projects")
       .select("id, slug, name, status_label, location, is_published, is_featured, relationship_type, hero_config, developer_details")
