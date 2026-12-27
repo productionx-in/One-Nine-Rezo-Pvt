@@ -14,19 +14,24 @@ export async function PATCH(
   const body = await request.json();
 
   const supabase = await createServerSupabase();
-  const { data, error } = await supabase
-    .from("pages")
-    .update({
-      title: body.title,
-      hero_config: body.hero_config,
-      sections: body.sections,
-      is_published: body.is_published,
-      updated_at: new Date().toISOString(),
-      updated_by: auth.profile.id,
-    })
-    .eq("id", id)
-    .select()
-    .single();
+  const changes = {
+    title: body.title,
+    hero_config: body.hero_config,
+    sections: body.sections,
+    is_published: body.is_published,
+    updated_at: new Date().toISOString(),
+    updated_by: auth.profile.id,
+  };
+  // Built-in pages that have no row yet carry a "page-…" id: create them by slug.
+  const query = id.startsWith("page-")
+    ? supabase
+        .from("pages")
+        .upsert(
+          { ...changes, slug: body.slug, page_type: body.page_type || "corporate", is_system_page: true },
+          { onConflict: "slug" }
+        )
+    : supabase.from("pages").update(changes).eq("id", id);
+  const { data, error } = await query.select().single();
 
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
 

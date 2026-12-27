@@ -1,3 +1,4 @@
+import { merge } from "@/lib/content/upgrade";
 import { DELIVERED_PROJECTS } from "@/lib/content/archive";
 import { describe, expect, it } from "vitest";
 import { hasPermission } from "@/lib/auth/permissions";
@@ -101,12 +102,20 @@ describe("Portfolio & positioning rules", () => {
     expect(m.relationship_disclosure).toContain("not the promoter, developer or builder");
   });
 
-  it("states the verified Nandana facts", () => {
-    expect(NANDANA.heroFacts.map((f) => f.value)).toEqual(["60", "218", "1,000", "₹12,499"]);
-    expect(NANDANA.pricing.steps.map((s) => s.price)).toEqual(["₹12,499", "₹12,999", "₹14,000", "₹15,000"]);
-    expect(NANDANA.plans.map((p) => p.total)).toEqual(["2,186.9 sq. ft", "2,194.5 sq. ft", "~3,000 sq. ft"]);
-    expect(NANDANA.ratio.house + NANDANA.ratio.garden).toBe(1000);
+  it("states the Nandana facts from the launch kit", () => {
+    expect(NANDANA.keyFigures.map((f) => f.value)).toEqual(["60", "221", "1,000", "₹12,499"]);
+    expect(NANDANA.pricing.steps.map((s) => s.rate)).toEqual(["₹12,499", "₹12,999", "₹14,000", "₹15,000"]);
+    expect(NANDANA.ratio.cottage + NANDANA.ratio.open).toBe(1000);
+    expect(NANDANA.approvalsDisclosure).toContain("in process");
     expect(NANDANA.independenceNote).toContain("not affiliated with Heartfulness or Kanha Shanti Vanam");
+  });
+
+  it("calls the Nandana homes cottages, never villas", () => {
+    const nandana = DEFAULT_PROJECTS.find((p) => p.slug === "nandana")!;
+    const flagship = DEFAULT_HOMEPAGE_SECTIONS.find((s) => s.section_key === "flagship")!;
+    // Image file names still say "villa"; visitors never see them.
+    const copy = JSON.stringify({ NANDANA, nandana, flagship }).replace(/\/projects\/[\w\/-]+\.jpg/g, "");
+    expect(copy).not.toMatch(/villa/i);
   });
 
   it("positions Nandana as developed, MyCasa as presented, Vasavi at 4 homes", () => {
@@ -130,5 +139,24 @@ describe("Multi-Domain & Subdomain Resolution", () => {
   it("resolves a published, microsite-enabled project by subdomain only", async () => {
     expect(await getProjectByDomain("nandana.oneninerezo.com")).toBeNull(); // microsite disabled by default
     expect(await getProjectByDomain("unknown.oneninerezo.com")).toBeNull();
+  });
+});
+
+describe("Content revisions over stored CMS rows", () => {
+  const before = { title: "Old headline", body: "Old body", content: { facts: ["a"], note: "old note" } };
+  const next = { title: "New headline", body: "New body", content: { facts: ["b"], note: "new note", extra: "added" } };
+
+  it("updates text that was never edited and keeps text that was", () => {
+    const stored = { ...before, body: "Written in the CMS", content: { facts: ["a"], note: "my note" } };
+    expect(merge(stored, before, next)).toEqual({
+      title: "New headline",
+      body: "Written in the CMS",
+      content: { facts: ["b"], note: "my note", extra: "added" },
+    });
+  });
+
+  it("leaves rows it has no earlier version of untouched", () => {
+    const own = { title: "A page made in the CMS" };
+    expect(merge(own, undefined, undefined)).toEqual(own);
   });
 });

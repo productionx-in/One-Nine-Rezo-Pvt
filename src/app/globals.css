@@ -1,24 +1,21 @@
 @import "tailwindcss";
 
 /*
- * Daylight monograph palette.
- * Variable names (--onr-*) are kept for CMS compatibility; the values are
- * overridden at runtime from Global Settings → brand_colors (see layout.tsx).
+ * Public site: blue palette, square edges, hairline rules, photographs.
+ * The --onr-* values are overridden at runtime from Settings → brand_colors.
  */
-/* Sky & deep-blue palette (restored from the original site). */
 :root {
   --onr-primary-blue: #78b5e8; /* sky */
   --onr-deep-blue: #24547a; /* primary action */
   --onr-light-blue: #eaf5fc;
   --onr-white: #ffffff;
-  --onr-soft-bg: #f7fafc;
+  --onr-soft-bg: #f6f8f9;
   --onr-nature-green: #78966b;
   --onr-light-green: #eef4ea;
-  --onr-dark-text: #263746;
-  --onr-secondary-text: #6b7782;
-  --onr-hairline: #dce6ee;
+  --onr-dark-text: #1f2f3d;
+  --onr-secondary-text: #56636f;
+  --onr-hairline: #d8e0e6;
 }
-
 
 html {
   scroll-behavior: smooth;
@@ -27,137 +24,183 @@ html {
 body {
   background-color: var(--onr-white);
   color: var(--onr-dark-text);
-  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  font-family: var(--font-body), system-ui, -apple-system, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
-h1,
-h2,
-h3,
-h4,
-.font-heading {
-  font-family: var(--font-display), system-ui, -apple-system, sans-serif;
-  letter-spacing: -0.025em;
-  font-weight: 700;
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-heading {
+    font-family: var(--font-display), system-ui, -apple-system, sans-serif;
+    letter-spacing: -0.015em;
+    font-weight: 600;
+    line-height: 1.2;
+  }
 }
 
 ::selection {
-  background: var(--onr-light-green);
+  background: var(--onr-light-blue);
   color: var(--onr-deep-blue);
 }
 
-/* ---------- editorial primitives ---------- */
-.eyebrow {
-  font-size: 0.6875rem;
-  font-weight: 500;
-  letter-spacing: 0.24em;
-  text-transform: uppercase;
-  color: var(--onr-primary-blue);
-  font-weight: 600;
+@layer components {
+  .wrap {
+    width: 100%;
+    max-width: 76rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 640px) {
+    .wrap {
+      padding-inline: 2rem;
+    }
+  }
+
+  .h1 {
+    font-size: clamp(2.25rem, 3.9vw, 3.25rem);
+    line-height: 1.08;
+    letter-spacing: -0.028em;
+  }
+  .h2 {
+    font-size: clamp(1.75rem, 3vw, 2.375rem);
+    line-height: 1.15;
+    letter-spacing: -0.022em;
+  }
+  .h3 {
+    font-size: 1.3125rem;
+  }
+  .lead {
+    font-size: 1.1875rem;
+    line-height: 1.55;
+    color: var(--onr-secondary-text);
+  }
+  /* A plain label above a heading. Used sparingly. */
+  .eyebrow {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--onr-deep-blue);
+  }
+  .caption {
+    margin-top: 0.5rem;
+    font-size: 0.8125rem;
+    color: var(--onr-secondary-text);
+  }
+  .section {
+    padding-block: 4rem;
+    border-top: 1px solid var(--onr-hairline);
+  }
+  @media (min-width: 1024px) {
+    .section {
+      padding-block: 6rem;
+    }
+  }
+
+  /* Label / value list separated by hairlines. */
+  .rows {
+    border-top: 1px solid var(--onr-hairline);
+  }
+  .rows > * {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.25rem 1.5rem;
+    padding-block: 0.8rem;
+    border-bottom: 1px solid var(--onr-hairline);
+  }
+  .rows dt {
+    color: var(--onr-secondary-text);
+  }
+  .rows dd {
+    font-weight: 600;
+    text-align: right;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.875rem;
+    padding: 0.625rem 1.25rem;
+    border: 1px solid var(--onr-deep-blue);
+    border-radius: 2px;
+    font-size: 0.9688rem;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color 0.15s ease, color 0.15s ease;
+  }
+  .btn-solid {
+    background: var(--onr-deep-blue);
+    color: var(--onr-white);
+  }
+  .btn-solid:hover {
+    background: #173a55;
+  }
+  .btn-line {
+    background: transparent;
+    color: var(--onr-deep-blue);
+  }
+  .btn-line:hover {
+    background: var(--onr-light-blue);
+  }
+
+  .link {
+    color: var(--onr-deep-blue);
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+  }
+  .link:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  .field-label {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--onr-dark-text);
+  }
+  .field {
+    display: block;
+    width: 100%;
+    margin-top: 0.35rem;
+    padding: 0.65rem 0.8rem;
+    border: 1px solid #b7c4ce;
+    border-radius: 2px;
+    background: #fff;
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--onr-dark-text);
+  }
+  .field:focus {
+    outline: 2px solid var(--onr-deep-blue);
+    outline-offset: -1px;
+  }
 }
 
-.hairline-t {
-  border-top: 1px solid var(--onr-hairline);
-}
-.hairline-b {
-  border-bottom: 1px solid var(--onr-hairline);
-}
-
-.display-xl {
-  font-size: clamp(2.5rem, 5.2vw, 4.5rem);
-  line-height: 1.02;
-  letter-spacing: -0.022em;
-}
-.display-lg {
-  font-size: clamp(2rem, 3.6vw, 3rem);
-  line-height: 1.06;
-  letter-spacing: -0.018em;
-}
-.display-md {
-  font-size: clamp(1.75rem, 3vw, 2.5rem);
-  line-height: 1.12;
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--onr-deep-blue);
+  outline-offset: 3px;
 }
 
-.btn {
-  border-radius: 0.5rem;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.6rem;
-  padding: 0.95rem 1.6rem;
-  font-size: 0.8125rem;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  border: 1px solid var(--onr-deep-blue);
-  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
-  cursor: pointer;
-  white-space: nowrap;
-}
-.btn-solid {
-  background: var(--onr-deep-blue);
-  color: var(--onr-white);
-}
-.btn-solid:hover {
-  background: #1c4562;
-  border-color: #1c4562;
-}
-.btn:focus-visible, a:focus-visible, button:focus-visible { outline: 2px solid var(--onr-primary-blue); outline-offset: 3px; }
-.btn-green {
-  background: var(--onr-nature-green);
-  color: #fff;
-  border-color: var(--onr-nature-green);
-}
-.btn-green:hover { filter: brightness(0.92); }
-.btn-line {
-  background: transparent;
-  color: var(--onr-deep-blue);
-}
-.btn-line:hover {
-  background: var(--onr-deep-blue);
-  color: var(--onr-white);
-}
-
-/* ---------- motion ---------- */
-.reveal {
-  transition: opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
-}
-.reveal[data-state="hidden"] {
-  opacity: 0;
-  transform: translateY(18px);
-}
-.reveal[data-state="shown"] {
-  opacity: 1;
-  transform: none;
-}
-
-/* Architectural "curtain" reveal for plates */
-.curtain {
-  transition: clip-path 1.4s cubic-bezier(0.65, 0, 0.2, 1);
-}
-.curtain[data-state="hidden"] {
-  clip-path: inset(0 0 0 100%);
-}
-.curtain[data-state="shown"] {
-  clip-path: inset(0 0 0 0);
-}
-
-/* Handwritten signature */
+/* Founder signature */
 .signature-ink {
   font-family: var(--font-signature), "Segoe Script", cursive;
   clip-path: inset(-20% 100% -20% 0);
-  transition: clip-path 2.6s cubic-bezier(0.45, 0.05, 0.25, 1) 0.2s;
+  transition: clip-path 2.2s cubic-bezier(0.45, 0.05, 0.25, 1);
 }
 .signature-ink[data-state="shown"] {
   clip-path: inset(-20% 0 -20% 0);
-}
-.signature-rule {
-  stroke-dasharray: 600;
-  stroke-dashoffset: 600;
-  transition: stroke-dashoffset 1.8s ease 2.2s;
-}
-.signature-rule[data-state="shown"] {
-  stroke-dashoffset: 0;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -172,25 +215,14 @@ h4,
     transition-duration: 0.01ms !important;
     transition-delay: 0s !important;
   }
-  .reveal[data-state="hidden"],
-  .curtain[data-state="hidden"],
   .signature-ink {
-    opacity: 1;
-    transform: none;
     clip-path: none;
-  }
-  .signature-rule {
-    stroke-dashoffset: 0;
   }
 }
 
 dialog::backdrop {
-  background: rgba(30, 35, 29, 0.55);
-  backdrop-filter: blur(2px);
+  background: rgba(15, 30, 42, 0.55);
 }
-
-/* Soft, rounded surfaces (original site feel) */
-.soft-card { border-radius: 1rem; overflow: hidden; }
 
 /* ---------------------------------------------------------------------------
  * CMS panel — Apple-style surface (scoped to .cms so the public site is untouched)
@@ -204,7 +236,8 @@ dialog::backdrop {
   --cms-accent: #24547a;
   background: var(--cms-bg);
   color: var(--cms-text);
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", var(--font-body), system-ui, sans-serif;
+  font-size: 1rem;
   letter-spacing: -0.011em;
   -webkit-tap-highlight-color: transparent;
 }

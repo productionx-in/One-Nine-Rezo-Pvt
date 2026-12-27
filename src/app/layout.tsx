@@ -1,19 +1,21 @@
 import { Analytics } from "@vercel/analytics/next";
 import { InquiryProvider } from "@/components/public/InquiryProvider";
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans, Inter, Mrs_Saint_Delafield } from "next/font/google";
+import { Schibsted_Grotesk, Source_Sans_3, Mrs_Saint_Delafield } from "next/font/google";
 import { getGlobalSettings } from "@/lib/data/cms-queries";
 import "./globals.css";
 
-const inter = Inter({
+// Pages read content from the CMS, so none of them may be frozen at build time.
+export const dynamic = "force-dynamic";
+
+const body = Source_Sans_3({
   subsets: ["latin"],
-  variable: "--font-inter",
+  variable: "--font-body",
   display: "swap",
 });
 
-const display = Plus_Jakarta_Sans({
+const display = Schibsted_Grotesk({
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
   variable: "--font-display",
   display: "swap",
 });
@@ -91,7 +93,7 @@ export default async function RootLayout({
   };
 
   return (
-    <html lang="en" className={`${inter.variable} ${display.variable} ${signature.variable}`} style={cssVars}>
+    <html lang="en" className={`${body.variable} ${display.variable} ${signature.variable}`} style={cssVars}>
       <body className="min-h-screen bg-[var(--onr-white)] text-[var(--onr-dark-text)] antialiased">
         <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-sm focus:shadow-lg">Skip to content</a>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(orgLd) }} />

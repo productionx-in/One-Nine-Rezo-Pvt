@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { recordAuditLog, requirePermission } from "@/lib/auth/permissions";
 import { createServerSupabase } from "@/lib/supabase/server";
+import { DEFAULT_PROJECTS } from "@/lib/default-data";
+import { upgradeProject } from "@/lib/content/upgrade";
 
 export async function GET() {
   const auth = await requirePermission("projects.edit");
@@ -13,7 +15,7 @@ export async function GET() {
     .select("*")
     .order("created_at", { ascending: false });
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
-  return NextResponse.json({ projects: data });
+  return NextResponse.json({ projects: (data || []).map((p) => upgradeProject(p, DEFAULT_PROJECTS)) });
 }
 
 export async function POST(request: NextRequest) {

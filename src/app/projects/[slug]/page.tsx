@@ -2,8 +2,8 @@ import React from "react";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { CheckCircle2, ExternalLink, MapPin, Phone } from "lucide-react";
 import { getGlobalSettings, getProjectBySlug, getSeoMetadata } from "@/lib/data/cms-queries";
+import { RELATIONSHIP_META } from "@/lib/default-data";
 import { Navbar } from "@/components/public/Navbar";
 import { Footer } from "@/components/public/Footer";
 import { RelationshipBadge } from "@/components/public/RelationshipBadge";
@@ -11,6 +11,7 @@ import { BlockRenderer } from "@/components/public/BlockRenderer";
 import { EnquiryForm } from "@/components/public/EnquiryForm";
 import { InquiryButton, type InquiryType } from "@/components/public/InquiryProvider";
 import { ContactDock } from "@/components/public/ContactDock";
+import { Media } from "@/components/public/Media";
 
 export const dynamic = "force-dynamic";
 
@@ -45,189 +46,160 @@ export default async function ProjectLandingPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const [settings, project] = await Promise.all([
-    getGlobalSettings(),
-    getProjectBySlug(slug, true),
-  ]);
+  const [settings, project] = await Promise.all([getGlobalSettings(), getProjectBySlug(slug, true)]);
 
   if (!project) {
     notFound();
   }
 
-  const inquiryType: InquiryType =
-    project.slug === "bollinenis-mycasa" ? "mycasa" : project.slug === "nandana" ? "nandana" : "available";
+  const inquiryType: InquiryType = project.slug === "bollinenis-mycasa" ? "mycasa" : "available";
   const phone = project.contact_details?.phone || settings.contact_details.phone;
-  const hasSpecsSection = (project.sections || []).some((b) => b.type === "specifications");
-  const hasStatsSection = (project.sections || []).some((b) => b.type === "statistics");
+  const has = (type: string) => (project.sections || []).some((b) => b.type === type);
+  const details = (project.developer_details || {}) as Record<string, unknown>;
+  const figures = [details.availability || project.status_label, details.price_line].filter(Boolean).map(String);
+  const heroImage = project.hero_config?.image || "";
+  const gallery = (project.gallery || []).filter((g) => g.url && g.url !== heroImage);
+  const specs = has("specifications") ? [] : project.specifications || [];
+  const highlights = has("statistics") ? [] : (project.highlights || []).filter(Boolean);
+  const nearby = (project.location_advantages || []).filter((n) => n && !highlights.includes(n));
+  const amenities = (project.amenities || []).filter(Boolean);
+  const plans = (project.floor_plans || []).filter((f) => f.url);
+  // The badge above the disclosure already states the role, so don't say it twice.
+  const badge = project.relationship_type ? RELATIONSHIP_META[project.relationship_type].badge : "";
+  let disclosure = project.relationship_disclosure || "";
+  if (badge && disclosure.startsWith(badge)) disclosure = disclosure.slice(badge.length).replace(/^[\s.:]+/, "");
+  const promoter = project.developer_name && disclosure.includes(project.developer_name) ? undefined : project.developer_name;
 
   return (
     <div className="flex min-h-screen flex-col">
       <Navbar settings={settings} />
 
       <main id="main" className="flex-1">
-        {/* Project Header / Hero */}
-        <section className="bg-gradient-to-b from-[var(--onr-light-blue)] to-white">
-          <div className="mx-auto max-w-[84rem] px-5 pb-12 pt-14 sm:px-8 sm:pt-20 lg:px-12">
-            <nav aria-label="Breadcrumb" className="text-[11px] uppercase tracking-[0.18em] text-[var(--onr-secondary-text)]">
-              <Link href="/projects" className="hover:text-[var(--onr-deep-blue)]">Developments</Link>
-              <span className="mx-3">/</span>
-              <span className="text-[var(--onr-deep-blue)]">{project.name}</span>
-            </nav>
-            <div className="mt-8 grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
-              <div className="lg:col-span-7">
-                <p className="eyebrow">{project.category} · {project.status_label}</p>
-                <h1 className="display-lg mt-5">{project.name}</h1>
-                {project.location && (
-                  <p className="mt-4 flex items-center gap-2 text-sm text-[var(--onr-secondary-text)]">
-                    <MapPin className="h-4 w-4 text-[var(--onr-nature-green)]" strokeWidth={1.4} />
-                    {project.location}
-                  </p>
-                )}
-                <p className="mt-6 max-w-2xl text-[17px] leading-relaxed text-[var(--onr-dark-text)]/85">
-                  {project.full_description || project.short_description}
-                </p>
-                <div className="mt-8 flex flex-wrap gap-3">
-                  <InquiryButton type={inquiryType} className="btn btn-solid">Request a Private Viewing</InquiryButton>
-                  <a href={`tel:${phone.replace(/[^+\d]/g, "")}`} className="btn btn-line">
-                    <Phone className="mr-2 inline h-4 w-4" strokeWidth={1.6} />
-                    {phone}
-                  </a>
-                </div>
-              </div>
-              <div className="lg:col-span-5">
-                <div className="border-l border-[var(--onr-primary-blue)] pl-5">
-                  <RelationshipBadge relationshipType={project.relationship_type} developerName={project.developer_name} />
-                  {project.relationship_disclosure && (
-                    <p className="mt-3 text-sm leading-relaxed text-[var(--onr-secondary-text)]">{project.relationship_disclosure}</p>
-                  )}
-                </div>
-                {project.is_microsite_enabled && (
-                  <Link
-                    href={`/microsite/${project.slug}.oneninerezo.com`}
-                    className="mt-5 inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.16em] text-[var(--onr-deep-blue)] hover:underline"
-                  >
-                    Standalone project microsite
-                    <ExternalLink className="h-3.5 w-3.5" strokeWidth={1.4} />
-                  </Link>
-                )}
+        <section className="wrap py-8 lg:py-12">
+          <nav aria-label="Breadcrumb" className="text-[0.9375rem] text-[var(--onr-secondary-text)]">
+            <Link href="/projects" className="hover:underline">Developments</Link> / {project.name}
+          </nav>
+          <div className="mt-5 grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-14">
+            <div className="lg:col-span-7">
+              <h1 className="h1">{project.name}</h1>
+              {project.location && <p className="mt-2 text-[var(--onr-secondary-text)]">{project.location}</p>}
+              {figures.length > 0 && <p className="font-heading mt-4 text-xl font-semibold text-[var(--onr-deep-blue)]">{figures.join(" · ")}</p>}
+              <p className="lead mt-4">{project.full_description || project.short_description}</p>
+              <div className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-4">
+                <InquiryButton type={inquiryType} className="btn btn-solid">Request a Private Viewing</InquiryButton>
+                <a href={`tel:${phone.replace(/[^+\d]/g, "")}`} className="link">{phone}</a>
               </div>
             </div>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={project.hero_config?.image || "/images/hero-landscape.svg"}
-              alt={project.name}
-              className="mt-12 aspect-[16/9] w-full rounded-3xl border border-[var(--onr-hairline)] object-cover shadow-lg lg:aspect-[21/9]"
-            />
+            <div className="border-t border-[var(--onr-hairline)] pt-5 lg:col-span-5">
+              <RelationshipBadge relationshipType={project.relationship_type} developerName={promoter} />
+              {disclosure && (
+                <p className="mt-2 text-[0.9375rem] text-[var(--onr-secondary-text)]">{disclosure}</p>
+              )}
+              {project.is_microsite_enabled && (
+                <Link href={`/microsite/${project.slug}.oneninerezo.com`} className="link mt-3 inline-block text-[0.9375rem]">
+                  Project microsite
+                </Link>
+              )}
+            </div>
           </div>
+          {(heroImage || project.hero_config?.video_url) && (
+            <div className="mt-10">
+              <Media image={heroImage} video={project.hero_config?.video_url} alt={project.name} priority className="aspect-[4/3] md:aspect-[21/9]" />
+            </div>
+          )}
         </section>
 
-        {((!hasStatsSection && project.highlights?.length > 0) || (!hasSpecsSection && project.specifications?.length > 0) || project.location_advantages?.length > 0) && (
-          <section className="py-16">
-            <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 sm:px-6 lg:grid-cols-3 lg:px-8">
-              {!hasStatsSection && project.highlights?.length > 0 && (
-                <div className="rounded-3xl bg-[var(--onr-light-blue)] p-7">
-                  <h2 className="font-heading text-xl font-bold">Highlights</h2>
-                  <ul className="mt-4 space-y-3 text-[15px]">
-                    {project.highlights.map((h) => (
-                      <li key={h} className="flex gap-3"><CheckCircle2 className="mt-0.5 h-[18px] w-[18px] shrink-0 text-[var(--onr-deep-blue)]" strokeWidth={1.8} />{h}</li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-              {!hasSpecsSection && project.specifications?.length > 0 && (
-                <div className="rounded-3xl border border-[var(--onr-hairline)] bg-white p-7">
-                  <h2 className="font-heading text-xl font-bold">At a glance</h2>
-                  <dl className="mt-4 divide-y divide-[var(--onr-hairline)] text-[15px]">
-                    {project.specifications.map((sp) => (
-                      <div key={sp.label} className="flex justify-between gap-4 py-3"><dt className="text-[var(--onr-secondary-text)]">{sp.label}</dt><dd className="text-right font-medium">{sp.value}</dd></div>
+        {(specs.length > 0 || highlights.length > 0 || nearby.length > 0) && (
+          <section className="section">
+            <div className="wrap grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-14">
+              {specs.length > 0 && (
+                <div>
+                  <h2 className="h3 mb-3">At a glance</h2>
+                  <dl className="rows">
+                    {specs.map((sp) => (
+                      <div key={sp.label}>
+                        <dt>{sp.label}</dt>
+                        <dd>{sp.value}</dd>
+                      </div>
                     ))}
                   </dl>
                 </div>
               )}
-              {project.location_advantages?.length > 0 && (
-                <div className="rounded-3xl bg-[var(--onr-light-green)] p-7">
-                  <h2 className="font-heading text-xl font-bold">Location</h2>
-                  <ul className="mt-4 space-y-3 text-[15px]">
-                    {project.location_advantages.map((l) => (
-                      <li key={l} className="flex gap-3"><MapPin className="mt-0.5 h-[18px] w-[18px] shrink-0 text-[var(--onr-nature-green)]" strokeWidth={1.6} />{l}</li>
-                    ))}
-                  </ul>
-                </div>
-              )}
+              {highlights.length > 0 && <List title="Highlights" items={highlights} />}
+              {nearby.length > 0 && <List title="Nearby" items={nearby} />}
             </div>
           </section>
         )}
 
-        {project.amenities?.length > 1 && (
-          <section className="pb-4">
-            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-              <h2 className="font-heading text-2xl font-bold text-[var(--onr-dark-text)]">Amenities</h2>
-              <ul className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                {project.amenities.map((a) => (
-                  <li key={a} className="flex gap-3 rounded-2xl border border-[var(--onr-hairline)] bg-white p-4 text-[15px]">
-                    <CheckCircle2 className="mt-0.5 h-[18px] w-[18px] shrink-0 text-[var(--onr-nature-green)]" strokeWidth={1.8} />
-                    {a}
-                  </li>
+        {amenities.length > 1 && (
+          <section className="section">
+            <div className="wrap">
+              <h2 className="h2 mb-6">Amenities</h2>
+              <ul className="border-t border-[var(--onr-hairline)] sm:columns-2 sm:gap-8 lg:columns-3">
+                {amenities.map((a) => (
+                  <li key={a} className="break-inside-avoid border-b border-[var(--onr-hairline)] py-3">{a}</li>
                 ))}
               </ul>
             </div>
           </section>
         )}
 
-        {(project.gallery?.length > 1 || project.floor_plans?.length > 0) && (
-          <section className="py-16">
-            <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-              {project.gallery?.length > 1 && (
-                <>
-                  <h2 className="font-heading text-2xl font-bold text-[var(--onr-dark-text)]">Gallery</h2>
-                  <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                    {project.gallery.slice(1).map((g) => (
-                      // eslint-disable-next-line @next/next/no-img-element
-                      <img key={g.url} src={g.url} alt={g.alt} loading="lazy" className="aspect-[4/3] w-full rounded-2xl border border-[var(--onr-hairline)] object-cover" />
-                    ))}
-                  </div>
-                </>
-              )}
-              {project.floor_plans?.length > 0 && (
-                <>
-                  <h2 className="font-heading mt-14 text-2xl font-bold text-[var(--onr-dark-text)]">Floor plans</h2>
-                  <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2">
-                    {project.floor_plans.map((f) => (
-                      <figure key={f.url} className="overflow-hidden rounded-2xl border border-[var(--onr-hairline)] bg-white">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={f.url} alt={f.title} loading="lazy" className="w-full" />
-                        <figcaption className="border-t border-[var(--onr-hairline)] px-4 py-3 text-sm text-[var(--onr-secondary-text)]">{f.title}</figcaption>
-                      </figure>
-                    ))}
-                  </div>
-                </>
-              )}
+        {gallery.length > 0 && (
+          <section className="section">
+            <div className="wrap">
+              <h2 className="h2 mb-6">Photographs</h2>
+              <div className={`grid grid-cols-1 gap-3 ${gallery.length > 1 ? "sm:grid-cols-2" : ""}`}>
+                {gallery.map((g, i) => (
+                  <Media
+                    key={g.url}
+                    image={g.url}
+                    alt={g.alt}
+                    className={i === 0 && gallery.length % 2 === 1 ? "aspect-[4/3] sm:col-span-2 sm:aspect-[21/9]" : "aspect-[4/3]"}
+                  />
+                ))}
+              </div>
             </div>
           </section>
         )}
 
-        {/* Configurable Page Builder Sections */}
-        {project.sections && project.sections.length > 0 ? (
+        {plans.length > 0 && (
+          <section className="section">
+            <div className="wrap">
+              <h2 className="h2 mb-6">Floor plans</h2>
+              <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+                {plans.map((f) => (
+                  <figure key={f.url}>
+                    <a href={f.url} target="_blank" rel="noopener noreferrer" className="block border border-[var(--onr-hairline)]">
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img src={f.url} alt={f.title} loading="lazy" className="w-full" />
+                    </a>
+                    <figcaption className="caption">{f.title}</figcaption>
+                  </figure>
+                ))}
+              </div>
+            </div>
+          </section>
+        )}
+
+        {has("enquiry_form") || (project.sections || []).length > 0 ? (
           <BlockRenderer
             blocks={project.sections}
             projectId={project.id}
             projectName={project.name}
             sourcePage={`/projects/${project.slug}`}
           />
-        ) : (
-          <section className="py-16">
-            <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-              <div className="rounded-xl border border-slate-200 bg-[var(--onr-soft-bg)] p-8">
-                <h2 className="font-heading mb-4 text-2xl font-semibold text-[var(--onr-dark-text)]">
-                  Enquire About {project.name}
-                </h2>
-                <EnquiryForm
-                  category="project"
-                  projectId={project.id}
-                  projectName={project.name}
-                  sourcePage={`/projects/${project.slug}`}
-                />
-              </div>
+        ) : null}
+
+        {!has("enquiry_form") && (
+          <section className="section">
+            <div className="wrap max-w-3xl">
+              <h2 className="h2 mb-6">Enquire about {project.name}</h2>
+              <EnquiryForm
+                category="project"
+                projectId={/^[0-9a-f-]{36}$/i.test(project.id) ? project.id : undefined}
+                projectName={project.name}
+                sourcePage={`/projects/${project.slug}`}
+              />
             </div>
           </section>
         )}
@@ -235,6 +207,19 @@ export default async function ProjectLandingPage({
 
       <ContactDock phone={settings.contact_details.phone} whatsapp={settings.contact_details.whatsapp} inquiryType={inquiryType} />
       <Footer settings={settings} />
+    </div>
+  );
+}
+
+function List({ title, items }: { title: string; items: string[] }) {
+  return (
+    <div>
+      <h2 className="h3 mb-3">{title}</h2>
+      <ul className="border-t border-[var(--onr-hairline)]">
+        {items.map((i) => (
+          <li key={i} className="border-b border-[var(--onr-hairline)] py-3">{i}</li>
+        ))}
+      </ul>
     </div>
   );
 }

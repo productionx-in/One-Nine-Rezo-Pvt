@@ -1,9 +1,9 @@
 import React from "react";
 import Link from "next/link";
-import { CheckCircle2, FileText } from "lucide-react";
+import { FileText } from "lucide-react";
 import type { PageBlock, Project } from "@/types/cms";
 import { EnquiryForm } from "./EnquiryForm";
-import { PortfolioGrid } from "./PortfolioGrid";
+import { ProjectRows } from "./ProjectRows";
 
 interface BlockRendererProps {
   blocks: PageBlock[];
@@ -23,18 +23,18 @@ export function BlockRenderer({
   accentColor = "#24547A",
 }: BlockRendererProps) {
   return (
-    <div className="divide-y divide-slate-100">
+    <div>
       {blocks
         .filter((b) => !b.isHidden)
         .map((block) => {
           switch (block.type) {
             case "hero":
               return (
-                <section key={block.id} className="relative overflow-hidden bg-[var(--onr-soft-bg)] py-20">
-                  <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+                <section key={block.id} className="section">
+                  <div className="wrap grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
                     <div className="lg:col-span-6">
                       {block.title && (
-                        <h2 className="font-heading text-3xl font-semibold text-[var(--onr-dark-text)] sm:text-4xl">
+                        <h2 className="h2">
                           {block.title}
                         </h2>
                       )}
@@ -46,8 +46,8 @@ export function BlockRenderer({
                       {block.ctaLabel && block.ctaHref && (
                         <Link
                           href={block.ctaHref}
-                          style={{ backgroundColor: accentColor }}
-                          className="mt-6 inline-block rounded-xl px-6 py-3 text-sm font-medium text-white"
+                          style={{ backgroundColor: accentColor, borderColor: accentColor }}
+                          className="btn mt-6 !text-white"
                         >
                           {block.ctaLabel}
                         </Link>
@@ -59,7 +59,7 @@ export function BlockRenderer({
                         <img
                           src={block.image}
                           alt={block.title || "Architectural view"}
-                          className="w-full rounded-xl border border-slate-200 object-cover"
+                          className="w-full object-cover"
                         />
                       </div>
                     )}
@@ -69,11 +69,11 @@ export function BlockRenderer({
 
             case "text_image":
               return (
-                <section key={block.id} className="py-16">
-                  <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+                <section key={block.id} className="section">
+                  <div className="wrap grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
                     <div className={block.image ? "lg:col-span-6" : "lg:col-span-12"}>
                       {block.title && (
-                        <h2 className="font-heading text-2xl font-semibold text-[var(--onr-dark-text)] sm:text-3xl">
+                        <h2 className="h2">
                           {block.title}
                         </h2>
                       )}
@@ -90,7 +90,7 @@ export function BlockRenderer({
                           src={block.image}
                           alt={block.title || "Section illustration"}
                           loading="lazy"
-                          className="w-full rounded-xl border border-slate-200 object-cover"
+                          className="w-full object-cover"
                         />
                       </div>
                     )}
@@ -100,15 +100,15 @@ export function BlockRenderer({
 
             case "full_width_image":
               return (
-                <section key={block.id} className="py-12">
-                  <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <section key={block.id} className="section">
+                  <div className="wrap">
                     {block.image && (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img
                         src={block.image}
                         alt={block.title || "Architectural landscape"}
                         loading="lazy"
-                        className="max-h-[540px] w-full rounded-xl border border-slate-200 object-cover"
+                        className="max-h-[540px] w-full object-cover"
                       />
                     )}
                     {block.title && (
@@ -120,16 +120,16 @@ export function BlockRenderer({
 
             case "image_gallery":
               return (
-                <section key={block.id} className="py-16">
-                  <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <section key={block.id} className="section">
+                  <div className="wrap">
                     {block.title && (
-                      <h2 className="font-heading mb-8 text-2xl font-semibold text-[var(--onr-dark-text)]">
+                      <h2 className="h2 mb-8">
                         {block.title}
                       </h2>
                     )}
                     <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
                       {(block.images || []).map((img, idx) => (
-                        <figure key={idx} className="overflow-hidden rounded-xl border border-slate-200 bg-white">
+                        <figure key={idx} className="overflow-hidden bg-white">
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
                             src={img.url}
@@ -151,15 +151,15 @@ export function BlockRenderer({
 
             case "video":
               return (
-                <section key={block.id} className="py-16">
-                  <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+                <section key={block.id} className="section">
+                  <div className="wrap">
                     {block.title && (
-                      <h2 className="font-heading mb-6 text-2xl font-semibold text-[var(--onr-dark-text)]">
+                      <h2 className="h2 mb-6">
                         {block.title}
                       </h2>
                     )}
                     {block.videoUrl && (
-                      <div className="aspect-video overflow-hidden rounded-xl border border-slate-200 bg-slate-100">
+                      <div className="aspect-video overflow-hidden bg-slate-100">
                         {block.videoUrl.includes("youtube.com") || block.videoUrl.includes("vimeo.com") ? (
                           <iframe
                             src={block.videoUrl}
@@ -178,14 +178,14 @@ export function BlockRenderer({
 
             case "project_grid":
               return (
-                <section key={block.id} className="py-16">
-                  <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <section key={block.id} className="section">
+                  <div className="wrap">
                     {block.title && (
-                      <h2 className="font-heading mb-6 text-2xl font-semibold text-[var(--onr-dark-text)]">
+                      <h2 className="h2 mb-6">
                         {block.title}
                       </h2>
                     )}
-                    <PortfolioGrid projects={projects} />
+                    <ProjectRows projects={projects} />
                   </div>
                 </section>
               );
@@ -193,73 +193,58 @@ export function BlockRenderer({
             case "features":
             case "amenities":
               return (
-                <section key={block.id} className="py-16">
-                  <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <section key={block.id} className="section">
+                  <div className="wrap">
                     {block.title && (
-                      <h2 className="font-heading mb-6 text-2xl font-semibold text-[var(--onr-dark-text)]">
+                      <h2 className="h2 mb-6">
                         {block.title}
                       </h2>
                     )}
-                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                    <ul className="max-w-3xl border-t border-[var(--onr-hairline)]">
                       {(block.items || []).map((item, idx) => (
-                        <div
-                          key={idx}
-                          className="flex items-start gap-3 rounded-xl border border-slate-200 bg-[var(--onr-soft-bg)] p-4"
-                        >
-                          <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[var(--onr-nature-green)]" />
-                          <span className="text-sm text-[var(--onr-dark-text)]">{item}</span>
-                        </div>
+                        <li key={idx} className="border-b border-[var(--onr-hairline)] py-4">
+                          {item}
+                        </li>
                       ))}
-                    </div>
+                    </ul>
                   </div>
                 </section>
               );
 
             case "specifications":
               return (
-                <section key={block.id} className="py-16">
-                  <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+                <section key={block.id} className="section">
+                  <div className="wrap">
                     {block.title && (
-                      <h2 className="font-heading mb-6 text-2xl font-semibold text-[var(--onr-dark-text)]">
+                      <h2 className="h2 mb-6">
                         {block.title}
                       </h2>
                     )}
-                    <div className="divide-y divide-slate-200 rounded-xl border border-slate-200 bg-white">
+                    <dl className="rows max-w-3xl">
                       {(block.specs || []).map((spec, idx) => (
-                        <div key={idx} className="grid grid-cols-1 gap-2 px-5 py-4 sm:grid-cols-3">
-                          <dt className="text-xs font-semibold uppercase tracking-wider text-[var(--onr-secondary-text)]">
-                            {spec.label}
-                          </dt>
-                          <dd className="text-sm text-[var(--onr-dark-text)] sm:col-span-2">
-                            {spec.value}
-                          </dd>
+                        <div key={idx}>
+                          <dt>{spec.label}</dt>
+                          <dd>{spec.value}</dd>
                         </div>
                       ))}
-                    </div>
+                    </dl>
                   </div>
                 </section>
               );
 
             case "location_map":
               return (
-                <section key={block.id} className="py-16">
-                  <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <section key={block.id} className="section">
+                  <div className="wrap">
                     {block.title && (
-                      <h2 className="font-heading mb-6 text-2xl font-semibold text-[var(--onr-dark-text)]">
+                      <h2 className="h2 mb-6">
                         {block.title}
                       </h2>
                     )}
                     {block.mapEmbedUrl ? (
-                      <iframe
-                        src={block.mapEmbedUrl}
-                        title={block.title || "Location Map"}
-                        className="h-96 w-full rounded-xl border border-slate-200"
-                        loading="lazy"
-                      />
+                      <iframe src={block.mapEmbedUrl} title={block.title || "Location map"} className="h-96 w-full" loading="lazy" />
                     ) : (
-                      <div className="rounded-xl border border-slate-200 bg-[var(--onr-soft-bg)] p-8 text-sm text-[var(--onr-secondary-text)]">
-                        {block.body || "Location map embed URL can be configured in the CMS Page Builder."}
-                      </div>
+                      block.body && <p className="max-w-3xl">{block.body}</p>
                     )}
                   </div>
                 </section>
@@ -267,35 +252,31 @@ export function BlockRenderer({
 
             case "statistics":
               return (
-                <section key={block.id} className="bg-[var(--onr-soft-bg)] py-16">
-                  <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <section key={block.id} className="section">
+                  <div className="wrap">
                     {block.title && (
-                      <h2 className="font-heading mb-8 text-2xl font-semibold text-[var(--onr-dark-text)]">
+                      <h2 className="h2 mb-8">
                         {block.title}
                       </h2>
                     )}
-                    <div className="grid grid-cols-2 gap-6 lg:grid-cols-4">
+                    <dl className="rows max-w-3xl">
                       {(block.stats || []).map((st, idx) => (
-                        <div key={idx} className="rounded-xl border border-slate-200 bg-white p-6">
-                          <div className="font-heading text-3xl font-semibold text-[var(--onr-deep-blue)]">
-                            {st.value}
-                          </div>
-                          <div className="mt-1 text-xs uppercase tracking-wider text-[var(--onr-secondary-text)]">
-                            {st.label}
-                          </div>
+                        <div key={idx}>
+                          <dt>{st.label}</dt>
+                          <dd>{st.value}</dd>
                         </div>
                       ))}
-                    </div>
+                    </dl>
                   </div>
                 </section>
               );
 
             case "testimonials":
               return (
-                <section key={block.id} className="py-16">
-                  <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <section key={block.id} className="section">
+                  <div className="wrap">
                     {block.title && (
-                      <h2 className="font-heading mb-8 text-2xl font-semibold text-[var(--onr-dark-text)]">
+                      <h2 className="h2 mb-8">
                         {block.title}
                       </h2>
                     )}
@@ -303,9 +284,9 @@ export function BlockRenderer({
                       {(block.testimonials || []).map((t, idx) => (
                         <blockquote
                           key={idx}
-                          className="rounded-xl border border-slate-200 bg-[var(--onr-soft-bg)] p-6"
+                          className="bg-[var(--onr-soft-bg)] p-6"
                         >
-                          <p className="text-sm italic leading-relaxed text-[var(--onr-dark-text)]">
+                          <p className="leading-relaxed text-[var(--onr-dark-text)]">
                             &ldquo;{t.quote}&rdquo;
                           </p>
                           <footer className="mt-4 text-xs font-medium text-[var(--onr-deep-blue)]">
@@ -320,10 +301,10 @@ export function BlockRenderer({
 
             case "downloads":
               return (
-                <section key={block.id} className="py-16">
-                  <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
+                <section key={block.id} className="section">
+                  <div className="wrap">
                     {block.title && (
-                      <h2 className="font-heading mb-6 text-2xl font-semibold text-[var(--onr-dark-text)]">
+                      <h2 className="h2 mb-6">
                         {block.title}
                       </h2>
                     )}
@@ -334,7 +315,7 @@ export function BlockRenderer({
                           href={doc.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex items-center justify-between rounded-xl border border-slate-200 bg-white p-4 transition-colors hover:border-[var(--onr-primary-blue)]"
+                          className="flex items-center justify-between bg-white p-4 transition-colors hover:border-[var(--onr-primary-blue)]"
                         >
                           <div className="flex items-center gap-3">
                             <FileText className="h-5 w-5 text-[var(--onr-deep-blue)]" />
@@ -354,10 +335,10 @@ export function BlockRenderer({
 
             case "cta":
               return (
-                <section key={block.id} className="bg-[var(--onr-light-blue)] py-16">
-                  <div className="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8">
+                <section key={block.id} className="section bg-[var(--onr-soft-bg)]">
+                  <div className="wrap">
                     {block.title && (
-                      <h2 className="font-heading text-3xl font-semibold text-[var(--onr-dark-text)]">
+                      <h2 className="h2">
                         {block.title}
                       </h2>
                     )}
@@ -369,8 +350,8 @@ export function BlockRenderer({
                     {block.ctaLabel && block.ctaHref && (
                       <Link
                         href={block.ctaHref}
-                        style={{ backgroundColor: accentColor }}
-                        className="mt-6 inline-block rounded-xl px-6 py-3 text-sm font-medium text-white"
+                        style={{ backgroundColor: accentColor, borderColor: accentColor }}
+                        className="btn mt-6 !text-white"
                       >
                         {block.ctaLabel}
                       </Link>
@@ -381,11 +362,11 @@ export function BlockRenderer({
 
             case "enquiry_form":
               return (
-                <section key={block.id} id="enquire" className="bg-[var(--onr-soft-bg)] py-16">
-                  <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-                    <div className="rounded-xl border border-slate-200 bg-white p-8">
+                <section key={block.id} id="enquire" className="section scroll-mt-20">
+                  <div className="wrap">
+                    <div className="max-w-3xl">
                       {block.title && (
-                        <h2 className="font-heading text-2xl font-semibold text-[var(--onr-dark-text)]">
+                        <h2 className="h2">
                           {block.title}
                         </h2>
                       )}
@@ -408,21 +389,21 @@ export function BlockRenderer({
 
             case "founder_message":
               return (
-                <section key={block.id} className="py-16">
-                  <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+                <section key={block.id} className="section">
+                  <div className="wrap grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
                     {block.image && (
                       <div className="lg:col-span-4">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img
                           src={block.image}
                           alt={block.subtitle || "Founder"}
-                          className="w-full rounded-xl border border-slate-200 object-cover"
+                          className="w-full object-cover"
                         />
                       </div>
                     )}
                     <div className={block.image ? "lg:col-span-8" : "lg:col-span-12"}>
                       {block.title && (
-                        <h2 className="font-heading text-2xl font-semibold text-[var(--onr-dark-text)]">
+                        <h2 className="h2">
                           {block.title}
                         </h2>
                       )}
@@ -444,10 +425,10 @@ export function BlockRenderer({
             case "custom_content":
             default:
               return (
-                <section key={block.id} className="py-14">
-                  <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+                <section key={block.id} className="section">
+                  <div className="wrap">
                     {block.title && (
-                      <h2 className="font-heading text-2xl font-semibold text-[var(--onr-dark-text)]">
+                      <h2 className="h2">
                         {block.title}
                       </h2>
                     )}

@@ -1,6 +1,15 @@
 import { NextRequest, NextResponse } from "next/server";
 import { recordAuditLog, requirePermission } from "@/lib/auth/permissions";
 import { createServerSupabase } from "@/lib/supabase/server";
+import { getGlobalSettings } from "@/lib/data/cms-queries";
+
+export async function GET() {
+  const auth = await requirePermission("settings.manage");
+  if (!auth.authorized) {
+    return NextResponse.json({ error: auth.error }, { status: auth.status || 401 });
+  }
+  return NextResponse.json({ settings: await getGlobalSettings() });
+}
 
 export async function PUT(request: NextRequest) {
   const auth = await requirePermission("settings.manage");

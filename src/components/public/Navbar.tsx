@@ -1,54 +1,38 @@
 "use client";
 
-import { InquiryButton } from "@/components/public/InquiryProvider";
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
+import { InquiryButton } from "./InquiryProvider";
 import { Menu, X } from "lucide-react";
 import type { GlobalSettings } from "@/types/cms";
 import { BrandLogo } from "./BrandLogo";
 
-interface NavbarProps {
-  settings: GlobalSettings;
-}
-
-export function Navbar({ settings }: NavbarProps) {
-  const [mobileOpen, setMobileOpen] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
+export function Navbar({ settings }: { settings: GlobalSettings }) {
+  const [open, setOpen] = useState(false);
   const cta = settings.header_ctas?.primary;
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 8);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  const phone = settings.contact_details.phone;
 
   return (
-    <header
-      className={`sticky top-0 z-50 border-b backdrop-blur-md transition-colors ${
-        scrolled ? "border-[var(--onr-hairline)] bg-[var(--onr-white)]/95" : "border-transparent bg-[var(--onr-white)]/80"
-      }`}
-    >
-      <div className="mx-auto flex max-w-[84rem] items-center justify-between gap-6 px-5 py-4 sm:px-8 lg:px-12">
-        <Link href="/" className="shrink-0 focus:outline-none focus-visible:ring-1 focus-visible:ring-[var(--onr-deep-blue)]" aria-label={`${settings.company_name} home`}>
+    <header className="sticky top-0 z-50 border-b border-[var(--onr-hairline)] bg-[var(--onr-white)]">
+      <div className="wrap flex h-[4.5rem] items-center justify-between gap-6">
+        <Link href="/" className="shrink-0" aria-label={`${settings.company_name} home`}>
           <BrandLogo src={settings.logo_light_url} alt={settings.company_name} />
         </Link>
 
-        <nav className="hidden items-center gap-9 lg:flex" aria-label="Primary">
+        <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary">
           {settings.navigation.map((item) => (
-            <Link
-              key={item.href + item.label}
-              href={item.href}
-              className="text-[14px] font-medium text-[var(--onr-dark-text)]/80 transition-colors hover:text-[var(--onr-deep-blue)]"
-            >
+            <Link key={item.href + item.label} href={item.href} className="underline-offset-[0.4em] hover:underline">
               {item.label}
             </Link>
           ))}
         </nav>
 
-        <div className="hidden shrink-0 lg:block">
+        <div className="hidden shrink-0 items-center gap-5 lg:flex">
+          <a href={`tel:${phone.replace(/[^+\d]/g, "")}`} className="hidden font-semibold tabular-nums xl:block">
+            {phone}
+          </a>
           {cta?.label && (
-            <InquiryButton type="nandana" className="btn btn-solid !py-2.5 !text-[13.5px]">
+            <InquiryButton type="general" className="btn btn-solid">
               {cta.label}
             </InquiryButton>
           )}
@@ -56,34 +40,39 @@ export function Navbar({ settings }: NavbarProps) {
 
         <button
           type="button"
-          onClick={() => setMobileOpen((p) => !p)}
-          className="inline-flex items-center justify-center p-2 text-[var(--onr-dark-text)] lg:hidden"
-          aria-label={mobileOpen ? "Close menu" : "Open menu"}
-          aria-expanded={mobileOpen}
+          onClick={() => setOpen((p) => !p)}
+          className="-mr-2 inline-flex h-11 w-11 items-center justify-center lg:hidden"
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
         >
-          {mobileOpen ? <X className="h-6 w-6" strokeWidth={1.4} /> : <Menu className="h-6 w-6" strokeWidth={1.4} />}
+          {open ? <X className="h-6 w-6" strokeWidth={1.6} /> : <Menu className="h-6 w-6" strokeWidth={1.6} />}
         </button>
       </div>
 
-      {mobileOpen && (
-        <div className="border-t border-[var(--onr-hairline)] bg-[var(--onr-white)] px-5 pb-7 pt-4 lg:hidden">
-          <nav className="flex flex-col" aria-label="Mobile">
-            {settings.navigation.map((item) => (
-              <Link
-                key={item.href + item.label}
-                href={item.href}
-                onClick={() => setMobileOpen(false)}
-                className="font-heading border-b border-[var(--onr-hairline)] py-3.5 text-2xl text-[var(--onr-dark-text)]"
-              >
-                {item.label}
-              </Link>
-            ))}
-          </nav>
-          {cta?.label && (
-            <InquiryButton type="nandana" onClick={() => setMobileOpen(false)} className="btn btn-solid mt-6 w-full">
-              {cta.label}
-            </InquiryButton>
-          )}
+      {open && (
+        <div className="border-t border-[var(--onr-hairline)] pb-6 lg:hidden">
+          <div className="wrap">
+            <nav className="flex flex-col" aria-label="Mobile">
+              {settings.navigation.map((item) => (
+                <Link
+                  key={item.href + item.label}
+                  href={item.href}
+                  onClick={() => setOpen(false)}
+                  className="border-b border-[var(--onr-hairline)] py-3.5 text-lg"
+                >
+                  {item.label}
+                </Link>
+              ))}
+              <a href={`tel:${phone.replace(/[^+\d]/g, "")}`} className="py-3.5 text-lg font-semibold">
+                {phone}
+              </a>
+            </nav>
+            {cta?.label && (
+              <InquiryButton type="general" onClick={() => setOpen(false)} className="btn btn-solid mt-2 w-full">
+                {cta.label}
+              </InquiryButton>
+            )}
+          </div>
         </div>
       )}
     </header>

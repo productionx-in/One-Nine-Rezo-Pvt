@@ -3,6 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { ArrowDown, ArrowUp, Eye, EyeOff, Plus, Save, Trash2 } from "lucide-react";
 import type { HomepageSection } from "@/types/cms";
+import { ContentFields } from "@/components/admin/ContentFields";
 
 export default function AdminHomepageEditor() {
   const [sections, setSections] = useState<HomepageSection[]>([]);
@@ -290,6 +291,20 @@ export default function AdminHomepageEditor() {
                 />
               </div>
             </div>
+
+            {Object.keys(sec.content || {}).length > 0 && (
+              <details className="mt-4 rounded-lg border border-slate-200 p-4">
+                <summary className="cursor-pointer text-sm font-medium text-[var(--onr-deep-blue)]">
+                  Facts, lists and other text in this section
+                </summary>
+                <div className="mt-4">
+                  <ContentFields
+                    value={sec.content as Record<string, unknown>}
+                    onChange={(content) => updateSection(idx, { content })}
+                  />
+                </div>
+              </details>
+            )}
           </div>
         ))}
       </div>

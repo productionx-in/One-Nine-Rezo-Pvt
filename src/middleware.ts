@@ -50,7 +50,14 @@ export async function middleware(request: NextRequest) {
         },
       },
     });
-    await supabase.auth.getUser();
+    const {
+      data: { user },
+    } = await supabase.auth.getUser();
+
+    // Signed-out visitors to the CMS go to the sign-in screen, not to an empty editor.
+    if (!user && pathname.startsWith("/admin") && pathname !== "/admin/login") {
+      return NextResponse.redirect(new URL("/admin/login", request.url));
+    }
   }
 
   if (isAssetOrApi || pathname.startsWith("/admin") || pathname.startsWith("/microsite")) {

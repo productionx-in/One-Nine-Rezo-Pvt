@@ -9,6 +9,9 @@ import { getCurrentUserProfile } from "@/lib/auth/permissions";
 import { createServerSupabase } from "@/lib/supabase/server";
 import { hasPermission } from "@/lib/auth/rbac";
 import { seedStarterProjects } from "@/lib/data/seed-projects";
+import { upgradeProject } from "@/lib/content/upgrade";
+import { DEFAULT_PROJECTS } from "@/lib/default-data";
+import type { Project } from "@/types/cms";
 import { SeedStarterButton } from "@/components/admin/SeedStarterButton";
 
 export const dynamic = "force-dynamic";
@@ -43,7 +46,7 @@ export default async function AdminDashboardPage() {
     supabase.from("audit_logs").select("*").order("created_at", { ascending: false }).limit(6),
   ]);
 
-  const all = (projects || []) as Row[];
+  const all = ((projects || []) as Row[]).map((p) => upgradeProject(p as unknown as Project, DEFAULT_PROJECTS) as unknown as Row);
   const live = all.filter((p) => p.is_published);
   const delivered = all.filter((p) => p.developer_details?.archived);
   const drafts = all.length - live.length - delivered.length;
@@ -123,9 +126,11 @@ export default async function AdminDashboardPage() {
               return (
                 <Link key={p.id} href="/admin/projects" className="group overflow-hidden rounded-3xl border border-black/5 bg-white shadow-sm transition hover:-translate-y-0.5 hover:shadow-md">
                   <div className="relative aspect-[16/10] bg-[var(--onr-light-blue)]">
-                    {p.hero_config?.image && (
+                    {p.hero_config?.image ? (
                       // eslint-disable-next-line @next/next/no-img-element
                       <img src={p.hero_config.image} alt="" className={`h-full w-full object-cover ${archived ? "grayscale-[40%]" : ""}`} />
+                    ) : (
+                      <span className="absolute inset-0 flex items-center justify-center text-sm text-[var(--onr-secondary-text)]">No photo yet</span>
                     )}
                     <span className={`absolute left-3 top-3 rounded-full px-3 py-1 text-[11px] font-semibold ${p.is_published ? "bg-[var(--onr-nature-green)] text-white" : archived ? "bg-white/90 text-[var(--onr-deep-blue)]" : "bg-slate-800/80 text-white"}`}>
                       {p.is_published ? "Live" : archived ? "Delivered" : "Draft"}

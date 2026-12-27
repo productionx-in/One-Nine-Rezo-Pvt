@@ -6,6 +6,7 @@ import {
   DEFAULT_PAGES,
   DEFAULT_PROJECTS,
 } from "@/lib/default-data";
+import { upgradePage, upgradeProject, upgradeSection, upgradeSettings } from "@/lib/content/upgrade";
 import type {
   GlobalSettings,
   HomepageSection,
@@ -27,8 +28,8 @@ export async function getGlobalSettings(): Promise<GlobalSettings> {
       .single();
     if (error || !data) return DEFAULT_GLOBAL_SETTINGS;
     // Merge over defaults so newly added settings keys never render as undefined.
-    const row = data as GlobalSettings;
     const d = DEFAULT_GLOBAL_SETTINGS;
+    const row = upgradeSettings(data as GlobalSettings, d);
     return {
       ...d,
       ...row,
@@ -65,7 +66,7 @@ export async function getHomepageSections(includeAll = false): Promise<HomepageS
         ? DEFAULT_HOMEPAGE_SECTIONS
         : DEFAULT_HOMEPAGE_SECTIONS.filter((s) => s.is_visible && s.is_published);
     }
-    return data as HomepageSection[];
+    return (data as HomepageSection[]).map((s) => upgradeSection(s, DEFAULT_HOMEPAGE_SECTIONS));
   } catch {
     return DEFAULT_HOMEPAGE_SECTIONS;
   }
@@ -86,7 +87,7 @@ export async function getPageBySlug(slug: string): Promise<PageData | null> {
     if (error || !data) {
       return DEFAULT_PAGES.find((p) => p.slug === slug && p.is_published) ?? null;
     }
-    return data as PageData;
+    return upgradePage(data as PageData, DEFAULT_PAGES);
   } catch {
     return DEFAULT_PAGES.find((p) => p.slug === slug && p.is_published) ?? null;
   }
@@ -106,7 +107,7 @@ export async function getProjects(publishedOnly = true): Promise<Project[]> {
     if (error || !data || data.length === 0) {
       return publishedOnly ? DEFAULT_PROJECTS.filter((p) => p.is_published) : DEFAULT_PROJECTS;
     }
-    return data as Project[];
+    return (data as Project[]).map((p) => upgradeProject(p, DEFAULT_PROJECTS));
   } catch {
     return DEFAULT_PROJECTS;
   }
@@ -129,15 +130,15 @@ export async function getProjectBySlug(
     if (publishedOnly) {
       query = query.eq("is_published", true);
     }
-    const { data, error } = await query.single();
-    if (error || !data) {
-      return (
-        DEFAULT_PROJECTS.find(
-          (p) => p.slug === slug && (!publishedOnly || p.is_published)
-        ) ?? null
-      );
+    const { data, error } = await query.maybeSingle();
+    if (data) return upgradeProject(data as Project, DEFAULT_PROJECTS);
+    // Fall back to the shipped project only while the table is empty (not seeded yet).
+    // Otherwise a project set to draft in /admin would still be served from code.
+    if (!error) {
+      const { count } = await supabase.from("projects").select("id", { count: "exact", head: true });
+      if (count) return null;
     }
-    return data as Project;
+    return DEFAULT_PROJECTS.find((p) => p.slug === slug && (!publishedOnly || p.is_published)) ?? null;
   } catch {
     return null;
   }
