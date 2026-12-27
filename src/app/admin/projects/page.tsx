@@ -4,6 +4,7 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { Copy, ExternalLink, Plus, Save, Trash2 } from "lucide-react";
 import { BlockBuilderEditor } from "@/components/admin/BlockBuilderEditor";
+import { ItemsField, LinesField } from "@/components/admin/ContentFields";
 import type { Project, ProjectRelationshipType } from "@/types/cms";
 
 const EMPTY_PROJECT: Omit<Project, "id"> = {
@@ -37,7 +38,7 @@ const EMPTY_PROJECT: Omit<Project, "id"> = {
     background_color: "#FFFFFF",
     text_color: "#263746",
     show_onr_attribution: true,
-    attribution_text: "Marketing enquiries managed by One Nine Rezo",
+    attribution_text: "Presented by One Nine Rezo",
   },
 };
 
@@ -77,7 +78,7 @@ export default function AdminProjectsPage() {
     if (isPublished && !selected.relationship_type) {
       setMessage({
         type: "err",
-        text: "Relationship Type is required before publishing (ONR Developed, ONR Promoted, or Third-Party Marketed).",
+        text: "Choose the relationship (Developed, Promoted or Signature Presentation) before publishing.",
       });
       return;
     }
@@ -446,6 +447,51 @@ export default function AdminProjectsPage() {
                   onChange={(e) => setSelected({ ...selected, short_description: e.target.value })}
                   className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
                 />
+              </div>
+
+              {/* Everything else the project page shows */}
+              {selected.slug === "nandana" && (
+                <p className="rounded-lg bg-[var(--onr-light-blue)]/60 px-4 py-3 text-xs text-[var(--onr-dark-text)]">
+                  Nandana has its own designed page. From here you can change its hero headline, hero image,
+                  approvals text and RERA number. Its prices, trees, clubhouse and drive times are changed in code.
+                </p>
+              )}
+              <div className="space-y-4">
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  {([["availability", "Availability line"], ["price_line", "Price line"]] as const).map(([key, label]) => (
+                    <label key={key} className="block">
+                      <span className="mb-1 block text-xs font-medium text-slate-600">{label}</span>
+                      <input
+                        type="text"
+                        value={String(selected.developer_details?.[key] ?? "")}
+                        onChange={(e) =>
+                          setSelected({
+                            ...selected,
+                            developer_details: { ...(selected.developer_details || {}), [key]: e.target.value },
+                          })
+                        }
+                        className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                      />
+                    </label>
+                  ))}
+                </div>
+                <label className="block">
+                  <span className="mb-1 block text-xs font-medium text-slate-600">Full Description</span>
+                  <textarea
+                    rows={4}
+                    value={selected.full_description || ""}
+                    onChange={(e) => setSelected({ ...selected, full_description: e.target.value })}
+                    className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm"
+                  />
+                </label>
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                  <LinesField label="Highlights" value={selected.highlights || []} onChange={(highlights) => setSelected({ ...selected, highlights })} />
+                  <LinesField label="Amenities" value={selected.amenities || []} onChange={(amenities) => setSelected({ ...selected, amenities })} />
+                  <LinesField label="Nearby" value={selected.location_advantages || []} onChange={(location_advantages) => setSelected({ ...selected, location_advantages })} />
+                </div>
+                <ItemsField label="Specifications" value={selected.specifications || []} shape={{ label: "", value: "" }} onChange={(specifications) => setSelected({ ...selected, specifications })} />
+                <ItemsField label="Photographs" value={selected.gallery || []} shape={{ url: "", alt: "" }} onChange={(gallery) => setSelected({ ...selected, gallery })} />
+                <ItemsField label="Floor plans" value={selected.floor_plans || []} shape={{ url: "", title: "" }} onChange={(floor_plans) => setSelected({ ...selected, floor_plans })} />
               </div>
 
               {/* Independent Microsite Branding */}

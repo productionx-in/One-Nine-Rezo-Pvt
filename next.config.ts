@@ -8,6 +8,8 @@ const nextConfig: NextConfig = {
     return [
       { source: "/projects/backroots", destination: "/projects/nandana", permanent: true },
       { source: "/backroots", destination: "/projects/nandana", permanent: true },
+      // Short address used in printed and ad material.
+      { source: "/nandana", destination: "/projects/nandana", permanent: false },
     ];
   },
   images: {

@@ -7,18 +7,17 @@ interface RelationshipBadgeProps {
   developerName?: string;
 }
 
+/** States One Nine Rezo's exact role in a development. */
 export function RelationshipBadge({ relationshipType, developerName }: RelationshipBadgeProps) {
   if (!relationshipType) return null;
-  const meta = RELATIONSHIP_META[relationshipType];
   const isPresentation = relationshipType === "third_party_marketed";
 
   return (
-    <div className="inline-flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] font-medium uppercase tracking-[0.14em] text-[var(--onr-nature-green)]">
-      <span className="inline-block h-px w-5 bg-[var(--onr-nature-green)]" aria-hidden />
-      <span>{meta.badge}</span>
+    <p className="text-[0.9375rem]">
+      <span className="font-semibold text-[var(--onr-deep-blue)]">{RELATIONSHIP_META[relationshipType].badge}</span>
       {isPresentation && developerName && (
-        <span className="normal-case tracking-normal text-[var(--onr-secondary-text)]">Promoter: {developerName}</span>
+        <span className="block text-[var(--onr-secondary-text)]">Promoter: {developerName}</span>
       )}
-    </div>
+    </p>
   );
 }

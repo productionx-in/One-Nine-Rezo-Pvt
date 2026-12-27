@@ -3,8 +3,10 @@ import { recordAuditLog, requirePermission } from "@/lib/auth/permissions";
 import { createServerSupabase } from "@/lib/supabase/server";
 
 function csvEscape(val: unknown): string {
-  const str = String(val ?? "").replace(/"/g, '""');
-  return `"${str}"`;
+  let str = String(val ?? "");
+  // Spreadsheets run cells that start like a formula; names and messages are public input.
+  if (/^[=@\t\r]/.test(str) || /^[+\-](?![\d\s])/.test(str)) str = `'${str}`;
+  return `"${str.replace(/"/g, '""')}"`;
 }
 
 export async function GET() {

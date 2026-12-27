@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { recordAuditLog, requirePermission } from "@/lib/auth/permissions";
 import { createServerSupabase } from "@/lib/supabase/server";
+import { DEFAULT_PAGES } from "@/lib/default-data";
+import { upgradePage } from "@/lib/content/upgrade";
 
 export async function GET() {
   const auth = await requirePermission("content.edit");
@@ -14,7 +16,9 @@ export async function GET() {
     .order("is_system_page", { ascending: false })
     .order("title", { ascending: true });
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
-  return NextResponse.json({ pages: data });
+  const rows = (data || []).map((p) => upgradePage(p, DEFAULT_PAGES));
+  const missing = DEFAULT_PAGES.filter((d) => !rows.some((r) => r.slug === d.slug));
+  return NextResponse.json({ pages: [...rows, ...missing] });
 }
 
 export async function POST(request: NextRequest) {

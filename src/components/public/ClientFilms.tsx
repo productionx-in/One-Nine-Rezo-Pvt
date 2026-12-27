@@ -21,7 +21,7 @@ function FilmCard({ film }: { film: ClientFilm }) {
 
   return (
     <figure className="w-[78vw] shrink-0 snap-start sm:w-[26rem]">
-      <div className="relative aspect-video overflow-hidden rounded-2xl border border-[var(--onr-hairline)] bg-[var(--onr-light-blue)]">
+      <div className="relative aspect-video overflow-hidden bg-[var(--onr-soft-bg)]">
         {playing ? (
           yt ? (
             <iframe
@@ -45,7 +45,7 @@ function FilmCard({ film }: { film: ClientFilm }) {
               // eslint-disable-next-line @next/next/no-img-element
               <img src={poster} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
             )}
-            <span className="relative flex h-14 w-14 items-center justify-center rounded-full border border-white/80 bg-black/25 text-white backdrop-blur-sm transition-transform group-hover:scale-105">
+            <span className="relative flex h-14 w-14 items-center justify-center bg-black/60 text-white">
               <Play className="ml-0.5 h-5 w-5" strokeWidth={1.5} fill="currentColor" />
             </span>
           </button>
@@ -57,25 +57,9 @@ function FilmCard({ film }: { film: ClientFilm }) {
 }
 
 /** Horizontal, snap-scrolling row sized for 10–20 client films managed from the CMS. */
-export function ClientFilms({ films, emptyNote }: { films: ClientFilm[]; emptyNote?: string }) {
-  if (films.length === 0) {
-    return (
-      <div>
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-3" aria-hidden>
-          {[0, 1, 2].map((i) => (
-            <div key={i} className="flex aspect-video items-center justify-center rounded-2xl border border-dashed border-[var(--onr-hairline)]">
-              <span className="flex h-12 w-12 items-center justify-center rounded-full border border-[var(--onr-hairline)] text-[var(--onr-secondary-text)]/60">
-                <Play className="ml-0.5 h-4 w-4" strokeWidth={1.4} />
-              </span>
-            </div>
-          ))}
-        </div>
-        {emptyNote && <p className="mt-5 text-sm text-[var(--onr-secondary-text)]">{emptyNote}</p>}
-      </div>
-    );
-  }
+export function ClientFilms({ films }: { films: ClientFilm[] }) {
   return (
-    <div className="-mx-5 flex snap-x snap-mandatory gap-6 overflow-x-auto px-5 pb-4 sm:-mx-8 sm:px-8 lg:-mx-12 lg:px-12" tabIndex={0} aria-label="Client films">
+    <div className="flex snap-x snap-mandatory gap-4 overflow-x-auto pb-4" tabIndex={0} aria-label="Client films">
       {films.map((f, i) => (
         <FilmCard key={f.video_url + i} film={f} />
       ))}

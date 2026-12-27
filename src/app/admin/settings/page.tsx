@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Save } from "lucide-react";
 import { DEFAULT_GLOBAL_SETTINGS } from "@/lib/default-data";
 import type { GlobalSettings } from "@/types/cms";
@@ -9,9 +9,25 @@ export default function AdminGlobalSettingsPage() {
   const [settings, setSettings] = useState<GlobalSettings>(DEFAULT_GLOBAL_SETTINGS);
   const [saving, setSaving] = useState(false);
   const [message, setMessage] = useState("");
+  const [loaded, setLoaded] = useState(false);
+
+  useEffect(() => {
+    fetch("/api/cms/settings")
+      .then((r) => r.json())
+      .then((d) => {
+        if (d.settings) {
+          setSettings(d.settings);
+          setLoaded(true);
+        } else {
+          setMessage(d.error || "Could not load the saved settings.");
+        }
+      })
+      .catch(() => setMessage("Could not load the saved settings."));
+  }, []);
 
   async function handleSave(e: React.FormEvent) {
     e.preventDefault();
+    if (!loaded) return; // never overwrite saved settings with the built-in defaults
     setSaving(true);
     setMessage("");
     const res = await fetch("/api/cms/settings", {
@@ -42,7 +58,7 @@ export default function AdminGlobalSettingsPage() {
         </div>
         <button
           type="submit"
-          disabled={saving}
+          disabled={saving || !loaded}
           className="inline-flex items-center gap-2 rounded-lg bg-[var(--onr-deep-blue)] px-5 py-2 text-sm font-medium text-white"
         >
           <Save className="h-4 w-4" /> {saving ? "Saving..." : "Save Settings"}

@@ -54,7 +54,7 @@ export default async function ProjectMicrositePage({
     background_color: "#FFFFFF",
     text_color: "#263746",
     show_onr_attribution: true,
-    attribution_text: "Marketing enquiries managed by One Nine Rezo",
+    attribution_text: "Presented by One Nine Rezo",
   };
 
   return (
@@ -84,7 +84,7 @@ export default async function ProjectMicrositePage({
           <a
             href="#microsite-enquire"
             style={{ backgroundColor: brand.primary_color }}
-            className="rounded-xl px-5 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90"
+            className="rounded-sm px-5 py-2.5 text-sm font-medium text-white transition-opacity hover:opacity-90"
           >
             Enquire Now
           </a>
@@ -98,10 +98,10 @@ export default async function ProjectMicrositePage({
             <div className="lg:col-span-6">
               {project.developer_name && (
                 <p
-                  className="text-xs font-semibold uppercase tracking-[0.16em]"
+                  className="font-semibold"
                   style={{ color: brand.accent_color }}
                 >
-                  Developed by {project.developer_name}
+                  {project.relationship_type === "third_party_marketed" ? "Promoter" : "Developer"}: {project.developer_name}
                 </p>
               )}
               <h1 className="font-heading mt-3 text-4xl font-semibold sm:text-5xl">
@@ -119,7 +119,7 @@ export default async function ProjectMicrositePage({
 
               {/* Explicit Developer & Relationship Disclosure */}
               {project.relationship_disclosure && (
-                <div className="mt-6 rounded-xl border border-slate-200 bg-slate-50 p-4 text-xs leading-relaxed text-slate-600">
+                <div className="mt-6 rounded-sm border border-slate-200 bg-slate-50 p-4 text-xs leading-relaxed text-slate-600">
                   {project.relationship_disclosure}
                 </div>
               )}
@@ -128,9 +128,9 @@ export default async function ProjectMicrositePage({
             <div className="lg:col-span-6">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                src={project.hero_config?.image || "/images/weekend-homes.svg"}
+                src={project.hero_config?.image || "/projects/nandana/nature.jpg"}
                 alt={project.name}
-                className="w-full rounded-xl border border-slate-200 object-cover"
+                className="w-full object-cover"
               />
             </div>
           </div>
@@ -150,7 +150,7 @@ export default async function ProjectMicrositePage({
         {/* Independent Enquiry Section */}
         <section id="microsite-enquire" className="border-t border-slate-200 bg-slate-50 py-20">
           <div className="mx-auto max-w-3xl px-4 sm:px-6 lg:px-8">
-            <div className="rounded-xl border border-slate-200 bg-white p-8 sm:p-10">
+            <div className="rounded-sm border border-slate-200 bg-white p-8 sm:p-10">
               <h2 className="font-heading text-2xl font-semibold">
                 Request Details — {project.name}
               </h2>
@@ -185,7 +185,7 @@ export default async function ProjectMicrositePage({
           </div>
           {brand.show_onr_attribution && (
             <p className="text-[11px] text-slate-400">
-              {brand.attribution_text || "Marketing enquiries managed by One Nine Rezo"}
+              {brand.attribution_text || "Presented by One Nine Rezo"}
             </p>
           )}
         </div>

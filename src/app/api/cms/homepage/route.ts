@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
 import { recordAuditLog, requirePermission } from "@/lib/auth/permissions";
 import { createServerSupabase } from "@/lib/supabase/server";
+import { DEFAULT_HOMEPAGE_SECTIONS } from "@/lib/default-data";
+import { upgradeSection } from "@/lib/content/upgrade";
 
 export async function GET() {
   const auth = await requirePermission("content.edit");
@@ -13,7 +15,10 @@ export async function GET() {
     .select("*")
     .order("sort_order", { ascending: true });
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
-  return NextResponse.json({ sections: data });
+  // Show the editor what the site shows: built-in sections that were never saved, and current text.
+  const rows = (data || []).map((s) => upgradeSection(s, DEFAULT_HOMEPAGE_SECTIONS));
+  const missing = DEFAULT_HOMEPAGE_SECTIONS.filter((d) => !rows.some((r) => r.section_key === d.section_key));
+  return NextResponse.json({ sections: [...rows, ...missing].sort((a, b) => a.sort_order - b.sort_order) });
 }
 
 export async function PUT(request: NextRequest) {
